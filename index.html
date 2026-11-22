@@ -216,12 +216,25 @@
     display:flex;
     flex-wrap:wrap;
     justify-content:center;
-    align-items:center;
+    align-items:flex-start;
     gap:28px;
     width:100%;
     opacity:0;
     animation:fadeUp 1s ease forwards 0.5s;
   }
+  .video-col{
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  .video-link{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 16px;border-radius:100px;
+    font-size:13px;font-weight:500;letter-spacing:0.02em;
+    color:rgba(255,255,255,0.85);text-decoration:none;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .video-link:hover{background:rgba(255,255,255,0.14);color:#fff;}
   .video-frame{
     position:relative;
     width:min(400px, 92vw);
@@ -262,8 +275,8 @@
   /* mobile / narrow: stack Instagram, TikTok, YouTube, then text */
   @media (max-width:899px){
     .video-frame-wrap{flex-direction:column;}
-    .video-frame.tt-frame{order:1;}
-    .video-frame.yt-frame{order:2;}
+    .video-col.tt-col{order:1;}
+    .video-col.yt-col{order:2;}
     .hero-mid{order:3;}
   }
   /* desktop: Instagram | YouTube | TikTok in one row, same height; text below */
@@ -336,6 +349,7 @@
   <p class="hero-tagline">Storytelling, Reimagined.</p>
 
   <div class="video-frame-wrap">
+    <div class="video-col ig-col">
     <div class="video-frame ig-frame">
       <div class="video-notch"></div>
       <iframe
@@ -348,6 +362,9 @@
         loading="lazy">
       </iframe>
     </div>
+    <a class="video-link" href="https://www.instagram.com/p/Dfr5pyxsZbf/" target="_blank" rel="noopener">Watch on Instagram &rarr;</a>
+    </div>
+    <div class="video-col yt-col">
     <div class="video-frame yt-frame">
       <div class="video-notch"></div>
       <iframe
@@ -360,6 +377,8 @@
         loading="lazy">
       </iframe>
     </div>
+    </div>
+    <div class="video-col tt-col">
     <div class="video-frame tt-frame">
       <div class="video-notch"></div>
       <iframe
@@ -371,6 +390,8 @@
         allowfullscreen
         loading="lazy">
       </iframe>
+    </div>
+    <a class="video-link" href="https://www.tiktok.com/@cortexafilms/video/7710986787207810311" target="_blank" rel="noopener">Watch on TikTok &rarr;</a>
     </div>
     <div class="hero-mid">
       <p class="hero-desc">Original stories crafted with imagination, innovation, and cinematic excellence.</p>
