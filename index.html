@@ -235,6 +235,10 @@
     transition:background 0.2s ease, color 0.2s ease;
   }
   .video-link:hover{background:rgba(255,255,255,0.14);color:#fff;}
+  .video-views{
+    font-size:13px;font-weight:500;letter-spacing:0.02em;
+    color:rgba(255,255,255,0.7);
+  }
   .video-frame{
     position:relative;
     width:min(400px, 92vw);
@@ -380,6 +384,7 @@
         loading="lazy">
       </iframe>
     </div>
+    <span class="video-views" data-yt="_pJvtsIflkc" hidden></span>
     </div>
     <div class="video-col yt2-col">
     <div class="video-frame yt-frame">
@@ -394,6 +399,7 @@
         loading="lazy">
       </iframe>
     </div>
+    <span class="video-views" data-yt="DDbucWCKQjw" hidden></span>
     </div>
     <div class="hero-mid">
       <a class="video-link tt-link" href="https://www.tiktok.com/@cortexafilms/video/7710986787207810311" target="_blank" rel="noopener">Watch on TikTok &rarr;</a>
@@ -447,6 +453,21 @@
   fit();
   if(window.ResizeObserver) new ResizeObserver(fit).observe(f);
   else window.addEventListener('resize', fit);
+})();
+// live YouTube view counts (views.json is refreshed by a scheduled AWS job)
+(function(){
+  var els=document.querySelectorAll('.video-views[data-yt]');
+  if(!els.length||!window.fetch) return;
+  fetch('/views.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.views) return;
+    var fmt=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1});
+    els.forEach(function(el){
+      var n=d.views[el.getAttribute('data-yt')];
+      if(typeof n!=='number') return;
+      el.textContent=fmt.format(n)+' views';
+      el.hidden=false;
+    });
+  }).catch(function(){});
 })();
 </script>
 
