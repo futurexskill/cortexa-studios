@@ -273,14 +273,15 @@
   }
   .hero-mid .hero-desc{margin-top:0;}
   .hero-mid .tt-link{margin-bottom:20px;}
-  /* mobile / narrow: stack YouTube, Instagram, then text */
+  /* mobile / narrow: stack YouTube, Instagram, older YouTube, then text */
   @media (max-width:899px){
     .video-frame-wrap{flex-direction:column;}
     .video-col.yt-col{order:1;}
     .video-col.ig-col{order:2;}
-    .hero-mid{order:3;}
+    .video-col.yt2-col{order:3;}
+    .hero-mid{order:4;}
   }
-  /* desktop: Instagram | YouTube in one row, same height; text below */
+  /* desktop: Instagram | YouTube | older YouTube in one row, same height; text below */
   @media (min-width:900px){
     .video-frame{
       --vf-w:min(400px, max(200px, calc((100svh - 460px) * 4 / 7)), calc((100vw - 160px) / 3));
@@ -370,6 +371,20 @@
       <div class="video-notch"></div>
       <iframe
         src="https://www.youtube-nocookie.com/embed/_pJvtsIflkc"
+        title="Cortexa short film on YouTube"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    </div>
+    </div>
+    <div class="video-col yt2-col">
+    <div class="video-frame yt-frame">
+      <div class="video-notch"></div>
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/DDbucWCKQjw"
         title="Cortexa short film on YouTube"
         frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
