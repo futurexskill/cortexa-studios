@@ -272,14 +272,15 @@
     flex-basis:100%;
   }
   .hero-mid .hero-desc{margin-top:0;}
-  /* mobile / narrow: stack Instagram, TikTok, YouTube, then text */
+  .hero-mid .tt-link{margin-bottom:20px;}
+  /* mobile / narrow: stack YouTube, Instagram, then text */
   @media (max-width:899px){
     .video-frame-wrap{flex-direction:column;}
-    .video-col.tt-col{order:1;}
-    .video-col.yt-col{order:2;}
+    .video-col.yt-col{order:1;}
+    .video-col.ig-col{order:2;}
     .hero-mid{order:3;}
   }
-  /* desktop: Instagram | YouTube | TikTok in one row, same height; text below */
+  /* desktop: Instagram | YouTube in one row, same height; text below */
   @media (min-width:900px){
     .video-frame{
       --vf-w:min(400px, max(200px, calc((100svh - 460px) * 4 / 7)), calc((100vw - 160px) / 3));
@@ -378,22 +379,8 @@
       </iframe>
     </div>
     </div>
-    <div class="video-col tt-col">
-    <div class="video-frame tt-frame">
-      <div class="video-notch"></div>
-      <iframe
-        src="https://www.tiktok.com/player/v1/7710986787207810311?music_info=0&description=0&rel=0"
-        title="Cortexa short film on TikTok"
-        frameborder="0"
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-    </div>
-    <a class="video-link" href="https://www.tiktok.com/@cortexafilms/video/7710986787207810311" target="_blank" rel="noopener">Watch on TikTok &rarr;</a>
-    </div>
     <div class="hero-mid">
+      <a class="video-link tt-link" href="https://www.tiktok.com/@cortexafilms/video/7710986787207810311" target="_blank" rel="noopener">Watch on TikTok &rarr;</a>
       <p class="hero-desc">Original stories crafted with imagination, innovation, and cinematic excellence.</p>
       <div class="hero-actions">
         <a href="https://www.instagram.com/cortexafilms" target="_blank" rel="noopener" class="btn btn-primary">Explore Our Films</a>
