@@ -140,11 +140,14 @@
   .pillar{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--card)}
   .pillar strong{display:block;color:var(--text);margin-bottom:4px}
   .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
-  .topics{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .topics li{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
-  .topics strong{display:block;color:var(--text);font-size:15px}
-  .topics span{font-size:14px;color:var(--faint)}
-  .mail{margin-top:26px}
+  .topics{list-style:none;display:grid;grid-template-columns:1fr;gap:14px}
+  .topics li{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--card)}
+  .topics strong{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
+  .topics span{font-size:15px;color:var(--dim)}
+  .mail{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .mail .addr{font-size:14px;color:var(--faint);text-decoration:none}
+  .mail .addr:hover{color:var(--text);text-decoration:underline}
+  .close{margin-top:22px;color:var(--text)}
 
   footer{border-top:1px solid var(--line);padding:44px 0;font-size:14px;color:var(--faint)}
   .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -276,7 +279,7 @@
     <div class="wrap contact">
       <div>
         <div class="eyebrow">Contact</div>
-        <h2 class="h2b">Work with Cortexa</h2>
+        <h2 class="h2b">{{CONTACT_HEADING}}</h2>
         <p>{{CONTACT_TEXT}}</p>
         {{CONTACT_BUTTON}}
       </div>

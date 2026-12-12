@@ -59,12 +59,12 @@ email = C.get("contact_email")
 if email:
     jsonld["contactPoint"] = {"@type": "ContactPoint", "contactType": "business enquiries", "email": email}
 
-TOPIC_TEXT = {"Partnerships": "Brand collaborations and co-productions", "Licensing": "Films, footage and educational content",
-              "Press": "Interviews, features and media requests", "General business": "Anything else about Cortexa and its brands"}
-topics = "\n".join(f'        <li><strong>{e(t)}</strong><span>{e(TOPIC_TEXT.get(t, ""))}</span></li>' for t in C["contact_topics"])
-contact_text = ("Partnerships, licensing, press and general business enquiries all reach the Cortexa team here." if email else
-                "Partnerships, licensing, press and general business enquiries: reach the team through the official channels of the brand you are interested in.")
-contact_btn = f'<p class="mail"><a class="btn primary" href="mailto:{e(email)}">{e(email)}</a></p>' if email else ""
+topics = "\n".join(f'        <li><strong>{e(x["title"])}</strong><span>{e(x["text"])}</span></li>' for x in C["contact_topics"])
+contact_text = e(C["contact_lead"])
+subject = "Partnership%20enquiry"
+close = f'<p class="close">{e(C["contact_close"])}</p>\n        ' if C.get("contact_close") else ""
+contact_btn = (close + f'<p class="mail"><a class="btn primary" href="mailto:{e(email)}?subject={subject}">{e(C["contact_button"])}</a>'
+               f'<a class="addr" href="mailto:{e(email)}">{e(email)}</a></p>') if email else close
 
 foot = "\n".join(f'      <li><a href="{e(b["primary"]["url"])}"{ext(b["primary"]["url"])}>{e(b["name"])}</a></li>' for b in live)
 LINE = {"futurexskills": "AI engineering, data and cloud courses with hands-on labs",
@@ -80,7 +80,7 @@ t = open("hub.template.html").read()
 for k, v in {"{{BRANDS}}": "\n".join(blocks), "{{JSONLD}}": json.dumps(jsonld, indent=2, ensure_ascii=False),
              "{{COPYRIGHT}}": e(C["copyright_name"]), "{{HERO}}": "\n".join(tile(m, i < 2) for i, m in enumerate(hero)),
              "{{RAIL}}": "\n".join(tile(m) for m in show if m not in hero), "{{STATS}}": stats, "{{SITES}}": sites, "{{TOPICS}}": topics, "{{PRELOAD}}": pre,
-             "{{CONTACT_TEXT}}": contact_text, "{{CONTACT_BUTTON}}": contact_btn, "{{FOOTER_LINKS}}": foot}.items():
+             "{{CONTACT_TEXT}}": contact_text, "{{CONTACT_HEADING}}": e(C["contact_heading"]), "{{CONTACT_BUTTON}}": contact_btn, "{{FOOTER_LINKS}}": foot}.items():
     assert k in t, k
     t = t.replace(k, v)
 assert "{{" not in t

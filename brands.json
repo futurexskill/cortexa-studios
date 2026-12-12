@@ -7,11 +7,19 @@
     "_legal": "Copyright shows \"Cortexa\" until the legal name change to Cortexa Media Inc. is finalized (user 2026-12-12).",
     "contact_email": "cortexafilms@gmail.com",
     "contact_topics": [
-      "Partnerships",
-      "Licensing",
-      "Press",
-      "General business"
-    ]
+      {
+        "title": "Brand Partnerships",
+        "text": "Collaborations across our brands."
+      },
+      {
+        "title": "Sponsorships",
+        "text": "Authentic integrations our audiences trust."
+      }
+    ],
+    "contact_heading": "Partner with Cortexa",
+    "contact_lead": "Reach engaged audiences through storytelling, entertainment and learning.",
+    "contact_close": "",
+    "contact_button": "Explore a Partnership"
   },
   "categories": [
     {
