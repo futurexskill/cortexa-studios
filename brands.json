@@ -145,9 +145,9 @@
       "_source": "user-confirmed 2026-12-12: all Cortexa channels incl. YouTube (11.38M via API) + Instagram/TikTok/Facebook + the Julia Instagram account (not linked on the site by user choice)"
     },
     {
-      "value": "100K+",
+      "value": "200K+",
       "label": "followers across our brands",
-      "_source": "user-confirmed 2026-12-12 (YouTube, Instagram, TikTok, Facebook, LinkedIn, Udemy)"
+      "_source": "user-confirmed 2026-12-12: all brand channels incl. Julia Instagram (not linked) and Udemy learners"
     },
     {
       "value": "{brand_count}",
