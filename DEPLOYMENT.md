@@ -112,3 +112,13 @@ aws acm delete-certificate --certificate-arn arn:aws:acm:us-east-1:295470186437:
 
 CloudFront distributions must be disabled before they can be deleted, and
 disabling can take several minutes to propagate.
+
+## 2026-12-12: Cortexa hub overhaul (live)
+
+- `/` is now the Cortexa corporate hub, generated: edit `brands.json` (+ `hub.template.html`), run `python3 build.py`.
+- The Films page moved to `/films.html`; privacy is `/privacy.html` (flat files: the distribution has no
+  subfolder index rewrite, so `/films/` would 403).
+- New assets: `branding/brands/*.webp` (brand logos), `branding/cortexa-og.png` (share image).
+- Copyright: Cortexa Media Inc. Sister sites (futurexskills.com, cortexalpha.ai) carry "A Cortexa brand" footers.
+- Rollback copies of the previous live files: `~/Desktop/AI-Street-archive/thecortexa-rollback-20261212/`
+  (cortexalpha pages in `cortexalpha-rollback-20261212/`).
