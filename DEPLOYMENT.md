@@ -122,3 +122,14 @@ disabling can take several minutes to propagate.
 - Copyright: Cortexa Media Inc. Sister sites (futurexskills.com, cortexalpha.ai) carry "A Cortexa brand" footers.
 - Rollback copies of the previous live files: `~/Desktop/AI-Street-archive/thecortexa-rollback-20261212/`
   (cortexalpha pages in `cortexalpha-rollback-20261212/`).
+
+## 2026-12-12 (later): Hub v2 (live)
+
+- Home = cinematic media hub: hero wall (film + finance + AI, click-to-load YouTube player), site cards for
+  futurexskills.com + cortexalpha.ai, stats band (10M+ views, 100K+ followers, 4 brands), brands, about, contact.
+- No separate Films page: `films.html` is a noindex redirect to `/#showing`.
+- Content lives in `brands.json` (brands, showcase, featured_sites, stats, contact); `python3 build.py` regenerates.
+- Posters: `branding/films/<youtube-id>.webp` (540x960, from i.ytimg.com/vi/<id>/oar2.jpg).
+- Deploy: upload changed files with `aws s3 cp` + invalidate (see above). Rollback copies:
+  `~/Desktop/AI-Street-archive/thecortexa-rollback-20261212b/`.
+- Contact email still unset (`company.contact_email` in brands.json).
