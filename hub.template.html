@@ -146,6 +146,7 @@
   dialog::backdrop{background:rgba(0,0,0,.85)}
   .player{position:relative;aspect-ratio:9/16;max-height:84vh;margin:0 auto;background:#000;border-radius:14px;overflow:hidden}
   .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player.ig{aspect-ratio:auto;height:84vh;background:#fff}
   .close{position:absolute;top:-46px;right:0;background:none;border:1px solid var(--line-2);color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
 
   @media (max-width:900px){
@@ -292,10 +293,11 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 var hdr=document.getElementById('hdr');function s(){hdr.classList.toggle('solid',scrollY>24)}addEventListener('scroll',s,{passive:true});s();
 // Click-to-load player: nothing from YouTube loads until a title is selected.
 var dlg=document.getElementById('player'),frame=document.getElementById('frame');
-document.querySelectorAll('[data-yt]').forEach(function(a){a.addEventListener('click',function(e){
+document.querySelectorAll('[data-yt],[data-ig]').forEach(function(a){a.addEventListener('click',function(e){
   if(!dlg.showModal)return; e.preventDefault();
   var f=document.createElement('iframe');
-  f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';
+  f.src=a.dataset.yt?'https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1':'https://www.instagram.com/p/'+a.dataset.ig+'/embed/';
+  frame.classList.toggle('ig',!!a.dataset.ig);
   f.title=a.dataset.title; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
   frame.replaceChildren(f); dlg.showModal();});});
 dlg.addEventListener('close',function(){frame.replaceChildren()});

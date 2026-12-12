@@ -146,7 +146,7 @@
       "_source": "computed from active brands"
     }
   ],
-  "_showcase_note": "Hero wall + Now Showing rail, in this order. hero:true = in the hero wall (5 fit). kind = label (Film/Finance/AI/Tech...). youtube = video id played in a click-to-load player; or url = any link.",
+  "_showcase_note": "Hero wall + rail, in this order. hero:true = hero wall (5 fit, 3rd = center). kind = label. Source: youtube = video id, instagram = post shortcode (both play in the click-to-load pop-up), or url = any link.",
   "showcase": [
     {
       "brand": "cortexa-films",
@@ -166,11 +166,12 @@
     },
     {
       "brand": "cortexa-films",
-      "title": "Graduates Mocked a Homeless Man",
-      "youtube": "7377G_di6mk",
-      "poster": "/branding/films/7377G_di6mk.webp",
-      "hero": true,
-      "kind": "Film"
+      "kind": "Film",
+      "platform": "Instagram",
+      "title": "Two Slices of Toast",
+      "instagram": "Dfr5pyxsZbf",
+      "poster": "/branding/films/ig-Dfr5pyxsZbf.webp",
+      "hero": true
     },
     {
       "brand": "futurexskills",
@@ -190,17 +191,17 @@
     },
     {
       "brand": "cortexa-films",
-      "title": "She Missed Her Flight Helping a Janitor",
-      "youtube": "5ynwPqg52HI",
-      "poster": "/branding/films/5ynwPqg52HI.webp",
+      "title": "Graduates Mocked a Homeless Man",
+      "youtube": "7377G_di6mk",
+      "poster": "/branding/films/7377G_di6mk.webp",
       "hero": false,
       "kind": "Film"
     },
     {
       "brand": "cortexa-films",
-      "title": "Two Slices of Toast",
-      "youtube": "BvR42FtwfmY",
-      "poster": "/branding/films/BvR42FtwfmY.webp",
+      "title": "She Missed Her Flight Helping a Janitor",
+      "youtube": "5ynwPqg52HI",
+      "poster": "/branding/films/5ynwPqg52HI.webp",
       "hero": false,
       "kind": "Film"
     },

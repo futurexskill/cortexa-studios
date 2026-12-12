@@ -17,12 +17,17 @@ def ext(u):
 
 def tile(m, eager=False):
     b = byid[m["brand"]]
-    url = f'https://www.youtube.com/shorts/{m["youtube"]}' if m.get("youtube") else m["url"]
-    data = f' data-yt="{e(m["youtube"])}" data-title="{e(m["title"])}"' if m.get("youtube") else ""
+    if m.get("youtube"):
+        url, data = f'https://www.youtube.com/shorts/{m["youtube"]}', f' data-yt="{e(m["youtube"])}" data-title="{e(m["title"])}"'
+    elif m.get("instagram"):
+        url, data = f'https://www.instagram.com/p/{m["instagram"]}/', f' data-ig="{e(m["instagram"])}" data-title="{e(m["title"])}"'
+    else:
+        url, data = m["url"], ""
+    plat = f' · {e(m["platform"])}' if m.get("platform") else ""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'        <a class="tile" href="{e(url)}"{ext(url)}{data} aria-label="{e(b["name"])}: {e(m["title"])} (play video)">'
             f'<img src="{e(m["poster"])}" alt="" width="540" height="960" {load} decoding="async">{PLAY}'
-            f'<span class="meta"><span class="tag">{e(m["kind"])} · {e(b["name"])}</span><span class="t">{e(m["title"])}</span></span></a>')
+            f'<span class="meta"><span class="tag">{e(m["kind"])} · {e(b["name"])}{plat}</span><span class="t">{e(m["title"])}</span></span></a>')
 
 def card(b):
     dom = urlparse(b["primary"]["url"]).netloc.replace("www.", "") or "thecortexa.com"
