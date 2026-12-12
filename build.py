@@ -49,7 +49,7 @@ hero = [m for m in show if m.get("hero")][:5]
 stats = "\n".join(f'      <li><b>{e(s["value"].replace("{brand_count}", str(len(live))))}</b><span>{e(s["label"])}</span></li>' for s in R["stats"])
 
 jsonld = {"@context": "https://schema.org", "@type": "Organization", "@id": C["hub"] + "#organization",
-          "name": C["name"], "url": C["hub"], "logo": C["hub"] + "branding/cortexa-new-profile.png",
+          "name": C["name"], "legalName": C["copyright_name"], "url": C["hub"], "logo": C["hub"] + "branding/cortexa-new-profile.png",
           "description": "Independent digital media and technology company creating original entertainment, practical education and data-driven financial intelligence.",
           "foundingLocation": {"@type": "Place", "name": "Vancouver, British Columbia, Canada"},
           "subOrganization": [{"@type": "Organization", "name": b["name"],
