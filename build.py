@@ -1,26 +1,39 @@
-"""Render the Cortexa hub (index.html) and the shared brand footer snippet from brands.json.
-Run: python3 build.py   (no dependencies). Edit brands.json, never the generated index.html."""
+"""Render the Cortexa hub (index.html) from brands.json + hub.template.html.
+Run: python3 build.py   (no dependencies). Edit brands.json, never the generated index.html.
+Add a brand: append to "brands" (status active) with a category id; a new category = add to "categories".
+Add media (film/finance/AI/tech): append to "showcase"; hero:true puts it in the hero wall."""
 import json, html
 from urllib.parse import urlparse
 
 R = json.load(open("brands.json"))
 C = R["company"]
 live = [b for b in R["brands"] if b["status"] == "active"]
+byid = {b["id"]: b for b in live}
 e = html.escape
+PLAY = '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>'
+
+def ext(u):
+    return ' target="_blank" rel="noopener"' if u.startswith("http") else ""
+
+def tile(m, eager=False):
+    b = byid[m["brand"]]
+    url = f'https://www.youtube.com/shorts/{m["youtube"]}' if m.get("youtube") else m["url"]
+    data = f' data-yt="{e(m["youtube"])}" data-title="{e(m["title"])}"' if m.get("youtube") else ""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'        <a class="tile" href="{e(url)}"{ext(url)}{data} aria-label="{e(b["name"])}: {e(m["title"])} (play video)">'
+            f'<img src="{e(m["poster"])}" alt="" width="540" height="960" {load} decoding="async">{PLAY}'
+            f'<span class="meta"><span class="tag">{e(m["kind"])} · {e(b["name"])}</span><span class="t">{e(m["title"])}</span></span></a>')
 
 def card(b):
-    dom = urlparse(b["primary"]["url"]).netloc.replace("www.", "")
+    dom = urlparse(b["primary"]["url"]).netloc.replace("www.", "") or "thecortexa.com"
     links = [f'<a class="go" href="{e(b["primary"]["url"])}"{ext(b["primary"]["url"])}>{e(b["primary"]["label"])} →</a>']
     if b.get("secondary"):
         links.append(f'<a class="go" href="{e(b["secondary"]["url"])}"{ext(b["secondary"]["url"])}>{e(b["secondary"]["label"])}</a>')
     links += [f'<a class="soc" href="{e(s["url"])}"{ext(s["url"])}>{e(s["label"])}</a>' for s in b.get("socials", [])
               if s["url"] != b["primary"]["url"]]
-    return (f'        <article class="card">\n          <div class="top"><img src="{e(b["logo"])}" alt="{e(b["name"])} logo" width="52" height="52" loading="lazy">'
+    return (f'        <article class="card">\n          <div class="top"><img src="{e(b["logo"])}" alt="" width="52" height="52" loading="lazy">'
             f'<div><h4>{e(b["name"])}</h4><div class="dom">{e(dom)}</div></div></div>\n'
             f'          <p>{e(b["description"])}</p>\n          <div class="links">{" ".join(links)}</div>\n        </article>')
-
-def ext(u):
-    return ' target="_blank" rel="noopener"' if u.startswith("http") else ""
 
 blocks = []
 for c in R["categories"]:
@@ -29,30 +42,46 @@ for c in R["categories"]:
         blocks.append(f'      <div class="cat">\n        <h3>{e(c["title"])}</h3>\n        <div class="grid">\n'
                       + "\n".join(card(b) for b in bs) + "\n        </div>\n      </div>")
 
-jsonld = {"@context": "https://schema.org", "@type": "Organization", "@id": C["hub"] + "#organization",
-          "name": C["name"], "legalName": C["legal_name"], "url": C["hub"],
-          "logo": C["hub"] + "branding/cortexa-new-profile.png",
-          "description": "Independent digital media and technology company creating original entertainment, practical education and data-driven financial intelligence.",
-          "subOrganization": [{"@type": "Organization", "name": b["name"], "url": b["primary"]["url"] if b["primary"]["url"].startswith("http") else C["hub"]}
-                              for b in live],
-          "sameAs": sorted({s["url"] for b in live for s in b.get("socials", [])} | {b["primary"]["url"] for b in live if b["primary"]["url"].startswith("http")})}
+show = [m for m in R["showcase"] if m["brand"] in byid]
+hero = [m for m in show if m.get("hero")][:5]
+stats = "\n".join(f'      <li><b>{e(s["value"].replace("{brand_count}", str(len(live))))}</b><span>{e(s["label"])}</span></li>' for s in R["stats"])
 
+jsonld = {"@context": "https://schema.org", "@type": "Organization", "@id": C["hub"] + "#organization",
+          "name": C["name"], "url": C["hub"], "logo": C["hub"] + "branding/cortexa-new-profile.png",
+          "description": "Independent digital media and technology company creating original entertainment, practical education and data-driven financial intelligence.",
+          "foundingLocation": {"@type": "Place", "name": "Vancouver, British Columbia, Canada"},
+          "subOrganization": [{"@type": "Organization", "name": b["name"],
+                               "url": b["primary"]["url"] if b["primary"]["url"].startswith("http") else C["hub"]} for b in live],
+          "sameAs": sorted({s["url"] for b in live for s in b.get("socials", [])} | {b["primary"]["url"] for b in live if b["primary"]["url"].startswith("http")})}
 email = C.get("contact_email")
-contact_text = ("Write to us and the right team will reply." if email else
-                "For collaborations, licensing or press, reach out through the official channels of the brand you are interested in.")
-contact_btn = f'<a class="btn primary" style="background:var(--navy);color:#fff" href="mailto:{e(email)}">{e(email)}</a>' if email else ""
+if email:
+    jsonld["contactPoint"] = {"@type": "ContactPoint", "contactType": "business enquiries", "email": email}
+
+TOPIC_TEXT = {"Partnerships": "Brand collaborations and co-productions", "Licensing": "Films, footage and educational content",
+              "Press": "Interviews, features and media requests", "General business": "Anything else about Cortexa and its brands"}
+topics = "\n".join(f'        <li><strong>{e(t)}</strong><span>{e(TOPIC_TEXT.get(t, ""))}</span></li>' for t in C["contact_topics"])
+contact_text = ("Partnerships, licensing, press and general business enquiries all reach the Cortexa team here." if email else
+                "Partnerships, licensing, press and general business enquiries: reach the team through the official channels of the brand you are interested in.")
+contact_btn = f'<p class="mail"><a class="btn primary" href="mailto:{e(email)}">{e(email)}</a></p>' if email else ""
 
 foot = "\n".join(f'      <li><a href="{e(b["primary"]["url"])}"{ext(b["primary"]["url"])}>{e(b["name"])}</a></li>' for b in live)
+LINE = {"futurexskills": "AI engineering, data and cloud courses with hands-on labs",
+        "cortex-alpha": "Market dashboards, ETF and stock research tools"}
+sites = "\n".join(
+    f'        <a class="site" href="{e(byid[i]["primary"]["url"])}"{ext(byid[i]["primary"]["url"])}><img src="{e(byid[i]["logo"])}" alt="" width="56" height="56">'
+    f'<span><span class="n">{e(byid[i]["name"])}</span><span class="d">{e(LINE.get(i, byid[i]["description"]))}</span>'
+    f'<span class="u">{e(urlparse(byid[i]["primary"]["url"]).netloc.replace("www.", ""))}</span></span><span class="arr" aria-hidden="true">→</span></a>'
+    for i in R.get("featured_sites", []) if i in byid)
+pre = f'<link rel="preload" as="image" href="{e(hero[0]["poster"])}">' if hero else ""
+
 t = open("hub.template.html").read()
-for k, v in {"{{BRANDS}}": "\n".join(blocks), "{{JSONLD}}": json.dumps(jsonld, indent=2), "{{LEGAL_NAME}}": e(C["legal_name"]) + ".",
+for k, v in {"{{BRANDS}}": "\n".join(blocks), "{{JSONLD}}": json.dumps(jsonld, indent=2, ensure_ascii=False),
+             "{{COPYRIGHT}}": e(C["copyright_name"]), "{{HERO}}": "\n".join(tile(m, i < 2) for i, m in enumerate(hero)),
+             "{{RAIL}}": "\n".join(tile(m) for m in show if m not in hero), "{{STATS}}": stats, "{{SITES}}": sites, "{{TOPICS}}": topics, "{{PRELOAD}}": pre,
              "{{CONTACT_TEXT}}": contact_text, "{{CONTACT_BUTTON}}": contact_btn, "{{FOOTER_LINKS}}": foot}.items():
     assert k in t, k
     t = t.replace(k, v)
-t = t.replace("<html lang=\"en\">", "<html lang=\"en\">\n<!-- GENERATED by build.py from brands.json + hub.template.html. Do not edit by hand. -->", 1)
+assert "{{" not in t
+t = t.replace('<html lang="en">', '<html lang="en">\n<!-- GENERATED by build.py from brands.json + hub.template.html. Do not edit by hand. -->', 1)
 open("index.html", "w").write(t)
-
-# shared footer snippet for the sister sites (brief 04)
-open("branding/cortexa-footer-snippet.html", "w").write(
-    f'<!-- A Cortexa brand: shared footer line (generated by thecortexa/build.py) -->\n'
-    f'<a href="{C["hub"]}" target="_blank" rel="noopener">A Cortexa brand</a> · &copy; {{YEAR}} {e(C["legal_name"])}\n')
-print("index.html:", len(t), "chars;", len(live), "brands;", "contact email:", bool(email))
+print("index.html:", len(t), "chars;", len(live), "brands;", len(hero), "hero;", len(show), "showcase; contact email:", bool(email))

@@ -2,61 +2,220 @@
   "_note": "Central Cortexa brand registry (brief 05). Only verified destinations (checked live 2026-12-12). build.py renders the hub's brand cards and the shared 'A Cortexa brand' footer snippet from this file.",
   "company": {
     "name": "Cortexa",
-    "legal_name": "Cortexa Media Inc.",
-    "hub": "https://thecortexa.com/"
+    "hub": "https://thecortexa.com/",
+    "copyright_name": "Cortexa",
+    "_legal": "Copyright shows \"Cortexa\" until the legal name change to Cortexa Media Inc. is finalized (user 2026-12-12).",
+    "contact_email": null,
+    "contact_topics": [
+      "Partnerships",
+      "Licensing",
+      "Press",
+      "General business"
+    ]
   },
   "categories": [
-    {"id": "entertainment", "title": "Entertainment"},
-    {"id": "education", "title": "Education"},
-    {"id": "financial", "title": "Financial Intelligence"}
+    {
+      "id": "entertainment",
+      "title": "Entertainment"
+    },
+    {
+      "id": "education",
+      "title": "Education"
+    },
+    {
+      "id": "financial",
+      "title": "Financial Intelligence"
+    }
   ],
   "brands": [
     {
-      "id": "cortexa-films", "name": "Cortexa Films", "category": "entertainment", "status": "active",
+      "id": "cortexa-films",
+      "name": "Cortexa Films",
+      "category": "entertainment",
+      "status": "active",
       "description": "Original short films, microdramas and series: human stories about kindness, courage and second chances, produced with AI-assisted filmmaking.",
-      "primary": {"label": "Watch on YouTube", "url": "https://www.youtube.com/@cortexafilms"},
-      "secondary": {"label": "About the studio", "url": "/films.html"},
+      "primary": {
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/@cortexafilms"
+      },
       "logo": "/branding/brands/cortexa-films.webp",
       "socials": [
-        {"label": "YouTube", "url": "https://www.youtube.com/@cortexafilms"},
-        {"label": "Instagram", "url": "https://www.instagram.com/cortexafilms/"},
-        {"label": "TikTok", "url": "https://www.tiktok.com/@cortexafilms"},
-        {"label": "Facebook", "url": "https://www.facebook.com/p/Cortexa-Films-61596012118510/"}
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@cortexafilms"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/cortexafilms/"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@cortexafilms"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/p/Cortexa-Films-61596012118510/"
+        }
       ]
     },
     {
-      "id": "futurexskills", "name": "FutureX Skills", "category": "education", "status": "active",
+      "id": "futurexskills",
+      "name": "FutureX Skills",
+      "category": "education",
+      "status": "active",
       "description": "Practical courses and hands-on labs in AI engineering, data engineering and cloud, for learners worldwide.",
-      "primary": {"label": "Visit futurexskills.com", "url": "https://futurexskills.com/"},
+      "primary": {
+        "label": "Visit futurexskills.com",
+        "url": "https://futurexskills.com/"
+      },
       "logo": "/branding/brands/futurexskills.webp",
       "socials": [
-        {"label": "YouTube", "url": "https://www.youtube.com/@futurexskills"},
-        {"label": "Udemy", "url": "https://www.udemy.com/user/future-x-skill/"},
-        {"label": "GitHub", "url": "https://github.com/futurexskill"},
-        {"label": "LinkedIn", "url": "https://linkedin.com/company/futurexskills"}
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@futurexskills"
+        },
+        {
+          "label": "Udemy",
+          "url": "https://www.udemy.com/user/future-x-skill/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/futurexskill"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://linkedin.com/company/futurexskills"
+        }
       ]
     },
     {
-      "id": "wall-street-mindset", "name": "Wall Street Mindset", "category": "financial", "status": "active",
+      "id": "wall-street-mindset",
+      "name": "Wall Street Mindset",
+      "category": "financial",
+      "status": "active",
       "description": "Data-driven market shows that explain what the numbers say about stocks, ETFs and long-term investing.",
-      "primary": {"label": "Watch on YouTube", "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"},
+      "primary": {
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"
+      },
       "logo": "/branding/brands/wall-street-mindset.webp",
       "socials": []
     },
     {
-      "id": "cortex-alpha", "name": "Cortex Alpha", "category": "financial", "status": "active",
+      "id": "cortex-alpha",
+      "name": "Cortex Alpha",
+      "category": "financial",
+      "status": "active",
       "description": "Market analytics and research tools: dashboards, ETF and stock comparisons built on historical data.",
-      "primary": {"label": "Visit cortexalpha.ai", "url": "https://cortexalpha.ai/"},
+      "primary": {
+        "label": "Visit cortexalpha.ai",
+        "url": "https://cortexalpha.ai/"
+      },
       "logo": "/branding/brands/cortex-alpha.webp",
       "socials": []
     },
     {
-      "id": "ai-runtime", "name": "AI Runtime", "category": "education", "status": "inactive",
+      "id": "ai-runtime",
+      "name": "AI Runtime",
+      "category": "education",
+      "status": "inactive",
       "_why": "YouTube channel renamed to FutureX Skills on 2026-12-09; no separate destination. Not shown."
     },
     {
-      "id": "ai-for-juniors", "name": "AI for Juniors", "category": "education", "status": "planned",
+      "id": "ai-for-juniors",
+      "name": "AI for Juniors",
+      "category": "education",
+      "status": "planned",
       "_why": "Future initiative, not a live brand (brief 02). Not shown."
     }
-  ]
+  ],
+  "stats": [
+    {
+      "value": "11M+",
+      "label": "views across our YouTube channels",
+      "_source": "YouTube Data API channels.list 2026-12-12: WSM 58,373 + FutureX Skills 10,152 + Cortexa Films 11,311,441 = 11,379,966"
+    },
+    {
+      "value": "100,000+",
+      "label": "learners in FutureX Skills courses",
+      "_source": "approved brand copy 'Trusted by 100,000+ learners' (Udemy)"
+    },
+    {
+      "value": "{brand_count}",
+      "label": "independent brands",
+      "_source": "computed from active brands"
+    }
+  ],
+  "_showcase_note": "Hero wall + Now Showing rail, in this order. hero:true = in the hero wall (5 fit). kind = label (Film/Finance/AI/Tech...). youtube = video id played in a click-to-load player; or url = any link.",
+  "showcase": [
+    {
+      "brand": "cortexa-films",
+      "title": "Only One Girl Helped the Homeless Man",
+      "youtube": "_pJvtsIflkc",
+      "poster": "/branding/films/_pJvtsIflkc.webp",
+      "hero": true,
+      "kind": "Film"
+    },
+    {
+      "brand": "wall-street-mindset",
+      "kind": "Finance",
+      "title": "S&P 500 Broke Its 200-Day Average. What Happened Next?",
+      "youtube": "kLAykXQiEGU",
+      "poster": "/branding/films/kLAykXQiEGU.webp",
+      "hero": true
+    },
+    {
+      "brand": "cortexa-films",
+      "title": "Graduates Mocked a Homeless Man",
+      "youtube": "7377G_di6mk",
+      "poster": "/branding/films/7377G_di6mk.webp",
+      "hero": true,
+      "kind": "Film"
+    },
+    {
+      "brand": "futurexskills",
+      "kind": "AI",
+      "title": "AI Agent vs Agentic AI: The Real Difference",
+      "youtube": "8XmmAvIpUbQ",
+      "poster": "/branding/films/8XmmAvIpUbQ.webp",
+      "hero": true
+    },
+    {
+      "brand": "cortexa-films",
+      "title": "The Homeless Wedding Guest",
+      "youtube": "j6qcw2Ihrzs",
+      "poster": "/branding/films/j6qcw2Ihrzs.webp",
+      "hero": true,
+      "kind": "Film"
+    },
+    {
+      "brand": "cortexa-films",
+      "title": "She Missed Her Flight Helping a Janitor",
+      "youtube": "5ynwPqg52HI",
+      "poster": "/branding/films/5ynwPqg52HI.webp",
+      "hero": false,
+      "kind": "Film"
+    },
+    {
+      "brand": "cortexa-films",
+      "title": "Two Slices of Toast",
+      "youtube": "BvR42FtwfmY",
+      "poster": "/branding/films/BvR42FtwfmY.webp",
+      "hero": false,
+      "kind": "Film"
+    },
+    {
+      "brand": "cortexa-films",
+      "title": "He Had Only $50 for a Motel Room",
+      "youtube": "CF2Av8sP1OM",
+      "poster": "/branding/films/CF2Av8sP1OM.webp",
+      "hero": false,
+      "kind": "Film"
+    }
+  ],
+  "featured_sites": [
+    "futurexskills",
+    "cortex-alpha"
+  ],
+  "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side)."
 }
