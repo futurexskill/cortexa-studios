@@ -99,7 +99,16 @@
         "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"
       },
       "logo": "/branding/brands/wall-street-mindset.webp",
-      "socials": []
+      "socials": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/wall_street_mindset/"
+        }
+      ]
     },
     {
       "id": "cortex-alpha",
