@@ -3,8 +3,8 @@
   "company": {
     "name": "Cortexa",
     "hub": "https://thecortexa.com/",
-    "copyright_name": "Cortexa Media Inc.",
-    "_legal": "Copyright = Cortexa Media Inc. (user 2026-12-12: \"Cortexa Media Inc. is the company name\"). Never add a second period after Inc.",
+    "copyright_name": "Cortexa",
+    "_legal": "Copyright/legalName = \"Cortexa\" until the Cortexa Media Inc. registration is confirmed (user 2026-12-12: registration next week). Then set copyright_name to \"Cortexa Media Inc.\" (build adds one period) and update the two sister-site footers.",
     "contact_email": "cortexafilms@gmail.com",
     "contact_topics": [],
     "contact_heading": "Partner with Cortexa",
