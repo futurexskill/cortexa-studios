@@ -1,0 +1,62 @@
+{
+  "_note": "Central Cortexa brand registry (brief 05). Only verified destinations (checked live 2026-12-12). build.py renders the hub's brand cards and the shared 'A Cortexa brand' footer snippet from this file.",
+  "company": {
+    "name": "Cortexa",
+    "legal_name": "Cortexa Media Inc.",
+    "hub": "https://thecortexa.com/"
+  },
+  "categories": [
+    {"id": "entertainment", "title": "Entertainment"},
+    {"id": "education", "title": "Education"},
+    {"id": "financial", "title": "Financial Intelligence"}
+  ],
+  "brands": [
+    {
+      "id": "cortexa-films", "name": "Cortexa Films", "category": "entertainment", "status": "active",
+      "description": "Original short films, microdramas and series: human stories about kindness, courage and second chances, produced with AI-assisted filmmaking.",
+      "primary": {"label": "Watch on YouTube", "url": "https://www.youtube.com/@cortexafilms"},
+      "secondary": {"label": "About the studio", "url": "/films/"},
+      "logo": "/branding/brands/cortexa-films.webp",
+      "socials": [
+        {"label": "YouTube", "url": "https://www.youtube.com/@cortexafilms"},
+        {"label": "Instagram", "url": "https://www.instagram.com/cortexafilms/"},
+        {"label": "TikTok", "url": "https://www.tiktok.com/@cortexafilms"},
+        {"label": "Facebook", "url": "https://www.facebook.com/p/Cortexa-Films-61596012118510/"}
+      ]
+    },
+    {
+      "id": "futurexskills", "name": "FutureX Skills", "category": "education", "status": "active",
+      "description": "Practical courses and hands-on labs in AI engineering, data engineering and cloud, for learners worldwide.",
+      "primary": {"label": "Visit futurexskills.com", "url": "https://futurexskills.com/"},
+      "logo": "/branding/brands/futurexskills.webp",
+      "socials": [
+        {"label": "YouTube", "url": "https://www.youtube.com/@futurexskills"},
+        {"label": "Udemy", "url": "https://www.udemy.com/user/future-x-skill/"},
+        {"label": "GitHub", "url": "https://github.com/futurexskill"},
+        {"label": "LinkedIn", "url": "https://linkedin.com/company/futurexskills"}
+      ]
+    },
+    {
+      "id": "wall-street-mindset", "name": "Wall Street Mindset", "category": "financial", "status": "active",
+      "description": "Data-driven market shows that explain what the numbers say about stocks, ETFs and long-term investing.",
+      "primary": {"label": "Watch on YouTube", "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"},
+      "logo": "/branding/brands/wall-street-mindset.webp",
+      "socials": []
+    },
+    {
+      "id": "cortex-alpha", "name": "Cortex Alpha", "category": "financial", "status": "active",
+      "description": "Market analytics and research tools: dashboards, ETF and stock comparisons built on historical data.",
+      "primary": {"label": "Visit cortexalpha.ai", "url": "https://cortexalpha.ai/"},
+      "logo": "/branding/brands/cortex-alpha.webp",
+      "socials": []
+    },
+    {
+      "id": "ai-runtime", "name": "AI Runtime", "category": "education", "status": "inactive",
+      "_why": "YouTube channel renamed to FutureX Skills on 2026-12-09; no separate destination. Not shown."
+    },
+    {
+      "id": "ai-for-juniors", "name": "AI for Juniors", "category": "education", "status": "planned",
+      "_why": "Future initiative, not a live brand (brief 02). Not shown."
+    }
+  ]
+}
