@@ -79,7 +79,7 @@ pre = f'<link rel="preload" as="image" href="{e(hero[0]["poster"])}">' if hero e
 
 t = open("hub.template.html").read()
 for k, v in {"{{BRANDS}}": "\n".join(blocks), "{{JSONLD}}": json.dumps(jsonld, indent=2, ensure_ascii=False),
-             "{{COPYRIGHT}}": e(C["copyright_name"]), "{{HERO}}": "\n".join(tile(m, i < 2) for i, m in enumerate(hero)),
+             "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{HERO}}": "\n".join(tile(m, i < 2) for i, m in enumerate(hero)),
              "{{RAIL}}": "\n".join(tile(m) for m in show if m not in hero), "{{STATS}}": stats, "{{SITES}}": sites, "{{PRELOAD}}": pre,
              "{{CONTACT_TEXT}}": contact_text, "{{FOOTER_LINKS}}": foot}.items():
     assert k in t, k
