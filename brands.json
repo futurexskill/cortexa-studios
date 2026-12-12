@@ -15,7 +15,7 @@
       "id": "cortexa-films", "name": "Cortexa Films", "category": "entertainment", "status": "active",
       "description": "Original short films, microdramas and series: human stories about kindness, courage and second chances, produced with AI-assisted filmmaking.",
       "primary": {"label": "Watch on YouTube", "url": "https://www.youtube.com/@cortexafilms"},
-      "secondary": {"label": "About the studio", "url": "/films/"},
+      "secondary": {"label": "About the studio", "url": "/films.html"},
       "logo": "/branding/brands/cortexa-films.webp",
       "socials": [
         {"label": "YouTube", "url": "https://www.youtube.com/@cortexafilms"},
