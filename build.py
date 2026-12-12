@@ -60,7 +60,8 @@ if email:
     jsonld["contactPoint"] = {"@type": "ContactPoint", "contactType": "business enquiries", "email": email}
 
 topics = "\n".join(f'        <li><strong>{e(x["title"])}</strong><span>{e(x["text"])}</span></li>' for x in C["contact_topics"])
-contact_text = e(C["contact_lead"])
+contact_text = (f'For collaborations and brand partnerships, write to us at <a href="mailto:{e(email)}?subject=Partnership%20enquiry">{e(email)}</a>.'
+                if email else "For collaborations and brand partnerships, reach out through any of our brand channels.")
 subject = "Partnership%20enquiry"
 close = f'<p class="close">{e(C["contact_close"])}</p>\n        ' if C.get("contact_close") else ""
 contact_btn = (close + f'<p class="mail"><a class="btn primary" href="mailto:{e(email)}?subject={subject}">{e(C["contact_button"])}</a>'
@@ -79,8 +80,8 @@ pre = f'<link rel="preload" as="image" href="{e(hero[0]["poster"])}">' if hero e
 t = open("hub.template.html").read()
 for k, v in {"{{BRANDS}}": "\n".join(blocks), "{{JSONLD}}": json.dumps(jsonld, indent=2, ensure_ascii=False),
              "{{COPYRIGHT}}": e(C["copyright_name"]), "{{HERO}}": "\n".join(tile(m, i < 2) for i, m in enumerate(hero)),
-             "{{RAIL}}": "\n".join(tile(m) for m in show if m not in hero), "{{STATS}}": stats, "{{SITES}}": sites, "{{TOPICS}}": topics, "{{PRELOAD}}": pre,
-             "{{CONTACT_TEXT}}": contact_text, "{{CONTACT_HEADING}}": e(C["contact_heading"]), "{{CONTACT_BUTTON}}": contact_btn, "{{FOOTER_LINKS}}": foot}.items():
+             "{{RAIL}}": "\n".join(tile(m) for m in show if m not in hero), "{{STATS}}": stats, "{{SITES}}": sites, "{{PRELOAD}}": pre,
+             "{{CONTACT_TEXT}}": contact_text, "{{FOOTER_LINKS}}": foot}.items():
     assert k in t, k
     t = t.replace(k, v)
 assert "{{" not in t

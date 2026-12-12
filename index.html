@@ -198,6 +198,14 @@
   .topics li{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--card)}
   .topics strong{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
   .topics span{font-size:15px;color:var(--dim)}
+  .slim{padding:40px 0}
+  .quiet{font-size:15px;color:var(--faint);text-align:center}
+  .quiet a{color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+  .quiet a:hover{color:var(--text)}
+  .cbar{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .cbar h2{font-size:clamp(22px,2.4vw,28px)}
+  .cbar p{margin-top:4px}
+  .cbar .mail{margin-top:0}
   .mail{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .mail .addr{font-size:14px;color:var(--faint);text-decoration:none}
   .mail .addr:hover{color:var(--text);text-decoration:underline}
@@ -363,18 +371,9 @@
     </div>
   </section>
 
-  <section id="contact" class="alt">
-    <div class="wrap contact">
-      <div>
-        <div class="eyebrow">Contact</div>
-        <h2 class="h2b">Partner with Cortexa</h2>
-        <p>Reach engaged audiences through storytelling, entertainment and learning.</p>
-        <p class="mail"><a class="btn primary" href="mailto:cortexafilms@gmail.com?subject=Partnership%20enquiry">Explore a Partnership</a><a class="addr" href="mailto:cortexafilms@gmail.com">cortexafilms@gmail.com</a></p>
-      </div>
-      <ul class="topics">
-        <li><strong>Brand Partnerships</strong><span>Collaborations across our brands.</span></li>
-        <li><strong>Sponsorships</strong><span>Authentic integrations our audiences trust.</span></li>
-      </ul>
+  <section id="contact" class="alt slim" aria-label="Contact">
+    <div class="wrap">
+      <p class="quiet">For collaborations and brand partnerships, write to us at <a href="mailto:cortexafilms@gmail.com?subject=Partnership%20enquiry">cortexafilms@gmail.com</a>.</p>
     </div>
   </section>
 </main>
