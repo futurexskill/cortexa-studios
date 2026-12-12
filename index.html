@@ -139,6 +139,10 @@
   .site .d{display:block;font-size:14px;color:var(--dim)}
   .site .u{display:block;font-size:13px;color:var(--accent);margin-top:2px}
   .site .arr{margin-left:auto;color:var(--text);font-size:22px}
+  .kpis{list-style:none;display:flex;gap:44px;margin-top:30px;flex-wrap:wrap}
+  .kpis li{padding-left:16px;border-left:2px solid rgba(233,184,114,.5)}
+  .kpis b{display:block;font-size:clamp(28px,3vw,38px);color:var(--text);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .kpis span{font-size:14px;color:var(--faint)}
   .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
   .stats ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
   .stats li{padding:40px 24px;text-align:center}
@@ -212,9 +216,15 @@
     nav a{font-size:13px;white-space:nowrap}
     .logo{letter-spacing:.24em;font-size:15px}
     nav li.hide-s{display:none}
-    .stats li{padding:24px 6px}
-    .stats b{font-size:24px}
-    .stats span{display:block;font-size:12px;line-height:1.35;margin-top:4px}
+    .hero{padding:92px 0 48px}
+    .hero h1{font-size:40px;margin:10px 0 14px}
+    .hero p.lead{font-size:15.5px;line-height:1.55}
+    .kpis{margin-top:20px}
+    .cta{margin-top:22px}
+    .kpis{gap:12px;display:grid;grid-template-columns:repeat(3,1fr)}
+    .kpis li{padding-left:10px}
+    .kpis b{font-size:24px}
+    .kpis span{display:block;font-size:12px;line-height:1.35;margin-top:2px}
     .topics{grid-template-columns:1fr}
     .sites{grid-template-columns:1fr}
     .site{padding:18px}
@@ -248,6 +258,11 @@
         <div class="eyebrow">Storytelling, reimagined</div>
         <h1 id="hero-title">Stories. Knowledge.<br>Intelligence.</h1>
         <p class="lead">Cortexa is an independent digital media and technology company. We build audience-first brands in original entertainment, practical education and data-driven financial intelligence, made by a human-led team that uses AI to work faster and reach further.</p>
+        <ul class="kpis" aria-label="Cortexa at a glance">
+      <li><b>50M+</b><span>views across our channels</span></li>
+      <li><b>200K+</b><span>followers across our brands</span></li>
+      <li><b>4</b><span>independent brands</span></li>
+        </ul>
         <div class="cta">
           <a class="btn primary" href="#featured">Watch now</a>
           <a class="btn ghost" href="#brands">Explore our brands</a>
@@ -266,14 +281,6 @@
       </div>
     </div>
   </section>
-
-  <div class="stats" aria-label="Cortexa at a glance">
-    <ul class="wrap">
-      <li><b>50M+</b><span>views across our channels</span></li>
-      <li><b>200K+</b><span>followers across our brands</span></li>
-      <li><b>4</b><span>independent brands</span></li>
-    </ul>
-  </div>
 
   <section id="showing">
     <div class="wrap">
