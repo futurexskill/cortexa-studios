@@ -151,16 +151,21 @@
   .stats span{font-size:14px;color:var(--faint)}
 
   section{padding:104px 0}
-  .head{max-width:700px;margin-bottom:44px}
+  .head{max-width:980px;margin-bottom:44px}
+  .head p{max-width:760px}
   .head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin-top:12px}
   .head p{margin-top:14px;font-size:17px}
 
   .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,calc((100% - 64px)/5));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
   .rail .tile{scroll-snap-align:start}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
+  .split .head{margin-bottom:0}
+  .split .rail{grid-auto-columns:minmax(170px,1fr)}
+  .cardcat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
 
   .cat{margin-top:44px}
   .cat h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
   .card{position:relative;border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--card);display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
   .card:hover{border-color:var(--line-2);transform:translateY(-2px)}
   .card .top{display:flex;align-items:center;gap:14px}
@@ -208,7 +213,8 @@
     .wall{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:44px;padding-bottom:6px}
     .wall .tile{scroll-snap-align:start}
     .wall .tile:nth-child(even){margin-top:0}
-    .about,.contact{grid-template-columns:1fr;gap:32px}
+    .about,.contact,.split{grid-template-columns:1fr;gap:32px}
+    .split .rail{grid-auto-columns:minmax(170px,32%)}
     section{padding:76px 0}
   }
   @media (max-width:600px){
@@ -283,7 +289,7 @@
   </section>
 
   <section id="showing">
-    <div class="wrap">
+    <div class="wrap split">
       <div class="head">
         <div class="eyebrow">More to watch</div>
         <h2>Watched by millions. Made to be remembered.</h2>
@@ -304,40 +310,31 @@
         <h2>One company. Independent brands, each built for its audience.</h2>
         <p>Every Cortexa brand keeps its own voice, community and home on the web. Shared standards sit underneath: careful research, honest presentation and a human editor behind every release.</p>
       </div>
-      <div class="cat">
-        <h3>Entertainment</h3>
-        <div class="grid">
+      <div class="grid">
         <article class="card">
+          <div class="cardcat">Entertainment</div>
           <div class="top"><img src="/branding/brands/cortexa-films.webp" alt="" width="52" height="52" loading="lazy"><div><h4>Cortexa Films</h4><div class="dom">youtube.com</div></div></div>
           <p>Original short films, microdramas and series: human stories about kindness, courage and second chances, produced with AI-assisted filmmaking.</p>
           <div class="links"><a class="go" href="https://www.youtube.com/@cortexafilms" target="_blank" rel="noopener">Watch on YouTube →</a> <a class="soc" href="https://www.instagram.com/cortexafilms/" target="_blank" rel="noopener">Instagram</a> <a class="soc" href="https://www.tiktok.com/@cortexafilms" target="_blank" rel="noopener">TikTok</a> <a class="soc" href="https://www.facebook.com/p/Cortexa-Films-61596012118510/" target="_blank" rel="noopener">Facebook</a></div>
         </article>
-        </div>
-      </div>
-      <div class="cat">
-        <h3>Education</h3>
-        <div class="grid">
         <article class="card">
+          <div class="cardcat">Education</div>
           <div class="top"><img src="/branding/brands/futurexskills.webp" alt="" width="52" height="52" loading="lazy"><div><h4>FutureX Skills</h4><div class="dom">futurexskills.com</div></div></div>
           <p>Practical courses and hands-on labs in AI engineering, data engineering and cloud, for learners worldwide.</p>
           <div class="links"><a class="go" href="https://futurexskills.com/" target="_blank" rel="noopener">Visit futurexskills.com →</a> <a class="soc" href="https://www.youtube.com/@futurexskills" target="_blank" rel="noopener">YouTube</a> <a class="soc" href="https://www.udemy.com/user/future-x-skill/" target="_blank" rel="noopener">Udemy</a> <a class="soc" href="https://github.com/futurexskill" target="_blank" rel="noopener">GitHub</a> <a class="soc" href="https://linkedin.com/company/futurexskills" target="_blank" rel="noopener">LinkedIn</a></div>
         </article>
-        </div>
-      </div>
-      <div class="cat">
-        <h3>Financial Intelligence</h3>
-        <div class="grid">
         <article class="card">
+          <div class="cardcat">Financial Intelligence</div>
           <div class="top"><img src="/branding/brands/wall-street-mindset.webp" alt="" width="52" height="52" loading="lazy"><div><h4>Wall Street Mindset</h4><div class="dom">youtube.com</div></div></div>
           <p>Data-driven market shows that explain what the numbers say about stocks, ETFs and long-term investing.</p>
           <div class="links"><a class="go" href="https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw" target="_blank" rel="noopener">Watch on YouTube →</a> <a class="soc" href="https://www.instagram.com/wall_street_mindset/" target="_blank" rel="noopener">Instagram</a></div>
         </article>
         <article class="card">
+          <div class="cardcat">Financial Intelligence</div>
           <div class="top"><img src="/branding/brands/cortex-alpha.webp" alt="" width="52" height="52" loading="lazy"><div><h4>Cortex Alpha</h4><div class="dom">cortexalpha.ai</div></div></div>
           <p>Market analytics and research tools: dashboards, ETF and stock comparisons built on historical data.</p>
           <div class="links"><a class="go" href="https://cortexalpha.ai/" target="_blank" rel="noopener">Visit cortexalpha.ai →</a></div>
         </article>
-        </div>
       </div>
     </div>
   </section>

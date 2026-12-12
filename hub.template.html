@@ -102,16 +102,21 @@
   .stats span{font-size:14px;color:var(--faint)}
 
   section{padding:104px 0}
-  .head{max-width:700px;margin-bottom:44px}
+  .head{max-width:980px;margin-bottom:44px}
+  .head p{max-width:760px}
   .head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin-top:12px}
   .head p{margin-top:14px;font-size:17px}
 
   .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,calc((100% - 64px)/5));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
   .rail .tile{scroll-snap-align:start}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
+  .split .head{margin-bottom:0}
+  .split .rail{grid-auto-columns:minmax(170px,1fr)}
+  .cardcat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
 
   .cat{margin-top:44px}
   .cat h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
   .card{position:relative;border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--card);display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
   .card:hover{border-color:var(--line-2);transform:translateY(-2px)}
   .card .top{display:flex;align-items:center;gap:14px}
@@ -159,7 +164,8 @@
     .wall{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:44px;padding-bottom:6px}
     .wall .tile{scroll-snap-align:start}
     .wall .tile:nth-child(even){margin-top:0}
-    .about,.contact{grid-template-columns:1fr;gap:32px}
+    .about,.contact,.split{grid-template-columns:1fr;gap:32px}
+    .split .rail{grid-auto-columns:minmax(170px,32%)}
     section{padding:76px 0}
   }
   @media (max-width:600px){
@@ -227,7 +233,7 @@
   </section>
 
   <section id="showing">
-    <div class="wrap">
+    <div class="wrap split">
       <div class="head">
         <div class="eyebrow">More to watch</div>
         <h2>Watched by millions. Made to be remembered.</h2>

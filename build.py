@@ -36,16 +36,13 @@ def card(b):
         links.append(f'<a class="go" href="{e(b["secondary"]["url"])}"{ext(b["secondary"]["url"])}>{e(b["secondary"]["label"])}</a>')
     links += [f'<a class="soc" href="{e(s["url"])}"{ext(s["url"])}>{e(s["label"])}</a>' for s in b.get("socials", [])
               if s["url"] != b["primary"]["url"]]
-    return (f'        <article class="card">\n          <div class="top"><img src="{e(b["logo"])}" alt="" width="52" height="52" loading="lazy">'
+    return (f'        <article class="card">\n          <div class="cardcat">{e(CAT[b["category"]])}</div>\n          <div class="top"><img src="{e(b["logo"])}" alt="" width="52" height="52" loading="lazy">'
             f'<div><h4>{e(b["name"])}</h4><div class="dom">{e(dom)}</div></div></div>\n'
             f'          <p>{e(b["description"])}</p>\n          <div class="links">{" ".join(links)}</div>\n        </article>')
 
-blocks = []
-for c in R["categories"]:
-    bs = [b for b in live if b["category"] == c["id"]]
-    if bs:
-        blocks.append(f'      <div class="cat">\n        <h3>{e(c["title"])}</h3>\n        <div class="grid">\n'
-                      + "\n".join(card(b) for b in bs) + "\n        </div>\n      </div>")
+CAT = {c["id"]: c["title"] for c in R["categories"]}
+order = [b for c in R["categories"] for b in live if b["category"] == c["id"]]   # grouped by category, one grid
+blocks = ['      <div class="grid">\n' + "\n".join(card(b) for b in order) + "\n      </div>"]
 
 show = [m for m in R["showcase"] if m["brand"] in byid]
 hero = [m for m in show if m.get("hero")][:5]
