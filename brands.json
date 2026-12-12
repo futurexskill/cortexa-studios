@@ -131,14 +131,14 @@
   ],
   "stats": [
     {
-      "value": "11M+",
-      "label": "views across our YouTube channels",
+      "value": "10M+",
+      "label": "views across our channels",
       "_source": "YouTube Data API channels.list 2026-12-12: WSM 58,373 + FutureX Skills 10,152 + Cortexa Films 11,311,441 = 11,379,966"
     },
     {
-      "value": "100,000+",
-      "label": "learners in FutureX Skills courses",
-      "_source": "approved brand copy 'Trusted by 100,000+ learners' (Udemy)"
+      "value": "100K+",
+      "label": "followers across our brands",
+      "_source": "user-confirmed 2026-12-12 (YouTube, Instagram, TikTok, Facebook, LinkedIn, Udemy)"
     },
     {
       "value": "{brand_count}",
