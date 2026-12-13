@@ -133,3 +133,9 @@ disabling can take several minutes to propagate.
 - Deploy: upload changed files with `aws s3 cp` + invalidate (see above). Rollback copies:
   `~/Desktop/AI-Street-archive/thecortexa-rollback-20261212b/`.
 - Contact email still unset (`company.contact_email` in brands.json).
+
+## 2026-12-13: Three brands (live)
+
+- Cortexa Films, Cortex Alpha (Wall Street Mindset = its channel), Cortexa AI. FutureX Skills is still our brand but not highlighted here;
+  futurexskills.com no longer carries the "A Cortexa brand" footer. Partnership/contact section removed (not ready yet). Stats unchanged.
+- Rollback copies of both live sites: `~/Desktop/AI-Street-archive/sites-rollback-20261213/`.
