@@ -92,7 +92,8 @@
   header{position:fixed;inset:0 0 auto 0;z-index:10;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
   header.solid{background:rgba(7,8,11,.88);backdrop-filter:blur(12px);border-color:var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{font-weight:800;letter-spacing:.32em;color:var(--text);text-decoration:none;font-size:17px}
+  .logo{font-weight:800;letter-spacing:.32em;color:var(--text);text-decoration:none;font-size:17px;display:inline-flex;align-items:center;gap:12px}
+  .logo img{width:46px;height:46px;flex:none}
   nav ul{display:flex;gap:30px;list-style:none}
   nav a{text-decoration:none;color:var(--dim);font-size:14px;font-weight:500}
   nav a:hover{color:var(--text)}
@@ -221,7 +222,8 @@
   @media (max-width:600px){
     nav ul{gap:16px}
     nav a{font-size:13px;white-space:nowrap}
-    .logo{letter-spacing:.24em;font-size:15px}
+    .logo{letter-spacing:.24em;font-size:15px;gap:9px}
+    .logo img{width:38px;height:38px}
     nav li.hide-s{display:none}
     .hero{padding:92px 0 48px}
     .hero h1{font-size:40px;margin:10px 0 14px}
@@ -245,7 +247,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header id="hdr">
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Cortexa home">CORTEXA</a>
+    <a class="logo" href="#top" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="46" height="46">CORTEXA</a>
     <nav aria-label="Main">
       <ul>
         <li class="hide-s"><a href="#showing">Watch</a></li>
