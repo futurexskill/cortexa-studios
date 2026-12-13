@@ -5,12 +5,7 @@
     "hub": "https://thecortexa.com/",
     "copyright_name": "Cortexa",
     "_legal": "Copyright/legalName = \"Cortexa\" until the Cortexa Media Inc. registration is confirmed (user 2026-12-12: registration next week). Then set copyright_name to \"Cortexa Media Inc.\" (build adds one period) and update the two sister-site footers.",
-    "contact_email": "cortexafilms@gmail.com",
-    "contact_topics": [],
-    "contact_heading": "Partner with Cortexa",
-    "contact_lead": "Open to brand partnerships.",
-    "contact_close": "",
-    "contact_button": "Explore a Partnership"
+    "_contact": "Partnership/contact section removed from the home page (user 2026-12-13: not ready yet). Old text: git history, commit 454d639."
   },
   "categories": [
     {
@@ -62,63 +57,39 @@
       "name": "Cortex Alpha",
       "category": "financial",
       "status": "active",
-      "description": "Market analytics and research tools: dashboards, ETF and stock comparisons built on historical data.",
+      "description": "Data-driven financial intelligence: market dashboards, ETF and stock comparisons, and the Wall Street Mindset show on what the numbers say.",
       "primary": {
         "label": "Visit cortexalpha.ai",
         "url": "https://cortexalpha.ai/"
       },
       "logo": "/branding/brands/cortex-alpha.webp",
-      "socials": []
-    },
-    {
-      "id": "wall-street-mindset",
-      "name": "Wall Street Mindset",
-      "category": "financial",
-      "status": "active",
-      "description": "Data-driven market shows that explain what the numbers say about stocks, ETFs and long-term investing.",
-      "primary": {
-        "label": "Watch on YouTube",
-        "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"
-      },
-      "logo": "/branding/brands/wall-street-mindset.webp",
       "socials": [
         {
-          "label": "YouTube",
+          "label": "Wall Street Mindset on YouTube",
           "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"
         },
         {
           "label": "Instagram",
           "url": "https://www.instagram.com/wall_street_mindset/"
         }
-      ]
+      ],
+      "_note": "Wall Street Mindset is Cortex Alpha's channel, not a separate brand (user 2026-12-13). Three brands under Cortexa: Cortexa Films, Cortex Alpha, Cortexa AI. FutureX Skills is not a Cortexa brand."
     },
     {
-      "id": "futurexskills",
-      "name": "FutureX Skills",
+      "id": "cortexa-ai",
+      "name": "Cortexa AI",
       "category": "education",
       "status": "active",
-      "description": "Practical courses and hands-on labs in AI engineering, data engineering and cloud, for learners worldwide.",
+      "description": "Artificial intelligence for everyone: AI news, new models and big ideas explained with clear, simple visuals.",
       "primary": {
-        "label": "Visit futurexskills.com",
-        "url": "https://futurexskills.com/"
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/@TheCortexaAI"
       },
-      "logo": "/branding/brands/futurexskills.webp",
+      "logo": "/branding/brands/cortexa-ai.webp",
       "socials": [
         {
           "label": "YouTube",
-          "url": "https://www.youtube.com/@futurexskills"
-        },
-        {
-          "label": "Udemy",
-          "url": "https://www.udemy.com/user/future-x-skill/"
-        },
-        {
-          "label": "GitHub",
-          "url": "https://github.com/futurexskill"
-        },
-        {
-          "label": "LinkedIn",
-          "url": "https://linkedin.com/company/futurexskills"
+          "url": "https://www.youtube.com/@TheCortexaAI"
         }
       ]
     },
@@ -127,7 +98,7 @@
       "name": "AI Runtime",
       "category": "education",
       "status": "inactive",
-      "_why": "YouTube channel renamed to FutureX Skills on 2026-12-09; no separate destination. Not shown."
+      "_why": "Renamed to FutureX Skills on 2026-12-09, which is not a Cortexa brand (user 2026-12-13). Not shown."
     },
     {
       "id": "ai-for-juniors",
@@ -165,7 +136,7 @@
       "kind": "Film"
     },
     {
-      "brand": "wall-street-mindset",
+      "brand": "cortex-alpha",
       "kind": "Finance",
       "title": "S&P 500 Broke Its 200-Day Average. What Happened Next?",
       "youtube": "kLAykXQiEGU",
@@ -182,11 +153,11 @@
       "hero": true
     },
     {
-      "brand": "futurexskills",
+      "brand": "cortexa-ai",
       "kind": "AI",
-      "title": "AI Agent vs Agentic AI: The Real Difference",
-      "youtube": "8XmmAvIpUbQ",
-      "poster": "/branding/films/8XmmAvIpUbQ.webp",
+      "title": "How GPT-6.3 Astra Actually Watches a Video",
+      "youtube": "2YgayIOffEw",
+      "poster": "/branding/films/2YgayIOffEw.webp",
       "hero": true
     },
     {
@@ -224,7 +195,7 @@
   ],
   "featured_sites": [
     "cortex-alpha",
-    "futurexskills"
+    "cortexa-ai"
   ],
   "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side)."
 }

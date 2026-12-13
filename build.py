@@ -50,7 +50,7 @@ stats = "\n".join(f'      <li><b>{e(s["value"].replace("{brand_count}", str(len(
 
 jsonld = {"@context": "https://schema.org", "@type": "Organization", "@id": C["hub"] + "#organization",
           "name": C["name"], "url": C["hub"], "logo": C["hub"] + "branding/cortexa-new-profile.png",
-          "description": "Independent digital media and technology company creating original entertainment, practical education and data-driven financial intelligence.",
+          "description": "Independent digital media and technology company creating original entertainment, accessible AI education and data-driven financial intelligence.",
           "foundingLocation": {"@type": "Place", "name": "Vancouver, British Columbia, Canada"},
           "subOrganization": [{"@type": "Organization", "name": b["name"],
                                "url": b["primary"]["url"] if b["primary"]["url"].startswith("http") else C["hub"]} for b in live],
@@ -61,16 +61,8 @@ email = C.get("contact_email")
 if email:
     jsonld["contactPoint"] = {"@type": "ContactPoint", "contactType": "business enquiries", "email": email}
 
-topics = "\n".join(f'        <li><strong>{e(x["title"])}</strong><span>{e(x["text"])}</span></li>' for x in C["contact_topics"])
-contact_text = (f'For collaborations and brand partnerships, write to us at <a href="mailto:{e(email)}?subject=Partnership%20enquiry">{e(email)}</a>.'
-                if email else "For collaborations and brand partnerships, reach out through any of our brand channels.")
-subject = "Partnership%20enquiry"
-close = f'<p class="close">{e(C["contact_close"])}</p>\n        ' if C.get("contact_close") else ""
-contact_btn = (close + f'<p class="mail"><a class="btn primary" href="mailto:{e(email)}?subject={subject}">{e(C["contact_button"])}</a>'
-               f'<a class="addr" href="mailto:{e(email)}">{e(email)}</a></p>') if email else close
-
 foot = "\n".join(f'      <li><a href="{e(b["primary"]["url"])}"{ext(b["primary"]["url"])}>{e(b["name"])}</a></li>' for b in live)
-LINE = {"futurexskills": "AI engineering, data and cloud courses with hands-on labs",
+LINE = {"cortexa-ai": "AI news and ideas explained simply, for everyone",
         "cortex-alpha": "Market dashboards, ETF and stock research tools"}
 sites = "\n".join(
     f'        <a class="site" href="{e(byid[i]["primary"]["url"])}"{ext(byid[i]["primary"]["url"])}><img src="{e(byid[i]["logo"])}" alt="" width="56" height="56">'
@@ -83,7 +75,7 @@ t = open("hub.template.html").read()
 for k, v in {"{{BRANDS}}": "\n".join(blocks), "{{JSONLD}}": json.dumps(jsonld, indent=2, ensure_ascii=False),
              "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{HERO}}": "\n".join(tile(m, i < 2) for i, m in enumerate(hero)),
              "{{RAIL}}": "\n".join(tile(m) for m in show if m not in hero), "{{STATS}}": stats, "{{SITES}}": sites, "{{PRELOAD}}": pre,
-             "{{CONTACT_TEXT}}": contact_text, "{{FOOTER_LINKS}}": foot}.items():
+             "{{FOOTER_LINKS}}": foot}.items():
     assert k in t, k
     t = t.replace(k, v)
 assert "{{" not in t
