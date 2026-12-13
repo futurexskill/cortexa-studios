@@ -134,12 +134,10 @@
   .card .soc:hover{color:var(--text);text-decoration:underline}
 
   .alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .about{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+  .about{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+  .abouttext{padding-top:30px}
   .about p+p{margin-top:14px}
   .h2b{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:12px 0 18px}
-  .pillars{display:grid;gap:14px}
-  .pillar{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--card)}
-  .pillar strong{display:block;color:var(--text);margin-bottom:4px}
   .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
   .topics{list-style:none;display:grid;grid-template-columns:1fr;gap:14px}
   .topics li{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--card)}
@@ -177,6 +175,7 @@
     .wall .tile{scroll-snap-align:start}
     .wall .tile:nth-child(even){margin-top:0}
     .about,.contact,.split{grid-template-columns:1fr;gap:32px}
+    .abouttext{padding-top:0}
     .split .rail{grid-auto-columns:minmax(170px,32%)}
     section{padding:76px 0}
   }
@@ -273,13 +272,10 @@
       <div>
         <div class="eyebrow">About</div>
         <h2 class="h2b">Human creativity. Intelligent technology. Global impact.</h2>
+      </div>
+      <div class="abouttext">
         <p>Founded in Vancouver, Canada, Cortexa is an independent, AI-native media and technology company creating original entertainment, practical education and data-driven financial intelligence for a global audience.</p>
         <p>We combine human creativity with artificial intelligence to build enduring brands, original intellectual property and innovative digital products. Each brand maintains its own identity and editorial independence, powered by shared Cortexa technology and production capabilities.</p>
-      </div>
-      <div class="pillars">
-        <div class="pillar"><strong>Original entertainment</strong>Short films, microdramas and series from Cortexa Films.</div>
-        <div class="pillar"><strong>Practical education</strong>Courses and hands-on labs from FutureX Skills.</div>
-        <div class="pillar"><strong>Financial intelligence</strong>Market shows from Wall Street Mindset and analytics from Cortex Alpha.</div>
       </div>
     </div>
   </section>
