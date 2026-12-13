@@ -222,9 +222,6 @@
       "kind": "Film"
     }
   ],
-  "featured_sites": [
-    "futurexskills",
-    "cortex-alpha"
-  ],
+  "featured_sites": ["cortex-alpha", "futurexskills"],
   "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side)."
 }
