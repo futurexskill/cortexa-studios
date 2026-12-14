@@ -139,3 +139,9 @@ disabling can take several minutes to propagate.
 - Cortexa Films, Cortex Alpha (Wall Street Mindset = its channel), Cortexa AI. FutureX Skills is still our brand but not highlighted here;
   futurexskills.com no longer carries the "A Cortexa brand" footer. Partnership/contact section removed (not ready yet). Stats unchanged.
 - Rollback copies of both live sites: `~/Desktop/AI-Street-archive/sites-rollback-20261213/`.
+
+## 2026-12-14: Two brands, finance removed (live)
+
+- The site shows only Cortexa Films and Cortexa AI. The finance business is kept separate: no name, link, logo, video or show of it on
+  thecortexa.com (user). This replaces the three-brand setup above. The "independent brands" counter was removed.
+- Share image is now `branding/cortexa-og-v3.jpg`. Rollback copy: `~/Desktop/AI-Street-archive/thecortexa-rollback-20261214/`.

@@ -13,10 +13,6 @@
       "title": "Entertainment"
     },
     {
-      "id": "financial",
-      "title": "Financial Intelligence"
-    },
-    {
       "id": "education",
       "title": "Artificial Intelligence"
     }
@@ -51,29 +47,6 @@
           "url": "https://www.facebook.com/p/Cortexa-Films-61596012118510/"
         }
       ]
-    },
-    {
-      "id": "cortex-alpha",
-      "name": "Cortex Alpha",
-      "category": "financial",
-      "status": "active",
-      "description": "Data-driven financial intelligence: market dashboards, ETF and stock comparisons, and the Wall Street Mindset show on what the numbers say.",
-      "primary": {
-        "label": "Visit cortexalpha.ai",
-        "url": "https://cortexalpha.ai/"
-      },
-      "logo": "/branding/brands/cortex-alpha.webp",
-      "socials": [
-        {
-          "label": "Wall Street Mindset on YouTube",
-          "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"
-        },
-        {
-          "label": "Instagram",
-          "url": "https://www.instagram.com/wall_street_mindset/"
-        }
-      ],
-      "_note": "Wall Street Mindset is Cortex Alpha's channel, not a separate brand (user 2026-12-13). Three brands under Cortexa: Cortexa Films, Cortex Alpha, Cortexa AI. FutureX Skills is still our brand, just not highlighted on this site (user)."
     },
     {
       "id": "cortexa-ai",
@@ -118,11 +91,6 @@
       "value": "200K+",
       "label": "followers across our brands",
       "_source": "user-confirmed 2026-12-12: all brand channels incl. Julia Instagram (not linked) and Udemy learners"
-    },
-    {
-      "value": "{brand_count}",
-      "label": "independent brands",
-      "_source": "computed from active brands"
     }
   ],
   "_showcase_note": "Hero wall + rail, in this order. hero:true = hero wall (5 fit, 3rd = center). kind = label. Source: youtube = video id, instagram = post shortcode (both play in the click-to-load pop-up), or url = any link.",
@@ -134,14 +102,6 @@
       "poster": "/branding/films/_pJvtsIflkc.webp",
       "hero": true,
       "kind": "Film"
-    },
-    {
-      "brand": "cortex-alpha",
-      "kind": "Finance",
-      "title": "S&P 500 Broke Its 200-Day Average. What Happened Next?",
-      "youtube": "kLAykXQiEGU",
-      "poster": "/branding/films/kLAykXQiEGU.webp",
-      "hero": true
     },
     {
       "brand": "cortexa-films",
@@ -173,7 +133,7 @@
       "title": "Graduates Mocked a Homeless Man",
       "youtube": "7377G_di6mk",
       "poster": "/branding/films/7377G_di6mk.webp",
-      "hero": false,
+      "hero": true,
       "kind": "Film"
     },
     {
@@ -194,8 +154,9 @@
     }
   ],
   "featured_sites": [
-    "cortex-alpha",
+    "cortexa-films",
     "cortexa-ai"
   ],
-  "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side)."
+  "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side).",
+  "_brands_note": "Two brands on this site: Cortexa Films and Cortexa AI. The finance business is separate and is never mentioned here (user 2026-12-14)."
 }

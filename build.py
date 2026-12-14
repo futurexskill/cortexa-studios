@@ -1,7 +1,7 @@
 """Render the Cortexa hub (index.html) from brands.json + hub.template.html.
 Run: python3 build.py   (no dependencies). Edit brands.json, never the generated index.html.
 Add a brand: append to "brands" (status active) with a category id; a new category = add to "categories".
-Add media (film/finance/AI/tech): append to "showcase"; hero:true puts it in the hero wall."""
+Add media (film/AI/tech): append to "showcase"; hero:true puts it in the hero wall."""
 import json, html
 from urllib.parse import urlparse
 
@@ -50,7 +50,7 @@ stats = "\n".join(f'      <li><b>{e(s["value"].replace("{brand_count}", str(len(
 
 jsonld = {"@context": "https://schema.org", "@type": "Organization", "@id": C["hub"] + "#organization",
           "name": C["name"], "url": C["hub"], "logo": C["hub"] + "branding/cortexa-new-profile.png",
-          "description": "Independent digital media and technology company creating original entertainment, clear AI insights and data-driven financial intelligence.",
+          "description": "Independent digital media and technology company creating original entertainment and clear AI insights.",
           "foundingLocation": {"@type": "Place", "name": "Vancouver, British Columbia, Canada"},
           "subOrganization": [{"@type": "Organization", "name": b["name"],
                                "url": b["primary"]["url"] if b["primary"]["url"].startswith("http") else C["hub"]} for b in live],
@@ -62,8 +62,8 @@ if email:
     jsonld["contactPoint"] = {"@type": "ContactPoint", "contactType": "business enquiries", "email": email}
 
 foot = "\n".join(f'      <li><a href="{e(b["primary"]["url"])}"{ext(b["primary"]["url"])}>{e(b["name"])}</a></li>' for b in live)
-LINE = {"cortexa-ai": "AI news and ideas explained simply, for everyone",
-        "cortex-alpha": "Market dashboards, ETF and stock research tools"}
+LINE = {"cortexa-films": "Original short films, microdramas and series",
+        "cortexa-ai": "AI news and ideas explained simply, for everyone"}
 sites = "\n".join(
     f'        <a class="site" href="{e(byid[i]["primary"]["url"])}"{ext(byid[i]["primary"]["url"])}><img src="{e(byid[i]["logo"])}" alt="" width="56" height="56">'
     f'<span><span class="n">{e(byid[i]["name"])}</span><span class="d">{e(LINE.get(i, byid[i]["description"]))}</span>'

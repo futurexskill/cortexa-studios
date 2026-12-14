@@ -1,5 +1,5 @@
-"""Share image (Open Graph / X) for thecortexa.com: headline + the hero's film / finance / AI posters.
-Run: python3 make_og.py  -> branding/cortexa-og-v2.jpg (1200x630)."""
+"""Share image (Open Graph / X) for thecortexa.com: headline + the hero's film and AI posters.
+Run: python3 make_og.py  -> branding/cortexa-og-v3.jpg (1200x630)."""
 import json
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -14,10 +14,10 @@ glow = Image.new("L", (W, H), 0)
 ImageDraw.Draw(glow).ellipse((620, 80, 1260, 640), fill=60)
 im.paste(Image.new("RGB", (W, H), (233, 184, 114)), mask=glow.filter(ImageFilter.GaussianBlur(120)).point(lambda v: v // 3))
 
-# posters: the hero order film, finance, film(IG), AI, film -> pick film / finance / AI
+# posters: film / AI / film
 R = json.load(open("brands.json"))
 hero = [m for m in R["showcase"] if m.get("hero")]
-pick = [hero[0], hero[1], hero[3]]
+pick = [hero[0], next(m for m in hero if m["kind"] == "AI"), hero[3]]
 pw, ph = 168, 299
 x0, y0 = 600, 150
 for i, m in enumerate(pick):
@@ -35,7 +35,7 @@ d.text((72, 168), "Stories.", font=f(72, 1), fill=TEXT)
 d.text((72, 246), "Knowledge.", font=f(72, 1), fill=TEXT)
 d.text((72, 324), "Intelligence.", font=f(72, 1), fill=TEXT)
 d.text((74, 432), "Independent digital media & technology", font=f(24, 0), fill=DIM)
-d.text((74, 466), "Films  ·  AI  ·  Financial intelligence", font=f(24, 0), fill=DIM)
+d.text((74, 466), "Films  ·  Artificial intelligence", font=f(24, 0), fill=DIM)
 d.text((74, 540), "thecortexa.com", font=f(20, 1), fill=ACC)
-im.save("branding/cortexa-og-v2.jpg", quality=88)
-print("branding/cortexa-og-v2.jpg", im.size)
+im.save("branding/cortexa-og-v3.jpg", quality=88)
+print("branding/cortexa-og-v3.jpg", im.size)
