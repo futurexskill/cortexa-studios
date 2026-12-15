@@ -106,9 +106,9 @@
     {
       "brand": "cortexa-ai",
       "kind": "AI",
-      "title": "Stay Ahead of AI",
-      "youtube": "80_xUhow3H4",
-      "poster": "/branding/films/80_xUhow3H4.webp",
+      "title": "Everyone Talks About AI",
+      "youtube": "1aSVCklOMvE",
+      "poster": "/branding/films/1aSVCklOMvE.webp",
       "hero": true
     },
     {
@@ -129,6 +129,14 @@
       "kind": "Film"
     },
     {
+      "brand": "cortexa-ai",
+      "kind": "AI",
+      "title": "Stay Ahead of AI",
+      "youtube": "80_xUhow3H4",
+      "poster": "/branding/films/80_xUhow3H4.webp",
+      "hero": false
+    },
+    {
       "brand": "cortexa-films",
       "title": "Graduates Mocked a Homeless Man",
       "youtube": "7377G_di6mk",
@@ -141,14 +149,6 @@
       "title": "She Missed Her Flight Helping a Janitor",
       "youtube": "5ynwPqg52HI",
       "poster": "/branding/films/5ynwPqg52HI.webp",
-      "hero": false,
-      "kind": "Film"
-    },
-    {
-      "brand": "cortexa-films",
-      "title": "He Had Only $50 for a Motel Room",
-      "youtube": "CF2Av8sP1OM",
-      "poster": "/branding/films/CF2Av8sP1OM.webp",
       "hero": false,
       "kind": "Film"
     }
