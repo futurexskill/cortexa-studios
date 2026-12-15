@@ -104,6 +104,14 @@
       "kind": "Film"
     },
     {
+      "brand": "cortexa-ai",
+      "kind": "AI",
+      "title": "Stay Ahead of AI",
+      "youtube": "80_xUhow3H4",
+      "poster": "/branding/films/80_xUhow3H4.webp",
+      "hero": true
+    },
+    {
       "brand": "cortexa-films",
       "kind": "Film",
       "platform": "Instagram",
@@ -113,19 +121,11 @@
       "hero": true
     },
     {
-      "brand": "cortexa-ai",
-      "kind": "AI",
-      "title": "How GPT-6.3 Astra Actually Watches a Video",
-      "youtube": "2YgayIOffEw",
-      "poster": "/branding/films/2YgayIOffEw.webp",
-      "hero": true
-    },
-    {
       "brand": "cortexa-films",
       "title": "The Homeless Wedding Guest",
       "youtube": "j6qcw2Ihrzs",
       "poster": "/branding/films/j6qcw2Ihrzs.webp",
-      "hero": true,
+      "hero": false,
       "kind": "Film"
     },
     {
@@ -133,7 +133,7 @@
       "title": "Graduates Mocked a Homeless Man",
       "youtube": "7377G_di6mk",
       "poster": "/branding/films/7377G_di6mk.webp",
-      "hero": true,
+      "hero": false,
       "kind": "Film"
     },
     {
