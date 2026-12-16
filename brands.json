@@ -2,7 +2,7 @@
   "_note": "Central Cortexa brand registry (brief 05). Only verified destinations (checked live 2026-12-12). build.py renders the hub's brand cards and the shared 'A Cortexa brand' footer snippet from this file.",
   "company": {
     "name": "Cortexa",
-    "hub": "https://thecortexa.com/",
+    "hub": "https://cortexa.media/",
     "copyright_name": "Cortexa",
     "_legal": "Copyright/legalName = \"Cortexa\" until the Cortexa Media Inc. registration is confirmed (user 2026-12-12: registration next week). Then set copyright_name to \"Cortexa Media Inc.\" (build adds one period) and update the two sister-site footers.",
     "_contact": "Partnership/contact section removed from the home page (user 2026-12-13: not ready yet). Old text: git history, commit 454d639."

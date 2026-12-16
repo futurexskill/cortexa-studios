@@ -145,3 +145,10 @@ disabling can take several minutes to propagate.
 - The site shows only Cortexa Films and Cortexa AI. The finance business is kept separate: no name, link, logo, video or show of it on
   thecortexa.com (user). This replaces the three-brand setup above. The "independent brands" counter was removed.
 - Share image is now `branding/cortexa-og-v3.jpg`. Rollback copy: `~/Desktop/AI-Street-archive/thecortexa-rollback-20261214/`.
+
+## Domain move to cortexa.media (2026-12-16)
+- **Primary:** https://cortexa.media (Route 53 zone `Z00219192JZKVJCMKQ6V0`, A/AAAA alias for apex + www → `d2duym3x769aj8.cloudfront.net`).
+- **Certificate:** `arn:aws:acm:us-east-1:295470186437:certificate/36c27fa6-2cf2-43c2-a275-51716f4943f7` covers cortexa.media, www.cortexa.media, thecortexa.com, www.thecortexa.com (replaces the old thecortexa-only cert, which can be deleted later).
+- **Redirect:** CloudFront Function `redirect-to-cortexa-media` (viewer-request, source in `cloudfront/`) sends thecortexa.com, www.thecortexa.com and www.cortexa.media to https://cortexa.media + same path/query with a 301.
+- Keep thecortexa.com registered for at least 1–2 years so links in published videos keep working.
+- Everything above this section that says thecortexa.com is history; new links, canonicals, sitemap and share image (`branding/cortexa-og-v4.jpg`) use cortexa.media.

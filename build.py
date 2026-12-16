@@ -30,7 +30,7 @@ def tile(m, eager=False):
             f'<span class="meta"><span class="tag">{e(m["kind"])} · {e(b["name"])}{plat}</span><span class="t">{e(m["title"])}</span></span></a>')
 
 def card(b):
-    dom = urlparse(b["primary"]["url"]).netloc.replace("www.", "") or "thecortexa.com"
+    dom = urlparse(b["primary"]["url"]).netloc.replace("www.", "") or "cortexa.media"
     links = [f'<a class="go" href="{e(b["primary"]["url"])}"{ext(b["primary"]["url"])}>{e(b["primary"]["label"])} →</a>']
     if b.get("secondary"):
         links.append(f'<a class="go" href="{e(b["secondary"]["url"])}"{ext(b["secondary"]["url"])}>{e(b["secondary"]["label"])}</a>')
