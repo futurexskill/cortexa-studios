@@ -164,7 +164,7 @@ Backend, all in account 295470186437 / us-east-1, tag `project=cortexa-discovery
 | DynamoDB | `cortexa-discovery` (pk/sk, on-demand, KMS-encrypted, deletion protection, TTL `ttl` = session + 90 days) |
 | IAM role | `cortexa-discovery-lambda` (table + SES from *@cortexa.media + own logs only) |
 | Secret | SSM SecureString `/cortexa/discovery/unsub-secret` (HMAC for captcha, verify + unsubscribe links) |
-| SES | domain identity `cortexa.media` (Easy DKIM CNAMEs + `_dmarc` TXT in zone Z00219192JZKVJCMKQ6V0); account still in SES sandbox until production access is granted |
+| SES | domain identity `cortexa.media` (Easy DKIM CNAMEs + `_dmarc` TXT in zone Z00219192JZKVJCMKQ6V0); SES production access granted 2026-12-16 (50,000/day) |
 | Logs | `/aws/lambda/cortexa-discovery`, 30-day retention, no personal data logged |
 
 Settings live in the CONFIG item, changed with `register/admin.py config …` (dates/ranges, hours, blocks, verify_email,
