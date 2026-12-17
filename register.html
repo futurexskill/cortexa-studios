@@ -105,7 +105,7 @@ footer{margin-top:50px;font-size:14px;color:var(--mut);text-align:center}
 
   <div class="facts">
     <div class="fact"><b>December 19–26</b><span>10 AM to 8 PM, Pacific Time</span></div>
-    <div class="fact"><b>One hour</b><span>Book your own time slot</span></div>
+    <div class="fact"><b>One hour</b><span>Pick your preferred time, we'll confirm it</span></div>
     <div class="fact"><b>Ages 11+</b><span>18 and under come with a parent</span></div>
     <div class="fact"><b>Waves Coffee House</b><span>4250 Kingsway, Burnaby · <a href="https://www.google.com/maps/search/?api=1&query=Waves+Coffee+House+4250+Kingsway+Burnaby+BC" target="_blank" rel="noopener">Google Maps</a></span></div>
   </div>
@@ -126,7 +126,8 @@ footer{margin-top:50px;font-size:14px;color:var(--mut);text-align:center}
 
   <form id="f" novalidate>
     <fieldset>
-      <legend>1. Pick a date and time</legend>
+      <legend>1. Pick your preferred date and time</legend>
+      <p class="note" style="margin:-4px 0 12px">We'll email you to confirm the time.</p>
       <div class="days" id="days" role="group" aria-label="Date"><span class="note">Loading available times…</span></div>
       <div class="slots" id="slots" role="group" aria-label="Time"></div>
       <div class="picked" id="picked" aria-live="polite"></div>
@@ -253,7 +254,7 @@ function fail(m, el){ $("err").textContent = m; if(el){ el.focus(); } return fal
 
 $("f").onsubmit = async e => {
   e.preventDefault(); $("err").textContent = "";
-  if(!slot) return fail("Please pick a date and time.", document.querySelector(".slot:not(:disabled)"));
+  if(!slot) return fail("Please pick your preferred date and time.", document.querySelector(".slot:not(:disabled)"));
   const parents = [$("p1").value.trim(), $("p2").value.trim()].filter(Boolean);
   if(!$("p1").value.trim()) return fail("Please enter your name.", $("p1"));
   if(!/^\S+@\S+\.\S+$/.test($("email").value.trim())) return fail("Please enter a valid email address.", $("email"));
