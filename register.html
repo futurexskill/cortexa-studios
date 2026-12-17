@@ -212,7 +212,7 @@ function setCap(c){ if(!c) return; $("capq").textContent = c.q; capToken = c.tok
 
 async function load(){
   try{
-    const r = await fetch(API + "availability"); data = await r.json();
+    const r = await fetch(API + "availability" + (source ? "?from=" + encodeURIComponent(source) : "")); data = await r.json();
   }catch(e){ $("days").innerHTML = '<span class="err">Could not load times. Please refresh the page.</span>'; return; }
   setCap(data.captcha);
   if(data.marketing_text) $("mtext").textContent = data.marketing_text;
@@ -292,7 +292,7 @@ $("f").onsubmit = async e => {
     $("done").scrollIntoView({behavior: "smooth", block: "center"});
   }catch(err){ $("go").disabled = false; $("go").textContent = "Send my request"; fail("Network problem. Please try again."); }
 };
-async function reload(){ const keep = day; const r = await fetch(API + "availability"); data = await r.json(); setCap(data.captcha); pickDay(keep); }
+async function reload(){ const keep = day; const r = await fetch(API + "availability?reload=1"); data = await r.json(); setCap(data.captcha); pickDay(keep); }
 load();
 </script>
 </body>

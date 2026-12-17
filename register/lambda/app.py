@@ -403,6 +403,9 @@ def handler(event, _ctx):
     try:
         c = config()
         if method == "GET" and path.endswith("/availability"):
+            src = re.sub(r"[^a-z0-9-]", "", str((event.get("queryStringParameters") or {}).get("from", "")).lower())[:20] or "direct"
+            if not (event.get("queryStringParameters") or {}).get("reload"):
+                print("view", src)                      # page-view counter: source only, no IP, no cookie
             return resp(200, {**availability(c), "captcha": challenge()})
         if method == "POST" and path.endswith("/book"):
             raw = event.get("body") or ""

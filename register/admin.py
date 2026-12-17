@@ -13,6 +13,7 @@
   python register/admin.py export [file.csv]              bookings (default ~/Downloads/discovery-bookings-<stamp>.csv)
   python register/admin.py export-marketing [file.csv]    opted-in workshop email list with consent dates
   python register/admin.py unsubscribe EMAIL              remove someone from the workshop email list
+  python register/admin.py stats [--days 30]              page views + requests per day, flyer vs direct
   python register/admin.py draft CX-ABC123 [received|confirm|decline]   print a ready-to-paste email (send from Gmail by hand)
 
 Emails go out with SES from the address in config (from_email)."""
@@ -202,6 +203,40 @@ def cmd_draft(a):
     print(f"To: {bk['email']}\nSubject: {subj}\n\n{body}")
 
 
+def cmd_stats(a):
+    """register-page views (from the page's availability call; source only, no IPs) and requests, per day, flyer vs direct"""
+    import time as _t
+    from collections import defaultdict
+    c = A.config(); tz = A.tzinfo(c)
+    logs = A.boto3.client("logs", region_name=A.REGION)
+    start = int((_t.time() - a.days * 86400) * 1000)
+    views = defaultdict(lambda: defaultdict(int)); kw = dict(logGroupName="/aws/lambda/cortexa-discovery", startTime=start, filterPattern='"view"')
+    while True:
+        r = logs.filter_log_events(**kw)
+        for e in r["events"]:
+            m = e["message"].split()
+            if len(m) >= 2 and m[0] == "view":
+                d = datetime.fromtimestamp(e["timestamp"] / 1000, tz).date().isoformat(); views[d][m[1]] += 1
+        if not r.get("nextToken"): break
+        kw["nextToken"] = r["nextToken"]
+    reqs = defaultdict(lambda: defaultdict(int))
+    for bk in bookings():
+        d = datetime.fromisoformat(bk["created"]).astimezone(tz).date().isoformat()
+        if d < datetime.fromtimestamp(start / 1000, tz).date().isoformat(): continue
+        reqs[d][bk.get("source") or "direct"] += 1
+    days = sorted(set(views) | set(reqs))
+    print(f"{'day':<12}{'views':>7}{'flyer':>7}{'direct':>8} | {'requests':>9}{'flyer':>7}{'direct':>8}")
+    T = [0] * 6
+    for d in days:
+        v, q = views[d], reqs[d]
+        row = [sum(v.values()), v.get("flyer", 0), sum(n for k, n in v.items() if k != "flyer"),
+               sum(q.values()), q.get("flyer", 0), sum(n for k, n in q.items() if k != "flyer")]
+        T = [x + y for x, y in zip(T, row)]
+        print(f"{d:<12}{row[0]:>7}{row[1]:>7}{row[2]:>8} | {row[3]:>9}{row[4]:>7}{row[5]:>8}")
+    print(f"{'total':<12}{T[0]:>7}{T[1]:>7}{T[2]:>8} | {T[3]:>9}{T[4]:>7}{T[5]:>8}")
+    if T[0]: print(f"conversion: {100 * T[3] / T[0]:.0f}% of page views sent a request (views kept 30 days)")
+
+
 def cmd_unsubscribe(a):
     A.ddb.delete_item(TableName=A.TABLE, Key={"pk": {"S": "MARKETING"}, "sk": {"S": A.h(a.email.lower())}}); print("removed", a.email)
 
@@ -219,11 +254,12 @@ def main():
     x = sp.add_parser("export"); x.add_argument("file", nargs="?")
     x = sp.add_parser("export-marketing"); x.add_argument("file", nargs="?")
     x = sp.add_parser("unsubscribe"); x.add_argument("email")
+    x = sp.add_parser("stats"); x.add_argument("--days", type=int, default=30)
     x = sp.add_parser("draft"); x.add_argument("id"); x.add_argument("kind", choices=["received", "confirm", "decline"], nargs="?", default="confirm"); x.add_argument("--location")
     a = ap.parse_args()
     {"list": cmd_list, "slots": cmd_slots, "approve": cmd_approve, "decline": cmd_decline, "reschedule": cmd_reschedule,
      "block": cmd_block, "unblock": cmd_unblock, "config": cmd_config, "export": cmd_export,
-     "export-marketing": cmd_export_marketing, "unsubscribe": cmd_unsubscribe, "draft": cmd_draft}[a.cmd](a)
+     "export-marketing": cmd_export_marketing, "unsubscribe": cmd_unsubscribe, "draft": cmd_draft, "stats": cmd_stats}[a.cmd](a)
 
 
 if __name__ == "__main__":
