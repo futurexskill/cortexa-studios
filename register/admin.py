@@ -13,6 +13,7 @@
   python register/admin.py export [file.csv]              bookings (default ~/Downloads/discovery-bookings-<stamp>.csv)
   python register/admin.py export-marketing [file.csv]    opted-in workshop email list with consent dates
   python register/admin.py unsubscribe EMAIL              remove someone from the workshop email list
+  python register/admin.py draft CX-ABC123 [received|confirm|decline]   print a ready-to-paste email (send from Gmail by hand)
 
 Emails go out with SES from the address in config (from_email)."""
 import argparse
@@ -181,6 +182,25 @@ def cmd_export_marketing(a):
     print("wrote", p)
 
 
+def cmd_draft(a):
+    """print a ready-to-paste email (for sending by hand from Gmail while SES can't email the public)"""
+    c = A.config(); bk = get(a.id); first = bk["name"].split()[0]
+    if a.kind == "received":
+        subj, body = "Appointment request received: we will email you to confirm the time", A.ack_text(c, bk)
+    elif a.kind == "confirm":
+        loc = a.location or c.get("default_location")
+        subj = f"Confirmed: your free AI Discovery Hour, {A.long_label(c, bk['slot'])}"
+        body = (f"Hi {first},\n\nYou're confirmed for a free AI Discovery Hour with Cortexa.\n\n  When: {A.long_label(c, bk['slot'])}\n"
+                f"  Where: {loc}\n" + (f"  Map: {c['maps_url']}\n" if c.get("maps_url") and loc == c.get("default_location") else "") +
+                f"  Who: {A.people(bk)}\n  Booking: {bk['id']}\n\nNothing to bring except your curiosity, and a phone or laptop "
+                "if you'd like to try things yourself." + guardian(bk) + A.FOOT)
+    else:
+        subj = "About your AI Discovery Hour request"
+        body = (f"Hi {first},\n\nThank you for your interest in a free AI Discovery Hour. Unfortunately we can't host your request for "
+                f"{A.long_label(c, bk['slot'])}.\n\nYou're welcome to pick another time at https://cortexa.media/register" + A.FOOT)
+    print(f"To: {bk['email']}\nSubject: {subj}\n\n{body}")
+
+
 def cmd_unsubscribe(a):
     A.ddb.delete_item(TableName=A.TABLE, Key={"pk": {"S": "MARKETING"}, "sk": {"S": A.h(a.email.lower())}}); print("removed", a.email)
 
@@ -198,10 +218,11 @@ def main():
     x = sp.add_parser("export"); x.add_argument("file", nargs="?")
     x = sp.add_parser("export-marketing"); x.add_argument("file", nargs="?")
     x = sp.add_parser("unsubscribe"); x.add_argument("email")
+    x = sp.add_parser("draft"); x.add_argument("id"); x.add_argument("kind", choices=["received", "confirm", "decline"], nargs="?", default="confirm"); x.add_argument("--location")
     a = ap.parse_args()
     {"list": cmd_list, "slots": cmd_slots, "approve": cmd_approve, "decline": cmd_decline, "reschedule": cmd_reschedule,
      "block": cmd_block, "unblock": cmd_unblock, "config": cmd_config, "export": cmd_export,
-     "export-marketing": cmd_export_marketing, "unsubscribe": cmd_unsubscribe}[a.cmd](a)
+     "export-marketing": cmd_export_marketing, "unsubscribe": cmd_unsubscribe, "draft": cmd_draft}[a.cmd](a)
 
 
 if __name__ == "__main__":
