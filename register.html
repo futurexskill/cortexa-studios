@@ -49,8 +49,9 @@ legend{color:var(--ink);font-weight:800;font-size:18px;margin-bottom:10px}
 legend small{font-weight:500;color:var(--mut);font-size:14px;margin-left:6px}
 label{display:block;font-size:14px;color:var(--ink);font-weight:600;margin:12px 0 6px}
 label .opt{color:var(--mut);font-weight:500}
-input[type=text],input[type=email],input[type=tel],input[type=number],select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0b0d12;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 12px;outline:none}
-input:focus,select:focus{border-color:var(--gold)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0b0d12;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{resize:vertical;min-height:96px;line-height:1.5}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
@@ -159,7 +160,14 @@ footer{margin-top:50px;font-size:14px;color:var(--mut);text-align:center}
     </fieldset>
 
     <fieldset>
-      <legend>4. Last step</legend>
+      <legend>4. Anything we should know? <small>optional</small></legend>
+      <label for="notes" class="hp-label" style="margin-top:0">Questions you'd like answered, what interests you most, or anything that helps us plan (for example accessibility needs)</label>
+      <textarea id="notes" maxlength="500" rows="4" placeholder="e.g. My son loves making videos and wants to know how AI films are made."></textarea>
+      <div class="note" id="notesCount" style="text-align:right">0 / 500</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Last step</legend>
       <label class="check"><input type="checkbox" id="consent"> <span>I agree that Cortexa uses these details only to arrange this session, and deletes them 90 days after it. <a href="/privacy.html" target="_blank">Privacy</a></span></label>
       <label class="check"><input type="checkbox" id="marketing"> <span id="mtext">Yes, email me about future Cortexa AI workshops and events. I can unsubscribe at any time with one click.</span></label>
       <label for="cap">Quick check so we know you're a person</label>
@@ -248,6 +256,7 @@ function kidRow(){
 }
 function upd(){ const n = $("kids").children.length; $("gwrap").style.display = n ? "flex" : "none"; $("addKid").style.display = n >= 4 ? "none" : ""; }
 $("addKid").onclick = kidRow;
+$("notes").oninput = () => { $("notesCount").textContent = $("notes").value.length + " / 500"; };
 $("city").onchange = () => { $("cityNote").style.display = $("city").value === "outside" ? "block" : "none"; };
 
 function fail(m, el){ $("err").textContent = m; if(el){ el.focus(); } return false; }
@@ -269,7 +278,7 @@ $("f").onsubmit = async e => {
   if(!$("cap").value) return fail("Please answer the quick sum.", $("cap"));
   $("go").disabled = true; $("go").textContent = "Sending…";
   const body = {slot, alt: $("alt").value, parents, email: $("email").value.trim(), phone: $("phone").value.trim(), city: $("city").value,
-    kids, guardian: $("guardian").checked, consent: $("consent").checked, marketing: $("marketing").checked,
+    kids, notes: $("notes").value.trim(), guardian: $("guardian").checked, consent: $("consent").checked, marketing: $("marketing").checked,
     captcha: $("cap").value, captcha_token: capToken, company: $("company").value, elapsed: Date.now() - t0, source};
   try{
     const r = await fetch(API + "book", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)});

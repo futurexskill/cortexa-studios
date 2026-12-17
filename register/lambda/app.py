@@ -201,6 +201,7 @@ def validate(c, b):
     ages = [k["age"] for k in clean_kids]
     if ages and b.get("guardian") is not True: raise Bad("Please confirm a parent or guardian will attend.")
     if b.get("consent") is not True: raise Bad("Please agree to the privacy note.")
+    notes = re.sub(r"[\x00-\x09\x0b-\x1f\x7f<>]", "", str(b.get("notes") or "")).strip()[:500]
     city = clean(b.get("city"), 40)
     if city not in METRO: raise Bad("This free session is for people who live in Metro Vancouver.")
     slot, alt = clean(b.get("slot"), 16), clean(b.get("alt"), 16)
@@ -209,7 +210,7 @@ def validate(c, b):
     alt = "Any time" if alt == "any" else (long_label(c, alt) if alt else "")
     return dict(name=parents[0], parents=parents, kids=clean_kids, email=email, phone=phone, city=city,
                 adults=len(parents), ages=ages, slot=slot, alt=alt,
-                marketing=b.get("marketing") is True, source=clean(b.get("source"), 30))
+                marketing=b.get("marketing") is True, source=clean(b.get("source"), 30), notes=notes)
 
 
 def limit(pk, sk, cap, ttl_s):
@@ -259,7 +260,8 @@ def ack_text(c, bk):
             f"  Where: {c['area']}\n  Map: {c.get('maps_url', '')}\n  Request ID: {bk['id']}\n"
             + ("  Workshop emails: yes, you asked to hear about future workshops. Unsubscribe any time: "
                + unsub_link(bk["email"]) + "\n" if bk["marketing"] else "")
-            + (f"  Second choice: {bk['alt']}\n" if bk["alt"] else "") +
+            + (f"  Second choice: {bk['alt']}\n" if bk["alt"] else "")
+            + (f"  Your note: {bk['notes']}\n" if bk.get("notes") else "") +
             "\nYour session is only booked once you receive our confirmation email."
             + ("\n\nAnyone 18 or under attends with their parent or guardian for the whole hour." if bk["ages"] else "")
             + FOOT)
@@ -388,7 +390,8 @@ def activate(c, bk):
         send(c, c["notify"], f"New Discovery Hour request {bid}: {bk['slot']}",
              f"{bid}  {long_label(c, bk['slot'])}  ({'email verified' if bk.get('verified') else 'email not verified'})\n{' & '.join(bk['parents'])} · {people(bk)}\n"
              f"Mobile: {bk['phone'] or '-'} · {bk['city']}\nSecond choice: {bk['alt'] or '-'}\n"
-             f"Workshop emails: {'yes' if bk.get('marketing') else 'no'}\n\n"
+             f"Workshop emails: {'yes' if bk.get('marketing') else 'no'}\n"
+             f"Notes: {bk.get('notes') or '-'}\n\n"
              f"Approve:  python register/admin.py approve {bid} --location \"...\"")
     except ClientError as e:
         print("ses error", e.response["Error"]["Code"])

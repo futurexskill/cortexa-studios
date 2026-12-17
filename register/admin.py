@@ -66,7 +66,8 @@ def cmd_list(a):
     for bk in bookings():
         if a.status != "all" and bk["status"] != a.status: continue
         print(f"{bk['id']}  {bk['status']:9} {bk['slot']}  {A.people(bk):<50} {bk.get('city', ''):<16}"
-              f"{' promo' if bk.get('marketing') else ''}{'  alt: ' + bk['alt'] if bk['alt'] else ''}")
+              f"{' promo' if bk.get('marketing') else ''}{'  alt: ' + bk['alt'] if bk['alt'] else ''}"
+              f"{'  note: ' + bk['notes'].replace(chr(10), ' ') if bk.get('notes') else ''}")
     print(f"({len(bookings())} total)  tz {c['tz']}")
 
 
@@ -164,11 +165,11 @@ def cmd_export(a):
     with open(p, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "status", "date", "time", "parents", "email", "mobile", "city", "children", "second_choice",
-                    "workshop_emails", "location", "created", "source"])
+                    "workshop_emails", "notes", "location", "created", "source"])
         for bk in bookings():
             w.writerow([bk["id"], bk["status"], bk["slot"][:10], A.slot_label(c, bk["slot"]), " & ".join(bk.get("parents", [bk["name"]])),
                         bk["email"], bk["phone"], bk.get("city", ""), ", ".join(f"{k['name']} ({k['age']})" for k in bk.get("kids", [])),
-                        bk["alt"], "yes" if bk.get("marketing") else "no",
+                        bk["alt"], "yes" if bk.get("marketing") else "no", bk.get("notes", ""),
                         bk.get("location", ""), bk["created"], bk.get("source", "")])
     print("wrote", p)
 
