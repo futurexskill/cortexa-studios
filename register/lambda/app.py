@@ -239,7 +239,7 @@ def send(c, to, subject, text):
 
 
 FOOT = ("\n\nThe Discovery Hour is free: no cost, no commitment. It's a relaxed, friendly introduction to AI and "
-        "AI filmmaking, not a class or a paid course.\n\nCortexa · cortexa.media\n"
+        "AI filmmaking, not a class or a paid course.\n\nCortexa · https://cortexa.media\n"
         "We use your details only to arrange this session and delete them 90 days after it. "
         "Privacy: https://cortexa.media/privacy.html")
 
