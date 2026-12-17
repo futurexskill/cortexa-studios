@@ -7,7 +7,8 @@ Routes
 
 DynamoDB table `cortexa-discovery` (pk, sk), encrypted at rest, private, TTL on `ttl`:
   CONFIG/main         settings, edited with admin.py
-  SLOT/<YYYY-MM-DDTHH:MM>   holds the booking id while pending or approved (local time, config tz)
+  SLOT/<YYYY-MM-DDTHH:MM>#<id>   one marker per request (several parents may request the same time; the organiser
+                            decides). A slot only closes when blocked, or when max_per_slot > 0 and that many requests exist.
   BOOKING/<id>        the request; personal data deleted by TTL 90 days after the session
   MARKETING/<emailhash>     only if they ticked the (unticked-by-default) workshop-email box: name, email, dated consent
                             record (CASL); kept until they unsubscribe, which deletes it
@@ -57,6 +58,7 @@ DEFAULT_CONFIG = {
     "reply_to": "",
     "notify": "",
     "default_location": "Waves Coffee House, 4250 Kingsway, Burnaby (Metrotown)",
+    "max_per_slot": 0,                # 0 = no limit: many parents may request the same time (user 2026-12-16)
     "verify_email": False,            # True = parent must click a link first (2 h hold); False = no verification click; request is live at once (you approve anyway)
 }
 
@@ -141,9 +143,18 @@ def long_label(c, k):
 HOLD_MIN = 120          # an unverified request holds its slot this long
 
 
-def taken():
-    now = time.time()
-    return {sk for sk, d in query("SLOT") if not d.get("hold_until") or d["hold_until"] > now}
+def slot_counts():
+    """live requests per slot (unverified holds that expired don't count)"""
+    now, n = time.time(), {}
+    for sk, d in query("SLOT"):
+        if d.get("hold_until") and d["hold_until"] <= now: continue
+        k = sk.split("#")[0]; n[k] = n.get(k, 0) + 1
+    return n
+
+
+def taken(c=None):
+    c = c or config(); cap = int(c.get("max_per_slot", 0) or 0)
+    return {k for k, v in slot_counts().items() if cap and v >= cap}
 
 
 def bookable(c, k, now=None):
@@ -152,7 +163,7 @@ def bookable(c, k, now=None):
 
 
 def availability(c):
-    t, days = taken(), {}
+    t, days = taken(c), {}
     for k in all_slots(c):
         if not bookable(c, k): continue
         days.setdefault(k[:10], []).append({"t": k[11:], "key": k, "label": slot_label(c, k), "free": k not in t})
@@ -312,21 +323,11 @@ def book(c, body, ip):
     ttl, now = expire_at(c, bk["slot"]), time.time()
     verify_on = bool(c.get("verify_email", False))
     hold = HOLD_MIN * 60 if verify_on else 0
-    try:
-        ddb.transact_write_items(TransactItems=[
-            {"Put": {"TableName": TABLE, "Item": put_doc("SLOT", bk["slot"], {"id": bk["id"], **({"hold_until": now + hold} if hold else {})}, ttl),
-                     # free, or only held by someone who never verified in time
-                     "ConditionExpression": "attribute_not_exists(pk) OR (attribute_exists(held_until) AND held_until < :now)",
-                     "ExpressionAttributeValues": {":now": {"N": str(int(now))}}}},
-            {"Put": {"TableName": TABLE, "Item": put_doc("BOOKING", bk["id"], bk, ttl), "ConditionExpression": "attribute_not_exists(pk)"}},
-        ])
-        if hold:
-            ddb.update_item(TableName=TABLE, Key={"pk": {"S": "SLOT"}, "sk": {"S": bk["slot"]}},
-                            UpdateExpression="SET held_until = :h", ExpressionAttributeValues={":h": {"N": str(int(now + hold))}})
-    except ClientError as e:
-        if e.response["Error"]["Code"] == "TransactionCanceledException":
-            raise Bad("Sorry, someone just booked that time. Please pick another.")
-        raise
+    if bk["slot"] in taken(c): raise Bad("Sorry, that time is now full. Please pick another.")
+    ddb.transact_write_items(TransactItems=[
+        {"Put": {"TableName": TABLE, "Item": put_doc("SLOT", f"{bk['slot']}#{bk['id']}", {"id": bk["id"], **({"hold_until": now + hold} if hold else {})}, ttl)}},
+        {"Put": {"TableName": TABLE, "Item": put_doc("BOOKING", bk["id"], bk, ttl), "ConditionExpression": "attribute_not_exists(pk)"}},
+    ])
     try:
         if verify_on:
             send(c, bk["email"], "Please verify your email for your Discovery Hour request", verify_text(c, bk))
@@ -364,14 +365,7 @@ def verify(c, bid, token):
     if not bk: raise Bad("We couldn't find this request. It may have expired. Please book again.")
     if bk["status"] != "unverified":
         return {"ok": True, "already": True, "when": long_label(c, bk["slot"]), "id": bid}
-    try:   # still ours? remove the hold so the slot stays taken
-        ddb.update_item(TableName=TABLE, Key={"pk": {"S": "SLOT"}, "sk": {"S": bk["slot"]}}, UpdateExpression="REMOVE held_until SET doc = :d",
-                        ConditionExpression="contains(doc, :id)",
-                        ExpressionAttributeValues={":id": {"S": bid}, ":d": {"S": json.dumps({"id": bid})}})
-    except ClientError as e:
-        if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
-            raise Bad("Sorry, this time was released because it wasn't verified in time. Please book again.")
-        raise
+    ddb.put_item(TableName=TABLE, Item=put_doc("SLOT", f"{bk['slot']}#{bid}", {"id": bid}, expire_at(c, bk["slot"])))   # hold -> live
     bk["verified"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     activate(c, bk)
     return {"ok": True, "when": long_label(c, bk["slot"]), "id": bid}
@@ -391,7 +385,8 @@ def activate(c, bk):
              f"{bid}  {long_label(c, bk['slot'])}  ({'email verified' if bk.get('verified') else 'email not verified'})\n{' & '.join(bk['parents'])} · {people(bk)}\n"
              f"Mobile: {bk['phone'] or '-'} · {bk['city']}\nSecond choice: {bk['alt'] or '-'}\n"
              f"Workshop emails: {'yes' if bk.get('marketing') else 'no'}\n"
-             f"Notes: {bk.get('notes') or '-'}\n\n"
+             f"Notes: {bk.get('notes') or '-'}\n"
+             f"Requests for this time so far: {slot_counts().get(bk['slot'], 0)}\n\n"
              f"Approve:  python register/admin.py approve {bid} --location \"...\"")
     except ClientError as e:
         print("ses error", e.response["Error"]["Code"])

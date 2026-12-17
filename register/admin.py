@@ -72,11 +72,12 @@ def cmd_list(a):
 
 
 def cmd_slots(a):
-    c = A.config(); held = {sk: d["id"] for sk, d in A.query("SLOT")}
+    c = A.config(); held = {}
+    for sk, d in A.query("SLOT"): held.setdefault(sk.split("#")[0], []).append(d["id"])
     blocked = set(c["blocked"])
     for k in sorted(set(A.all_slots(c)) | {x for x in blocked if "T" in x} | set(held)):
         if a.day and not k.startswith(a.day): continue
-        st = "HELD " + held[k] if k in held else ("blocked" if k in blocked or k[:10] in blocked else "free")
+        st = f"{len(held[k])} request(s): " + ", ".join(held[k]) if k in held else ("blocked" if k in blocked or k[:10] in blocked else "free")
         print(f"{k}  {A.slot_label(c, k):<12} {st}")
     for d in sorted(x for x in blocked if "T" not in x): print(f"{d}  whole day blocked")
 
@@ -98,8 +99,7 @@ def cmd_approve(a):
 
 def cmd_decline(a):
     c = A.config(); bk = get(a.id)
-    A.ddb.delete_item(TableName=A.TABLE, Key={"pk": {"S": "SLOT"}, "sk": {"S": bk["slot"]}},
-                      ConditionExpression="contains(doc, :id)", ExpressionAttributeValues={":id": {"S": bk["id"]}})
+    A.ddb.delete_item(TableName=A.TABLE, Key={"pk": {"S": "SLOT"}, "sk": {"S": f"{bk['slot']}#{bk['id']}"}})
     bk["status"] = "declined"; log(bk, "declined"); save_booking(c, bk)
     mail(c, bk, "About your AI Discovery Hour request",
          "Thank you for your interest in a free AI Discovery Hour. Unfortunately we can't host your request for "
@@ -112,16 +112,16 @@ def cmd_reschedule(a):
     c = A.config(); bk = get(a.id); new = a.slot
     if new not in set(A.all_slots(c)): sys.exit(f"{new} is not a configured, unblocked slot")
     ttl = A.expire_at(c, new); old = bk["slot"]
-    tx = [{"Put": {"TableName": A.TABLE, "Item": A.put_doc("SLOT", new, {"id": bk["id"]}, ttl), "ConditionExpression": "attribute_not_exists(pk)"}}]
+    tx = [{"Put": {"TableName": A.TABLE, "Item": A.put_doc("SLOT", f"{new}#{bk['id']}", {"id": bk["id"]}, ttl)}}]
     if bk["status"] != "declined":
-        tx.append({"Delete": {"TableName": A.TABLE, "Key": {"pk": {"S": "SLOT"}, "sk": {"S": old}}}})
+        tx.append({"Delete": {"TableName": A.TABLE, "Key": {"pk": {"S": "SLOT"}, "sk": {"S": f"{old}#{bk['id']}"}}}})
     bk["slot"] = new
     if a.location: bk["location"] = a.location
     if bk["status"] == "declined": bk["status"] = "pending"
     log(bk, f"rescheduled {old} -> {new}")
     tx.append({"Put": {"TableName": A.TABLE, "Item": A.put_doc("BOOKING", bk["id"], bk, ttl)}})
     try: A.ddb.transact_write_items(TransactItems=tx)
-    except ClientError as e: sys.exit(f"{new} is already taken ({e.response['Error']['Code']})")
+    except ClientError as e: sys.exit(f"could not move it ({e.response['Error']['Code']})")
     where = bk.get("location") or c["area"]
     mail(c, bk, f"New time for your AI Discovery Hour: {A.long_label(c, new)}",
          f"Your Discovery Hour has moved to a new time.\n\n  When: {A.long_label(c, new)}\n  Where: {where}\n"
