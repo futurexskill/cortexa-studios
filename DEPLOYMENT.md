@@ -171,3 +171,9 @@ Settings live in the CONFIG item, changed with `register/admin.py config …` (d
 default_location, maps_url, notify). Admin: `cd ~/Desktop/AI-Street/video-engine && .venv/bin/python ../thecortexa/register/admin.py list`.
 Redeploy Lambda: `cd register/lambda && zip -q /tmp/fn.zip app.py && aws lambda update-function-code --function-name cortexa-discovery --zip-file fileb:///tmp/fn.zip`.
 Flyer with QR (`?from=flyer`): `flyer/cortexa-discovery-hour-flyer-qr.png`.
+
+### Incoming mail for cortexa.media (2026-12-16)
+MX `10 inbound-smtp.us-east-1.amazonaws.com` → SES receipt rule set `cortexa-inbound` (active), rule `forward-all`
+(every address @cortexa.media, spam/virus scan) → S3 `cortexa-inbound-mail-295470186437/inbound/` (private, AES256,
+deleted after 30 days) → Lambda `cortexa-mail-forwarder` (`register/forwarder/forward.py`) → owner's inbox
+(env FORWARD_TO), From "<sender> via Cortexa <hello@cortexa.media>", Reply-To = original sender. Nothing bounces.
