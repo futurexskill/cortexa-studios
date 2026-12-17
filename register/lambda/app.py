@@ -57,7 +57,7 @@ DEFAULT_CONFIG = {
     "reply_to": "",
     "notify": "",
     "default_location": "Waves Coffee House, 4250 Kingsway, Burnaby (Metrotown)",
-    "verify_email": True,             # True = parent must click a link first (2 h hold); False = no verification click; request is live at once (you approve anyway)
+    "verify_email": False,            # True = parent must click a link first (2 h hold); False = no verification click; request is live at once (you approve anyway)
 }
 
 
@@ -305,7 +305,7 @@ def book(c, body, ip):
     bk.update(id="CX-" + "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(6)),
               status="unverified", created=datetime.now(timezone.utc).isoformat(timespec="seconds"), history=[])
     ttl, now = expire_at(c, bk["slot"]), time.time()
-    verify_on = bool(c.get("verify_email", True))
+    verify_on = bool(c.get("verify_email", False))
     hold = HOLD_MIN * 60 if verify_on else 0
     try:
         ddb.transact_write_items(TransactItems=[
