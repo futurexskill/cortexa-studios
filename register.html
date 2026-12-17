@@ -122,7 +122,7 @@ footer{margin-top:50px;font-size:14px;color:var(--mut);text-align:center}
   <div class="who"><strong>Who you'll meet</strong>The Discovery Hour is run by Cortexa's founders, who have decades of experience running AI and media projects for global companies.</div>
 
   <h2 id="book">Book your free hour</h2>
-  <p class="note">Booking ahead is required. Your time is held as soon as you send the form, and we'll email to confirm it.</p>
+  <p class="note">Booking ahead is required. Send us your preferred time and we'll email you to confirm it. Nothing is confirmed automatically.</p>
 
   <form id="f" novalidate>
     <fieldset>
@@ -166,15 +166,15 @@ footer{margin-top:50px;font-size:14px;color:var(--mut);text-align:center}
       <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" type="text" tabindex="-1" autocomplete="off"></div>
     </fieldset>
 
-    <button class="go" id="go" type="submit">Request my free hour</button>
+    <button class="go" id="go" type="submit">Send my request</button>
     <div class="err" id="err" role="alert"></div>
   </form>
 
   <div class="done" id="done" role="status">
     <div style="font-size:40px">✓</div>
-    <h3>Request received</h3>
+    <h3>Appointment request received</h3>
     <p id="doneWhen" style="color:var(--ink);font-weight:700"></p>
-    <p id="doneMsg">We have received your request and will confirm it by email shortly.
+    <p id="doneMsg">Nothing is confirmed automatically. We'll email you to check your availability and confirm the time.
       A copy is on its way to your inbox. If you can't see it, check your spam folder.</p>
     <p class="note" id="doneId"></p>
   </div>
@@ -273,14 +273,14 @@ $("f").onsubmit = async e => {
   try{
     const r = await fetch(API + "book", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)});
     const j = await r.json();
-    if(!r.ok){ setCap(j.captcha); $("go").disabled = false; $("go").textContent = "Request my free hour";
+    if(!r.ok){ setCap(j.captcha); $("go").disabled = false; $("go").textContent = "Send my request";
       if(/someone just booked/.test(j.error || "")){ await reload(); }
       return fail(j.error || "Something went wrong. Please try again."); }
     $("f").style.display = "none"; $("done").style.display = "block";
     $("doneWhen").textContent = j.when; $("doneId").textContent = "Request ID: " + j.id;
     if(j.verify) $("doneMsg").textContent = "Please check your inbox and tap the link to verify your email within " + Math.round(j.hold_minutes / 60) + " hours. Then we'll confirm your time.";
     $("done").scrollIntoView({behavior: "smooth", block: "center"});
-  }catch(err){ $("go").disabled = false; $("go").textContent = "Request my free hour"; fail("Network problem. Please try again."); }
+  }catch(err){ $("go").disabled = false; $("go").textContent = "Send my request"; fail("Network problem. Please try again."); }
 };
 async function reload(){ const keep = day; const r = await fetch(API + "availability"); data = await r.json(); setCap(data.captcha); pickDay(keep); }
 load();

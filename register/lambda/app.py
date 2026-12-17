@@ -251,13 +251,14 @@ def people(bk):
 
 
 def ack_text(c, bk):
-    return (f"Hi {bk['name'].split()[0]},\n\nThank you for booking a free AI Discovery Hour with Cortexa.\n\n"
-            f"Your appointment request has been received. It is not confirmed yet: we will confirm it by email shortly.\n\n  When: {long_label(c, bk['slot'])}\n  Who: {people(bk)}\n"
+    return (f"Hi {bk['name'].split()[0]},\n\nThank you for requesting a free AI Discovery Hour with Cortexa.\n\n"
+            f"We have received your appointment request. Nothing is confirmed automatically: we will email you "
+            f"to check your availability and confirm the time.\n\n  Requested time: {long_label(c, bk['slot'])}\n  Who: {people(bk)}\n"
             f"  Where: {c['area']}\n  Map: {c.get('maps_url', '')}\n  Request ID: {bk['id']}\n"
             + ("  Workshop emails: yes, you asked to hear about future workshops. Unsubscribe any time: "
                + unsub_link(bk["email"]) + "\n" if bk["marketing"] else "")
             + (f"  Second choice: {bk['alt']}\n" if bk["alt"] else "") +
-            "\nYour time is held for you while we confirm."
+            "\nYour session is only booked once you receive our confirmation email."
             + ("\n\nAnyone 18 or under attends with their parent or guardian for the whole hour." if bk["ages"] else "")
             + FOOT)
 
@@ -327,7 +328,7 @@ def book(c, body, ip):
             send(c, bk["email"], "Please verify your email for your Discovery Hour request", verify_text(c, bk))
         else:
             activate(c, bk)
-            send(c, bk["email"], "Appointment request received: we will confirm your Discovery Hour soon", ack_text(c, bk))
+            send(c, bk["email"], "Appointment request received: we will email you to confirm the time", ack_text(c, bk))
         mailed = True
     except ClientError as e:
         print("ses error", e.response["Error"]["Code"])         # no personal data in logs
@@ -342,7 +343,7 @@ def verify_token(bid):
 
 def verify_text(c, bk):
     link = f"https://cortexa.media/verify.html?id={bk['id']}&t={verify_token(bk['id'])}"
-    return (f"Hi {bk['name'].split()[0]},\n\nThank you for booking a free AI Discovery Hour with Cortexa. "
+    return (f"Hi {bk['name'].split()[0]},\n\nThank you for requesting a free AI Discovery Hour with Cortexa. "
             f"We have received your request and will confirm it by email shortly.\n\n"
             f"First, please verify your email address by opening this link within {HOLD_MIN // 60} hours:\n{link}\n\n"
             f"  When: {long_label(c, bk['slot'])}\n  Who: {people(bk)}\n"
