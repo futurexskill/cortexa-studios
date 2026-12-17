@@ -87,6 +87,8 @@ button.go:disabled{opacity:.6;cursor:wait}
 .faq strong{color:var(--ink)}
 footer{margin-top:50px;font-size:14px;color:var(--mut);text-align:center}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E60LZQXRPR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E60LZQXRPR');</script>
 </head>
 <body>
 <div class="wrap">
@@ -286,6 +288,7 @@ $("f").onsubmit = async e => {
     if(!r.ok){ setCap(j.captcha); $("go").disabled = false; $("go").textContent = "Send my request";
       if(/now full/.test(j.error || "")){ await reload(); }
       return fail(j.error || "Something went wrong. Please try again."); }
+    if(window.gtag) gtag("event", "discovery_request", {source: source || "direct"});   // no personal data
     $("f").style.display = "none"; $("done").style.display = "block";
     $("doneWhen").textContent = j.when; $("doneId").textContent = "Request ID: " + j.id;
     if(j.verify) $("doneMsg").textContent = "Please check your inbox and tap the link to verify your email within " + Math.round(j.hold_minutes / 60) + " hours. Then we'll confirm your time.";
