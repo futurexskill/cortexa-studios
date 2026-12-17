@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Discovery Hour · Cortexa</title>
+<meta name="description" content="A free, relaxed one-hour introduction to AI and AI filmmaking for Metro Vancouver families. Ages 11+, at Waves Coffee House on Kingsway, Metrotown, December 19–26. No cost, no commitment.">
+<link rel="canonical" href="https://cortexa.media/register">
+<meta property="og:title" content="Free AI Discovery Hour · Cortexa">
+<meta property="og:description" content="A relaxed one-hour AI and filmmaking session for families in Metro Vancouver. No cost, no commitment.">
+<meta property="og:url" content="https://cortexa.media/register">
+<meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080b;--card:#11141a;--line:rgba(255,255,255,.09);--ink:#f3f1ec;--txt:#b4b3ba;--mut:#8b8a93;--gold:#e9b872;--gold2:#f6c453;--ok:#59c98a;--bad:#ef6b62}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.wrap{max-width:820px;margin:0 auto;padding:22px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.top a{text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:.28em}
+.hero{margin:36px 0 26px;text-align:center}
+.free{display:inline-block;background:var(--gold2);color:#141007;font-weight:800;border-radius:999px;padding:6px 16px;font-size:14px;letter-spacing:.06em}
+h1{color:var(--ink);font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.02em;margin:16px 0 12px}
+.lead{font-size:18px;color:var(--ink);max-width:600px;margin:0 auto}
+.photo{display:block}
+.metro{margin:22px auto 0;max-width:600px;border:1px solid rgba(233,184,114,.45);background:rgba(233,184,114,.08);border-radius:14px;padding:12px 16px;color:var(--ink);font-weight:600}
+.photo{margin:26px 0 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#11141a}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+@media(max-width:560px){.photo{aspect-ratio:4/3;border-radius:16px}.photo img{object-position:58% 40%}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:26px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact b{display:block;color:var(--ink);font-size:16px}
+.fact span{font-size:14px;color:var(--mut)}
+h2{color:var(--ink);font-size:22px;margin:40px 0 10px}
+.expect{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.expect div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.expect strong{color:var(--ink);display:block;margin-bottom:4px}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:14px}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+legend{color:var(--ink);font-weight:800;font-size:18px;margin-bottom:10px}
+legend small{font-weight:500;color:var(--mut);font-size:14px;margin-left:6px}
+label{display:block;font-size:14px;color:var(--ink);font-weight:600;margin:12px 0 6px}
+label .opt{color:var(--mut);font-weight:500}
+input[type=text],input[type=email],input[type=tel],input[type=number],select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0b0d12;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 12px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:0 0 auto;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:#0b0d12;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 14px;cursor:pointer;text-align:center;line-height:1.25}
+.day small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.day[aria-pressed=true]{background:var(--gold2);color:#141007;border-color:var(--gold2)}
+.day[aria-pressed=true] small{color:#3b2d0c}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
+.slot{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:#0b0d12;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 6px;cursor:pointer}
+.slot[aria-pressed=true]{background:var(--gold2);color:#141007;border-color:var(--gold2)}
+.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.picked{margin-top:12px;color:var(--ok);font-weight:700;min-height:1.4em}
+.kid{display:grid;grid-template-columns:1fr 120px 44px;gap:10px;align-items:end;margin-top:8px}
+.kid label{margin-top:0}
+.x{height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#0b0d12;color:var(--mut);font-size:20px;cursor:pointer}
+.add{margin-top:12px;font:inherit;font-weight:700;color:var(--gold);background:none;border:1px dashed rgba(233,184,114,.5);border-radius:10px;padding:10px 14px;cursor:pointer}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;color:var(--txt);font-weight:500}
+.check input{width:20px;height:20px;margin-top:2px;flex:0 0 auto;accent-color:var(--gold2)}
+.cap{display:flex;gap:12px;align-items:center}
+.cap span{color:var(--ink);font-weight:700;white-space:nowrap}
+.cap input{max-width:120px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button.go{width:100%;font:inherit;font-size:18px;font-weight:800;color:#141007;background:var(--gold2);border:0;border-radius:12px;padding:16px;cursor:pointer;margin-top:8px}
+button.go:disabled{opacity:.6;cursor:wait}
+.err{color:var(--bad);font-weight:600;margin-top:12px;min-height:1.4em}
+.note{font-size:14px;color:var(--mut)}
+.done{display:none;text-align:center;background:var(--card);border:1px solid rgba(89,201,138,.5);border-radius:18px;padding:30px 22px;margin-top:14px}
+.done h3{color:var(--ink);font-size:24px;margin:6px 0}
+.faq p{margin:6px 0 16px}
+.faq strong{color:var(--ink)}
+footer{margin-top:50px;font-size:14px;color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/">CORTEXA</a><span>Stories. Knowledge. Intelligence.</span></div>
+
+  <section class="hero">
+    <span class="free">FREE · NO COST, NO COMMITMENT</span>
+    <h1>AI Discovery Hour</h1>
+    <p class="lead">A relaxed, one-hour chat about AI for families. See how AI films are made, try a few things together, and leave with free resources to keep exploring.</p>
+    <div class="metro">For people who live in Metro Vancouver. We meet at Waves Coffee House on Kingsway, Metrotown.</div>
+    <picture class="photo">
+      <source type="image/webp" srcset="/branding/discovery-cafe-800.webp 800w, /branding/discovery-cafe-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 780px">
+      <img src="/branding/discovery-cafe-1600.jpg" srcset="/branding/discovery-cafe-800.jpg 800w, /branding/discovery-cafe-1600.jpg 1600w" sizes="(max-width: 820px) 100vw, 780px"
+           width="1600" height="900" alt="A parent and teenager smiling at a laptop together in a cozy coffee shop" fetchpriority="high">
+    </picture>
+  </section>
+
+  <div class="facts">
+    <div class="fact"><b>December 19–26</b><span>10 AM to 8 PM, Pacific Time</span></div>
+    <div class="fact"><b>One hour</b><span>Book your own time slot</span></div>
+    <div class="fact"><b>Ages 11+</b><span>18 and under come with a parent</span></div>
+    <div class="fact"><b>Waves Coffee House</b><span>4250 Kingsway, Burnaby · <a href="https://www.google.com/maps/search/?api=1&query=Waves+Coffee+House+4250+Kingsway+Burnaby+BC" target="_blank" rel="noopener">Google Maps</a></span></div>
+  </div>
+
+  <h2>What to expect</h2>
+  <div class="expect">
+    <div><strong>Getting started with AI</strong>What AI can and can't do, in plain words, and how to use it safely.</div>
+    <div><strong>How AI films are made</strong>A look behind the scenes of our AI short films, from idea to finished scene.</div>
+    <div><strong>Free ways to keep learning</strong>The tutorials and free tools we recommend for families.</div>
+  </div>
+  <p class="note" style="margin-top:12px">This isn't a classroom or a course, and there's nothing to buy. Just bring your questions, plus a phone or laptop if you'd like to try things yourself.</p>
+
+  <h2 id="book">Book your free hour</h2>
+  <p class="note">Booking ahead is required. Your time is held as soon as you send the form, and we'll email to confirm it.</p>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>1. Pick a date and time</legend>
+      <div class="days" id="days" role="group" aria-label="Date"><span class="note">Loading available times…</span></div>
+      <div class="slots" id="slots" role="group" aria-label="Time"></div>
+      <div class="picked" id="picked" aria-live="polite"></div>
+      <label for="alt">Another time that also works <span class="opt">(optional)</span></label>
+      <select id="alt"><option value="">No second choice</option><option value="any">Any time is fine</option></select>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Parent or guardian</legend>
+      <div class="row">
+        <div><label for="p1">Your name</label><input id="p1" type="text" autocomplete="name" maxlength="80" required></div>
+        <div><label for="p2">Second parent or guardian <span class="opt">(optional)</span></label><input id="p2" type="text" maxlength="80"></div>
+      </div>
+      <div class="row">
+        <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="120" required></div>
+        <div><label for="phone">Mobile number <span class="opt">(optional)</span></label><input id="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="604 555 0123"></div>
+      </div>
+      <label for="city">Where do you live?</label>
+      <select id="city" required><option value="">Choose your city…</option></select>
+      <div class="err" id="cityNote" style="display:none">Sorry, this free session is for people who live in Metro Vancouver.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Children coming <small>ages 11 to 18</small></legend>
+      <p class="note" style="margin:0">Adults are welcome on their own too. Leave this empty if no children are coming.</p>
+      <div id="kids"></div>
+      <button type="button" class="add" id="addKid">+ Add a child</button>
+      <label class="check" id="gwrap" style="display:none"><input type="checkbox" id="guardian"> <span>I confirm a parent or guardian will stay for the whole hour. Anyone 18 or under must attend with a parent.</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Last step</legend>
+      <label class="check"><input type="checkbox" id="consent"> <span>I agree that Cortexa uses these details only to arrange this session, and deletes them 90 days after it. <a href="/privacy.html" target="_blank">Privacy</a></span></label>
+      <label class="check"><input type="checkbox" id="marketing"> <span id="mtext">Yes, email me about future Cortexa AI workshops and events. I can unsubscribe at any time with one click.</span></label>
+      <label for="cap">Quick check so we know you're a person</label>
+      <div class="cap"><span id="capq">…</span><input id="cap" type="number" inputmode="numeric" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" type="text" tabindex="-1" autocomplete="off"></div>
+    </fieldset>
+
+    <button class="go" id="go" type="submit">Request my free hour</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <div style="font-size:40px">✓</div>
+    <h3>Request received</h3>
+    <p id="doneWhen" style="color:var(--ink);font-weight:700"></p>
+    <p id="doneMsg">We have received your request and will confirm it by email shortly.
+      A copy is on its way to your inbox. If you can't see it, check your spam folder.</p>
+    <p class="note" id="doneId"></p>
+  </div>
+
+  <h2>Questions</h2>
+  <div class="faq">
+    <p><strong>Is it really free?</strong><br>Yes. No cost, no commitment, nothing to sign up for afterwards.</p>
+    <p><strong>Who is it for?</strong><br>Curious people aged 11 and up who live in Metro Vancouver. Anyone 18 or under comes with a parent or guardian.</p>
+    <p><strong>Where exactly?</strong><br>Waves Coffee House, 4250 Kingsway, Burnaby. <a href="https://www.google.com/maps/search/?api=1&query=Waves+Coffee+House+4250+Kingsway+Burnaby+BC" target="_blank" rel="noopener">Open in Google Maps</a>.</p>
+    <p><strong>Need to change your time?</strong><br>Reply to your confirmation email and we'll find another slot.</p>
+  </div>
+
+  <footer>&copy; <span id="y">2026</span> Cortexa · <a href="/privacy.html">Privacy</a> · <a href="/">cortexa.media</a></footer>
+</div>
+
+<script>
+const API = "https://qkkemrtejmn2upnb37lr332tcy0ctpaw.lambda-url.us-east-1.on.aws/";
+const $ = id => document.getElementById(id);
+const t0 = Date.now();
+let data = null, day = null, slot = null, capToken = "";
+$("y").textContent = new Date().getFullYear();
+const source = (new URLSearchParams(location.search).get("from") || "").slice(0, 30);
+
+function setCap(c){ if(!c) return; $("capq").textContent = c.q; capToken = c.token; $("cap").value = ""; }
+
+async function load(){
+  try{
+    const r = await fetch(API + "availability"); data = await r.json();
+  }catch(e){ $("days").innerHTML = '<span class="err">Could not load times. Please refresh the page.</span>'; return; }
+  setCap(data.captcha);
+  if(data.marketing_text) $("mtext").textContent = data.marketing_text;
+  const city = $("city"); data.cities.forEach(c => city.add(new Option(c, c))); city.add(new Option("Somewhere outside Metro Vancouver", "outside"));
+  if(!data.open || !data.days.length){ $("days").innerHTML = '<span class="note">Bookings are closed right now. Please check back soon.</span>'; $("go").disabled = true; return; }
+  const box = $("days"); box.innerHTML = "";
+  data.days.forEach(d => {
+    const free = d.slots.filter(s => s.free).length;
+    const [w, ...rest] = d.label.split(", ");
+    const b = document.createElement("button"); b.type = "button"; b.className = "day"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `${w}<br>${rest.join(", ")}<small>${free ? free + " open" : "full"}</small>`; b.disabled = !free;
+    b.onclick = () => pickDay(d.date); b.dataset.date = d.date; box.appendChild(b);
+  });
+  const alt = $("alt");
+  data.days.forEach(d => d.slots.filter(s => s.free).forEach(s => alt.add(new Option(`${d.label}, ${s.label}`, s.key))));
+  const first = data.days.find(d => d.slots.some(s => s.free)); if(first) pickDay(first.date);
+}
+
+function pickDay(date){
+  day = date; slot = null; $("picked").textContent = "";
+  document.querySelectorAll(".day").forEach(b => b.setAttribute("aria-pressed", b.dataset.date === date));
+  const d = data.days.find(x => x.date === date), box = $("slots"); box.innerHTML = "";
+  d.slots.forEach(s => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = s.label;
+    b.disabled = !s.free; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", `${d.label}, ${s.label}${s.free ? "" : ", booked"}`);
+    b.onclick = () => { slot = s.key; document.querySelectorAll(".slot").forEach(x => x.setAttribute("aria-pressed", x === b));
+      $("picked").textContent = `✓ ${d.label}, ${s.label} (Pacific Time)`; };
+    box.appendChild(b);
+  });
+}
+
+function kidRow(){
+  const n = $("kids").children.length; if(n >= 4) return;
+  const row = document.createElement("div"); row.className = "kid";
+  const ages = Array.from({length: 8}, (_, i) => `<option>${i + 11}</option>`).join("");
+  row.innerHTML = `<div><label>Child's first name</label><input type="text" class="kn" maxlength="40" autocomplete="off"></div>
+    <div><label>Age</label><select class="ka"><option value="">Age</option>${ages}</select></div>
+    <button type="button" class="x" aria-label="Remove child">×</button>`;
+  row.querySelector(".x").onclick = () => { row.remove(); upd(); };
+  $("kids").appendChild(row); upd(); row.querySelector(".kn").focus();
+}
+function upd(){ const n = $("kids").children.length; $("gwrap").style.display = n ? "flex" : "none"; $("addKid").style.display = n >= 4 ? "none" : ""; }
+$("addKid").onclick = kidRow;
+$("city").onchange = () => { $("cityNote").style.display = $("city").value === "outside" ? "block" : "none"; };
+
+function fail(m, el){ $("err").textContent = m; if(el){ el.focus(); } return false; }
+
+$("f").onsubmit = async e => {
+  e.preventDefault(); $("err").textContent = "";
+  if(!slot) return fail("Please pick a date and time.", document.querySelector(".slot:not(:disabled)"));
+  const parents = [$("p1").value.trim(), $("p2").value.trim()].filter(Boolean);
+  if(!$("p1").value.trim()) return fail("Please enter your name.", $("p1"));
+  if(!/^\S+@\S+\.\S+$/.test($("email").value.trim())) return fail("Please enter a valid email address.", $("email"));
+  const pd = ($("phone").value.match(/\d/g) || []).length;
+  if($("phone").value.trim() && (pd < 10 || pd > 15)) return fail("Please check the mobile number, or leave it empty.", $("phone"));
+  if(!$("city").value) return fail("Please choose your city.", $("city"));
+  if($("city").value === "outside") return fail("Sorry, this free session is for people who live in Metro Vancouver.", $("city"));
+  const kids = [...document.querySelectorAll(".kid")].map(r => ({name: r.querySelector(".kn").value.trim(), age: r.querySelector(".ka").value}));
+  for(const k of kids){ if(!k.name) return fail("Please enter each child's first name."); if(!k.age) return fail("Please choose each child's age."); }
+  if(kids.length && !$("guardian").checked) return fail("Please confirm a parent or guardian will attend.", $("guardian"));
+  if(!$("consent").checked) return fail("Please agree to the privacy note.", $("consent"));
+  if(!$("cap").value) return fail("Please answer the quick sum.", $("cap"));
+  $("go").disabled = true; $("go").textContent = "Sending…";
+  const body = {slot, alt: $("alt").value, parents, email: $("email").value.trim(), phone: $("phone").value.trim(), city: $("city").value,
+    kids, guardian: $("guardian").checked, consent: $("consent").checked, marketing: $("marketing").checked,
+    captcha: $("cap").value, captcha_token: capToken, company: $("company").value, elapsed: Date.now() - t0, source};
+  try{
+    const r = await fetch(API + "book", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)});
+    const j = await r.json();
+    if(!r.ok){ setCap(j.captcha); $("go").disabled = false; $("go").textContent = "Request my free hour";
+      if(/someone just booked/.test(j.error || "")){ await reload(); }
+      return fail(j.error || "Something went wrong. Please try again."); }
+    $("f").style.display = "none"; $("done").style.display = "block";
+    $("doneWhen").textContent = j.when; $("doneId").textContent = "Request ID: " + j.id;
+    if(j.verify) $("doneMsg").textContent = "Please check your inbox and tap the link to verify your email within " + Math.round(j.hold_minutes / 60) + " hours. Then we'll confirm your time.";
+    $("done").scrollIntoView({behavior: "smooth", block: "center"});
+  }catch(err){ $("go").disabled = false; $("go").textContent = "Request my free hour"; fail("Network problem. Please try again."); }
+};
+async function reload(){ const keep = day; const r = await fetch(API + "availability"); data = await r.json(); setCap(data.captcha); pickDay(keep); }
+load();
+</script>
+</body>
+</html>

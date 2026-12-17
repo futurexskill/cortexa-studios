@@ -152,3 +152,22 @@ disabling can take several minutes to propagate.
 - **Redirect:** CloudFront Function `redirect-to-cortexa-media` (viewer-request, source in `cloudfront/`) sends thecortexa.com, www.thecortexa.com and www.cortexa.media to https://cortexa.media + same path/query with a 301.
 - Keep thecortexa.com registered for at least 1–2 years so links in published videos keep working.
 - Everything above this section that says thecortexa.com is history; new links, canonicals, sitemap and share image (`branding/cortexa-og-v4.jpg`) use cortexa.media.
+
+## AI Discovery Hour bookings (2026-12-16)
+
+Page `https://cortexa.media/register` (S3 key `register`, also `register.html`) + `verify.html`, `unsubscribe.html`; privacy page updated.
+Backend, all in account 295470186437 / us-east-1, tag `project=cortexa-discovery`:
+
+| Resource | Value |
+|---|---|
+| Lambda | `cortexa-discovery` (python3.12 arm64, zip, `register/lambda/app.py`), Function URL `https://qkkemrtejmn2upnb37lr332tcy0ctpaw.lambda-url.us-east-1.on.aws/` (CORS: https://cortexa.media only) |
+| DynamoDB | `cortexa-discovery` (pk/sk, on-demand, KMS-encrypted, deletion protection, TTL `ttl` = session + 90 days) |
+| IAM role | `cortexa-discovery-lambda` (table + SES from *@cortexa.media + own logs only) |
+| Secret | SSM SecureString `/cortexa/discovery/unsub-secret` (HMAC for captcha, verify + unsubscribe links) |
+| SES | domain identity `cortexa.media` (Easy DKIM CNAMEs + `_dmarc` TXT in zone Z00219192JZKVJCMKQ6V0); account still in SES sandbox until production access is granted |
+| Logs | `/aws/lambda/cortexa-discovery`, 30-day retention, no personal data logged |
+
+Settings live in the CONFIG item, changed with `register/admin.py config …` (dates/ranges, hours, blocks, verify_email,
+default_location, maps_url, notify). Admin: `cd ~/Desktop/AI-Street/video-engine && .venv/bin/python ../thecortexa/register/admin.py list`.
+Redeploy Lambda: `cd register/lambda && zip -q /tmp/fn.zip app.py && aws lambda update-function-code --function-name cortexa-discovery --zip-file fileb:///tmp/fn.zip`.
+Flyer with QR (`?from=flyer`): `flyer/cortexa-discovery-hour-flyer-qr.png`.

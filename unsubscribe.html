@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unsubscribe · Cortexa</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<style>
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#07080b;color:#b4b3ba;max-width:560px;margin:0 auto;padding:70px 24px;line-height:1.7;text-align:center}
+h1{color:#f3f1ec;font-size:30px}
+button{font:inherit;font-size:17px;font-weight:800;color:#141007;background:#f6c453;border:0;border-radius:12px;padding:14px 26px;cursor:pointer}
+a{color:#e9b872}
+</style>
+</head>
+<body>
+<p><a href="/">CORTEXA</a></p>
+<h1>Unsubscribe from workshop emails</h1>
+<p id="msg">Press the button and we'll remove <strong id="who" style="color:#f3f1ec"></strong> from our AI workshop email list.</p>
+<button id="b">Unsubscribe</button>
+<script>
+const q = new URLSearchParams(location.search), e = q.get("e") || "", t = q.get("t") || "";
+document.getElementById("who").textContent = e || "your address";
+document.getElementById("b").onclick = async () => {
+  const b = document.getElementById("b"); b.disabled = true;
+  try{
+    const r = await fetch("https://qkkemrtejmn2upnb37lr332tcy0ctpaw.lambda-url.us-east-1.on.aws/unsubscribe",
+      {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({e, t})});
+    const j = await r.json();
+    document.getElementById("msg").textContent = r.ok ? "Done. You won't get any more workshop emails from us." : (j.error || "Something went wrong.");
+    b.style.display = r.ok ? "none" : ""; b.disabled = false;
+  }catch(err){ document.getElementById("msg").textContent = "Network problem. Please try again."; b.disabled = false; }
+};
+</script>
+</body>
+</html>
