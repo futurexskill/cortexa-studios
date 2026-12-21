@@ -1,5 +1,5 @@
-"""One top menu for every cortexa.media page (user 2026-12-21): Cortexa logo (home), Markets, AI, the same three in a
-burger menu on phones. Markets pages also get a slim sub-bar for the finance tools.
+"""One top menu for every cortexa.media page (user 2026-12-21): Cortexa logo (home), Markets, AI, the same links on phones
+(no burger, user 2026-12-21). Markets pages also get a slim sub-bar for the finance tools.
 build.py calls inject() on index.html + finance.html; static pages: python3 ops/nav.py (from thecortexa/)."""
 import re, sys
 
@@ -38,7 +38,8 @@ CSS = """<style id="cxn-css">
 .cxn .cxn-sub a:hover{color:#f3f1ec!important}
 .cxn .cxn-sub a.on{color:#e9b872!important;background:rgba(233,184,114,.1)}
 .cxn a:focus-visible,.cxn button:focus-visible{outline:2px solid #e9b872;outline-offset:2px}
-@media (max-width:640px){.cxn .cxn-bar{width:calc(100% - 28px)}.cxn .cxn-links{display:none}.cxn .cxn-burger{display:flex}.cxn .cxn-sub div{width:calc(100% - 28px)}}
+@media (max-width:640px){.cxn .cxn-bar{width:calc(100% - 28px);height:58px;gap:10px}.cxn .cxn-logo{gap:8px;letter-spacing:.14em;font-size:14px}.cxn .cxn-logo img{width:32px;height:32px}.cxn .cxn-links{gap:2px}.cxn .cxn-links a{padding:8px 12px;font-size:14.5px}.cxn .cxn-sub div{width:calc(100% - 28px)}}
+@media (max-width:350px){.cxn .cxn-logo span{display:none}}
 @media (min-width:641px){.cxn .cxn-menu{display:none!important}}
 html{scroll-padding-top:84px}
 </style>"""
@@ -63,10 +64,9 @@ def header(section=None, sub=None):
     pad = "<style>html{scroll-padding-top:128px}</style>" if section == "markets" else ""
     return ("<!--CXNAV-->" + CSS + pad +
             '<header class="cxn" id="cxn"><div class="cxn-bar">'
-            '<a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38">CORTEXA</a>'
+            '<a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a>'
             f'<nav aria-label="Main"><ul class="cxn-links">{top}</ul></nav>'
-            '<button class="cxn-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cxn-menu"><span></span><span></span><span></span></button>'
-            f'</div><nav class="cxn-menu" id="cxn-menu" aria-label="Menu">{menu}</nav>{subbar}</header>' + JS + "<!--/CXNAV-->")
+            f'</div>{subbar}</header>' + "<!--/CXNAV-->")
 
 
 def inject(html, section=None, sub=None):
