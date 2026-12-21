@@ -59,8 +59,8 @@
       "status": "active",
       "description": "Artificial intelligence for everyone: AI news, new models and big ideas explained with clear, simple visuals.",
       "primary": {
-        "label": "Watch on YouTube",
-        "url": "https://www.youtube.com/@TheCortexaAI"
+        "label": "Explore Cortexa AI",
+        "url": "/ai.html"
       },
       "logo": "/branding/brands/cortexa-ai.webp",
       "socials": [
@@ -68,7 +68,11 @@
           "label": "YouTube",
           "url": "https://www.youtube.com/@TheCortexaAI"
         }
-      ]
+      ],
+      "secondary": {
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/@TheCortexaAI"
+      }
     },
     {
       "id": "wall-street-mindset",
@@ -181,7 +185,7 @@
   ],
   "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side).",
   "_brands_note": "Two brands on this site: Cortexa Films and Cortexa AI. The finance business is separate and is never mentioned here (user 2026-12-14).",
-  "_finance_note": "finance.html is rendered by build.py from finance.template.html; the screeners in finance/ are ported from the retired Cortex Alpha site by ops/port_finance_pages.py (user 2026-12-21: everything on cortexa.media, nothing links to cortexalpha.ai, which goes away in 2027). No leveraged/inverse/volatility ETF content (finance/no-leverage.js filters the data).",
+  "_finance_note": "finance.html is rendered by build.py from finance.template.html; the screeners in finance/ are ported from the retired Cortex Alpha site by ops/port_finance_pages.py (user 2026-12-21: everything on cortexa.media, nothing links to cortexalpha.ai, which goes away in 2027). All ETFs listed, leveraged included; leveraged funds are never highlighted in cards/featured videos (finance.html filters its insight cards + video titles).",
   "finance": {
     "data_base": "",
     "screener_base": "/finance",
@@ -222,5 +226,105 @@
         "published": "2026-12-05"
       }
     ]
+  },
+  "ai": {
+    "videos": [
+      {
+        "id": "dQ6UStoIrkk",
+        "title": "AI Video Creation for Beginners: Muse Video 2, Best Tools & How to Get Started",
+        "published": "2026-12-20",
+        "short": false
+      },
+      {
+        "id": "-mw0NFqx8qM",
+        "title": "Make Your Own Games With AI (No Coding, Any Age)",
+        "published": "2026-12-18",
+        "short": false
+      },
+      {
+        "id": "w9CeVxfdq1I",
+        "title": "Open vs Closed AI Models: DeepSeek, Qwen & Llama vs GPT (14 Open-Weight LLMs Tested)",
+        "published": "2026-12-17",
+        "short": false
+      },
+      {
+        "id": "1tgAVuftzR0",
+        "title": "Talking to AI: From Siri to Today in 60 Seconds",
+        "published": "2026-12-17",
+        "short": true
+      },
+      {
+        "id": "R-USbaO9uYo",
+        "title": "How to Automate AI Filmmaking with Claude Code, ChatGPT & Kling",
+        "published": "2026-12-17",
+        "short": false
+      },
+      {
+        "id": "LEbGaAX_rCs",
+        "title": "Your Next Coworker Might Have Its Own Work Email",
+        "published": "2026-12-17",
+        "short": true
+      },
+      {
+        "id": "kMwJPJKbpac",
+        "title": "How to Make an AI Microdrama with ChatGPT + Kling 4 (Step-by-Step for Beginners)",
+        "published": "2026-12-16",
+        "short": false
+      },
+      {
+        "id": "1aSVCklOMvE",
+        "title": "Everyone Talks About AI. Almost Nobody Explains It.",
+        "published": "2026-12-16",
+        "short": true
+      },
+      {
+        "id": "SwcnTSe_4Bo",
+        "title": "Same Question, 3 Top AIs: Which Explains It Best?",
+        "published": "2026-12-16",
+        "short": true
+      },
+      {
+        "id": "-9g-9PJOfHc",
+        "title": "GPT-4o vs GPT-5 vs GPT-6: 2 Years of OpenAI Models Tested on 60 Tasks",
+        "published": "2026-12-16",
+        "short": false
+      },
+      {
+        "id": "O1tiQkOiOGY",
+        "title": "AI in 2027: 7 Changes Coming to Your Job",
+        "published": "2026-12-16",
+        "short": false
+      },
+      {
+        "id": "hhpf2prKoMk",
+        "title": "Your First 7 Days with AI: Try It With Me (Beginner's Guide)",
+        "published": "2026-12-16",
+        "short": false
+      },
+      {
+        "id": "PkXZX6nenOM",
+        "title": "AI Pictures: From Blurry Blobs to Layers in 4 Years",
+        "published": "2026-12-15",
+        "short": true
+      },
+      {
+        "id": "ztNKml68SEQ",
+        "title": "The 2026 AI Race in 7 Minutes: OpenAI vs Google vs Anthropic",
+        "published": "2026-12-15",
+        "short": false
+      },
+      {
+        "id": "Xf7-4SieaVo",
+        "title": "This AI Works on One Job for a Whole Day",
+        "published": "2026-12-15",
+        "short": true
+      }
+    ],
+    "_note": "ai.html (user 2026-12-21): latest Cortexa AI videos, Get Started, course link to the Udemy AE course (not futurexskills.com). Refresh: ops/ai_feed.py then build.py.",
+    "playlist": "https://www.youtube.com/playlist?list=PLCfG9hQeJJHA",
+    "first7": "hhpf2prKoMk",
+    "course_url": "https://www.udemy.com/course/machine-learning-deep-learning-model-deployment/?referralCode=E1443BEB8990D90B8A22",
+    "_course_note": "Swap in the coupon link when the user gives the coupon code (couponCode=...).",
+    "discovery_until": "2026-12-26"
   }
 }

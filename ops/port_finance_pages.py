@@ -1,6 +1,6 @@
 """Port the market screeners from the retired Cortex Alpha site (../website) into cortexa.media/finance/.
 User 2026-12-21: ETF returns, stock screener, popular stocks (and their detail pages) live on cortexa.media; nothing
-links to cortexalpha.ai (that domain goes away in 2027); no leveraged/inverse/volatility ETF content.
+links to cortexalpha.ai (that domain goes away in 2027); every ETF is listed (leveraged included) but leveraged funds are never highlighted in a card or featured video.
 Run from thecortexa/: python3 ops/port_finance_pages.py   (rewrites finance/*.html; fails loudly if a rule stops matching)."""
 import re, sys
 
@@ -20,8 +20,8 @@ def must(pat, rep, s, name, flags=0, count=0):
 def port(fn):
     s = open(SRC + fn).read()
     # shared header/theme -> Cortexa copies; the leveraged-data shim runs before every page script
-    s = must(r'<head>', '<head>\n<script src="/finance/no-leverage.js"></script>', s, "shim", count=1)
-    s = s.replace('src="/cortex-nav.js"', 'src="/finance/finance-nav.js"')
+    s = must(r'<head>', '<head>\n<script src="/finance/finance-data.js"></script>', s, "shim", count=1)
+    s = must(r'\s*<script src="/cortex-nav.js"[^>]*></script>', "", s, "old nav script")   # shared menu: ops/nav.py
     s = s.replace('href="/cortex-header.css"', 'href="/finance/cortex-header.css"').replace('href="/cortex-theme.css"', 'href="/finance/cortex-theme.css"')
     s = s.replace(GA_OLD, GA_NEW)
     # icons / manifest
@@ -40,15 +40,12 @@ def port(fn):
                   '<a href="/" style="color:inherit;text-decoration:underline">Cortexa</a> · <a href="/finance.html" style="color:inherit;text-decoration:underline">Cortexa Finance</a>')
     # brand names
     s = s.replace("CORTEX ALPHA", "CORTEXA FINANCE").replace("Cortex Alpha", "Cortexa Finance").replace("cortexalpha.ai", "cortexa.media")
-    # no leveraged-ETF content
-    s = s.replace(", leveraged ETF returns", "").replace('"leveraged ETF", ', "")
+    # leveraged ETFs stay listed, never featured
     if fn == "etf-returns.html":
         s = must(r'\s*<section class="fv"[\s\S]*?</section>(\s*</div>\s*)<script>[\s\S]*?</script>', r"\1", s, "featured videos (TQQQ/SSO)")
-        s = must(r'\n\s*leveraged: "Leveraged",\n\s*inverse: "Inverse",', "", s, "category pills lev/inv")
-        s = must(r'\n\s*volatility: "Volatility",', "", s, "category pill vol")
     if fn == "terms-of-use.html":   # old brand mailbox goes away with the domain; cortexa.media has no public contact yet (user 2026-12-13)
         s = must(r'\s*<p>If you have any questions about these Terms of Use, please contact us at [^<]*</p>', "", s, "terms contact email")
-    bad = re.findall(r"cortexalpha|Cortex Alpha|TQQQ|aidk6iF|8SBLPbmVk44", s)
+    bad = re.findall(r"cortexalpha|Cortex Alpha|aidk6iF|8SBLPbmVk44", s)
     if bad:
         sys.exit(f"{fn}: leftovers {sorted(set(bad))}")
     open("finance/" + fn, "w").write(s)
@@ -57,3 +54,4 @@ def port(fn):
 
 for p in PAGES:
     port(p)
+import subprocess; subprocess.check_call([sys.executable, "ops/nav.py"])

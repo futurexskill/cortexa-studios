@@ -52,7 +52,7 @@
     {
       "@type": "Organization",
       "name": "Cortexa AI",
-      "url": "https://www.youtube.com/@TheCortexaAI"
+      "url": "https://cortexa.media/"
     },
     {
       "@type": "Organization",
@@ -86,16 +86,11 @@
   .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600}
   h1,h2,h3,h4{color:var(--text);letter-spacing:-.02em}
 
-  header{position:fixed;inset:0 0 auto 0;z-index:10;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
-  header.solid{background:rgba(7,8,11,.88);backdrop-filter:blur(12px);border-color:var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
   .logo{font-weight:800;letter-spacing:.32em;color:var(--text);text-decoration:none;font-size:17px;display:inline-flex;align-items:center;gap:12px}
   .logo img{width:46px;height:46px;flex:none}
-  nav ul{display:flex;gap:30px;list-style:none}
-  nav a{text-decoration:none;color:var(--dim);font-size:14px;font-weight:500}
-  nav a:hover{color:var(--text)}
 
-  .hero{position:relative;padding:116px 0 64px;overflow:hidden}
+  .hero{position:relative;padding:52px 0 64px;overflow:hidden}
   .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 100%,rgba(233,184,114,.09),transparent 70%);pointer-events:none}
   .hero .wrap{position:relative;width:100%}
   .hero .intro{max-width:1000px}
@@ -207,7 +202,7 @@
   dialog .close{display:block;position:static;margin:0 0 12px auto;background:rgba(20,20,24,.9);border:1px solid var(--line-2);color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;line-height:1;cursor:pointer;position:relative;z-index:2}
 
   @media (max-width:900px){
-    .hero{min-height:auto;padding:112px 0 64px}
+    .hero{min-height:auto;padding:40px 0 64px}
     .wall{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:44px;padding-bottom:6px}
     .wall .tile{scroll-snap-align:start}
     .wall .tile:nth-child(even){margin-top:0}
@@ -217,8 +212,6 @@
     section{padding:76px 0}
   }
   @media (max-width:600px){
-    nav ul{gap:16px}
-    nav a{font-size:13px;white-space:nowrap}
     .logo{letter-spacing:.24em;font-size:15px;gap:9px}
     .logo img{width:38px;height:38px}
     nav li.hide-s{display:none}
@@ -241,20 +234,40 @@
 </style>
 </head>
 <body>
+<!--CXNAV--><style id="cxn-css">
+.cxn{position:sticky;top:0;z-index:90;background:rgba(7,8,11,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.cxn *{box-sizing:border-box}
+.cxn .cxn-bar{width:min(1200px,100% - 40px);margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cxn .cxn-logo{display:flex;align-items:center;gap:10px;color:#f3f1ec!important;text-decoration:none!important;font-weight:800;letter-spacing:.18em;font-size:15px;line-height:1}
+.cxn .cxn-logo img{width:38px;height:38px;display:block}
+.cxn .cxn-links{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.cxn .cxn-links a{display:block;padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:600;color:#b4b3ba!important;text-decoration:none!important}
+.cxn .cxn-links a:hover{color:#f3f1ec!important;background:rgba(255,255,255,.06)}
+.cxn .cxn-links a.on{color:#f3f1ec!important;background:rgba(233,184,114,.14)}
+.cxn .cxn-burger{display:none;width:42px;height:42px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:transparent;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.cxn .cxn-burger span{display:block;width:18px;height:2px;background:#f3f1ec;border-radius:1px;transition:transform .2s,opacity .2s}
+.cxn.open .cxn-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.cxn.open .cxn-burger span:nth-child(2){opacity:0}
+.cxn.open .cxn-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.cxn .cxn-menu{display:none;border-top:1px solid rgba(255,255,255,.09);padding:8px 20px 14px}
+.cxn.open .cxn-menu{display:block}
+.cxn .cxn-menu a{display:block;padding:13px 6px;font-size:16px;font-weight:600;color:#f3f1ec!important;text-decoration:none!important;border-bottom:1px solid rgba(255,255,255,.06)}
+.cxn .cxn-menu a:last-child{border-bottom:0}
+.cxn .cxn-menu a.on{color:#e9b872!important}
+.cxn .cxn-sub{border-top:1px solid rgba(255,255,255,.06)}
+.cxn .cxn-sub div{width:min(1200px,100% - 40px);margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:44px;align-items:center}
+.cxn .cxn-sub div::-webkit-scrollbar{display:none}
+.cxn .cxn-sub a{white-space:nowrap;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:#8b8a93!important;text-decoration:none!important}
+.cxn .cxn-sub a:hover{color:#f3f1ec!important}
+.cxn .cxn-sub a.on{color:#e9b872!important;background:rgba(233,184,114,.1)}
+.cxn a:focus-visible,.cxn button:focus-visible{outline:2px solid #e9b872;outline-offset:2px}
+@media (max-width:640px){.cxn .cxn-bar{width:calc(100% - 28px)}.cxn .cxn-links{display:none}.cxn .cxn-burger{display:flex}.cxn .cxn-sub div{width:calc(100% - 28px)}}
+@media (min-width:641px){.cxn .cxn-menu{display:none!important}}
+html{scroll-padding-top:84px}
+</style><header class="cxn" id="cxn"><div class="cxn-bar"><a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38">CORTEXA</a><nav aria-label="Main"><ul class="cxn-links"><li><a href="/finance.html">Markets</a></li><li><a href="/ai.html">AI</a></li></ul></nav><button class="cxn-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cxn-menu"><span></span><span></span><span></span></button></div><nav class="cxn-menu" id="cxn-menu" aria-label="Menu"><a href="/">Cortexa</a><a href="/finance.html">Markets</a><a href="/ai.html">AI</a></nav></header><script>(function(){var h=document.getElementById("cxn"),b=h.querySelector(".cxn-burger");
+b.addEventListener("click",function(){var o=!h.classList.contains("open");h.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){h.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();</script><!--/CXNAV-->
 <a class="skip" href="#main">Skip to content</a>
-<header id="hdr">
-  <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="46" height="46">CORTEXA</a>
-    <nav aria-label="Main">
-      <ul>
-        <li class="hide-s"><a href="#showing">Watch</a></li>
-        <li><a href="/finance.html">Finance</a></li>
-        <li><a href="#brands">Our Brands</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
@@ -275,7 +288,7 @@
       </div>
       <div class="sites">
         <a class="site" href="https://www.youtube.com/@cortexafilms" target="_blank" rel="noopener"><img src="/branding/brands/cortexa-films.webp" alt="" width="56" height="56"><span><span class="n">Cortexa Films</span><span class="d">Original short films, microdramas and series</span><span class="u">youtube.com</span></span><span class="arr" aria-hidden="true">→</span></a>
-        <a class="site" href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener"><img src="/branding/brands/cortexa-ai.webp" alt="" width="56" height="56"><span><span class="n">Cortexa AI</span><span class="d">AI news and ideas explained simply, for everyone</span><span class="u">youtube.com</span></span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="site" href="/ai.html"><img src="/branding/brands/cortexa-ai.webp" alt="" width="56" height="56"><span><span class="n">Cortexa AI</span><span class="d">AI news and ideas explained simply, for everyone</span><span class="u">cortexa.media/ai</span></span><span class="arr" aria-hidden="true">→</span></a>
         <a class="site" href="/finance.html"><img src="/branding/brands/wall-street-mindset.webp" alt="" width="56" height="56"><span><span class="n">Wall Street Mindset</span><span class="d">The market, read daily: data, history and stories</span><span class="u">cortexa.media/finance</span></span><span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -313,9 +326,9 @@
         </article>
         <article class="card">
           <div class="cardcat">Artificial Intelligence</div>
-          <div class="top"><img src="/branding/brands/cortexa-ai.webp" alt="" width="52" height="52" loading="lazy"><div><h4>Cortexa AI</h4><div class="dom">youtube.com</div></div></div>
+          <div class="top"><img src="/branding/brands/cortexa-ai.webp" alt="" width="52" height="52" loading="lazy"><div><h4>Cortexa AI</h4><div class="dom">cortexa.media</div></div></div>
           <p>Artificial intelligence for everyone: AI news, new models and big ideas explained with clear, simple visuals.</p>
-          <div class="links"><a class="go" href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">Watch on YouTube →</a></div>
+          <div class="links"><a class="go" href="/ai.html">Explore Cortexa AI →</a> <a class="go" href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">Watch on YouTube</a> <a class="soc" href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">YouTube</a></div>
         </article>
         <article class="card">
           <div class="cardcat">Markets &amp; Finance</div>
@@ -347,7 +360,7 @@
     <div>&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div>
     <ul aria-label="Cortexa brands and policies">
       <li><a href="https://www.youtube.com/@cortexafilms" target="_blank" rel="noopener">Cortexa Films</a></li>
-      <li><a href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">Cortexa AI</a></li>
+      <li><a href="/ai.html">Cortexa AI</a></li>
       <li><a href="/finance.html">Wall Street Mindset</a></li>
       <li><a href="/privacy.html">Privacy</a></li>
     </ul>
@@ -361,7 +374,6 @@
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
-var hdr=document.getElementById('hdr');function s(){hdr.classList.toggle('solid',scrollY>24)}addEventListener('scroll',s,{passive:true});s();
 // Click-to-load player: nothing from YouTube loads until a title is selected.
 var dlg=document.getElementById('player'),frame=document.getElementById('frame');
 document.querySelectorAll('[data-yt],[data-ig]').forEach(function(a){a.addEventListener('click',function(e){
