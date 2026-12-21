@@ -395,7 +395,6 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
 </dialog>
 
 <script>
-document.getElementById('yr').textContent=new Date().getFullYear();
 // Click-to-load player: nothing from YouTube loads until a title is selected.
 var dlg=document.getElementById('player'),frame=document.getElementById('frame');
 document.querySelectorAll('[data-yt],[data-ig]').forEach(function(a){a.addEventListener('click',function(e){

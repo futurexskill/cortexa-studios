@@ -255,7 +255,6 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
 </dialog>
 
 <script>
-document.getElementById("yr").textContent = new Date().getFullYear();
 if (new Date() <= new Date("2026-12-26T23:59:59-08:00")) document.getElementById("event").style.display = "block";
 var dlg = document.getElementById("player"), frame = document.getElementById("frame");
 document.addEventListener("click", function(e){

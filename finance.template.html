@@ -342,7 +342,6 @@ const cls = v => v > 0 ? "up" : v < 0 ? "down" : "";
 const money = v => v == null || isNaN(v) ? "—" : "$" + Number(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
 const get = p => fetch(DATA + p, {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.getElementById("yr").textContent = new Date().getFullYear();
 
 /* Leveraged / inverse products stay off this page (insights and videos about them are skipped). */
 let LEV = new Set("TQQQ SQQQ UPRO SPXL SPXU SPXS SSO SDS QLD QID SOXL SOXS UVXY SVXY TNA TZA LABU LABD FNGU FNGD TECL TECS NUGT DUST JNUG JDST UGL GLL USD SH PSQ DOG RWM TSLL NVDL CONL MSTU MSTX BITX UDOW SDOW SPUU TMF TMV YINN YANG ERX ERY".split(" "));
