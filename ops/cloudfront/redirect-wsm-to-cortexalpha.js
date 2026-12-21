@@ -26,7 +26,7 @@ function handler(event) {
     var req = event.request;
     var uri = req.uri;
     if (/^\/(etfs|stocks|market-brief)\//.test(uri)) { return req; }        // market data
-    var target = MAP[uri];
+    var target = MAP[uri] || MAP[uri.replace(/\/$/, '') + '.html'];          // /etf-returns = /etf-returns.html
     if (!target) {
         var last = uri.split('/').pop();
         var isPage = uri.slice(-1) === '/' || /\.html?$/i.test(last) || last.indexOf('.') < 0;
