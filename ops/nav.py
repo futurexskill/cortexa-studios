@@ -4,7 +4,7 @@ build.py calls inject() on index.html + finance.html; static pages: python3 ops/
 import re, sys
 
 AI_URL = "/ai.html"
-SUB = [("/finance.html", "Market Read"), ("/finance/etf-returns.html", "ETF Returns"),
+SUB = [("/finance/etf-returns.html", "ETF Returns"),
        ("/finance/stocks.html", "Stock Screener"), ("/finance/popular-stocks.html", "Popular Stocks")]
 STATIC = {"privacy.html": None, "register.html": None, "unsubscribe.html": None, "verify.html": None,
           "finance/etf-returns.html": "/finance/etf-returns.html", "finance/etf.html": "/finance/etf-returns.html",
