@@ -4,7 +4,7 @@ build.py calls inject() on index.html + finance.html; static pages: python3 ops/
 import re, sys
 
 AI_URL = "/ai.html"
-SUB = [("/finance/etf-returns.html", "ETF Returns"),
+SUB = [("/finance.html", "Market Read"), ("/finance/etf-returns.html", "ETF Returns"),
        ("/finance/stocks.html", "Stock Screener"), ("/finance/popular-stocks.html", "Popular Stocks")]
 STATIC = {"privacy.html": None, "register.html": None, "unsubscribe.html": None, "verify.html": None,
           "finance/etf-returns.html": "/finance/etf-returns.html", "finance/etf.html": "/finance/etf-returns.html",
@@ -39,6 +39,7 @@ CSS = """<style id="cxn-css">
 .cxn .cxn-sub a.on{color:#e9b872!important;background:rgba(233,184,114,.1)}
 .cxn a:focus-visible,.cxn button:focus-visible{outline:2px solid #e9b872;outline-offset:2px}
 @media (max-width:640px){.cxn .cxn-bar{width:calc(100% - 28px);height:58px;gap:10px}.cxn .cxn-logo{gap:8px;letter-spacing:.14em;font-size:14px}.cxn .cxn-logo img{width:32px;height:32px}.cxn .cxn-links{gap:2px}.cxn .cxn-links a{padding:8px 12px;font-size:14.5px}.cxn .cxn-sub div{width:calc(100% - 28px)}}
+@media (max-width:640px){.cxn .cxn-sub a.cxn-desk{display:none}}
 @media (max-width:350px){.cxn .cxn-logo span{display:none}}
 @media (min-width:641px){.cxn .cxn-menu{display:none!important}}
 html{scroll-padding-top:84px}
@@ -60,7 +61,7 @@ def header(section=None, sub=None):
     subbar = ""
     if section == "markets":
         subbar = '<nav class="cxn-sub" aria-label="Markets"><div>' + "".join(
-            f'<a href="{u}"{" class=\"on\" aria-current=\"page\"" if u == sub else ""}>{t}</a>' for u, t in SUB) + "</div></nav>"
+            f'<a href="{u}"{" aria-current=\"page\"" if u == sub else ""} class="{"on " if u == sub else ""}{"cxn-desk" if u == "/finance.html" else ""}">{t}</a>' for u, t in SUB) + "</div></nav>"
     pad = "<style>html{scroll-padding-top:128px}</style>" if section == "markets" else ""
     return ("<!--CXNAV-->" + CSS + pad +
             '<header class="cxn" id="cxn"><div class="cxn-bar">'
