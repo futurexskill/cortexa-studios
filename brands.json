@@ -15,6 +15,10 @@
     {
       "id": "education",
       "title": "Artificial Intelligence"
+    },
+    {
+      "id": "finance",
+      "title": "Markets & Finance"
     }
   ],
   "brands": [
@@ -65,6 +69,23 @@
           "url": "https://www.youtube.com/@TheCortexaAI"
         }
       ]
+    },
+    {
+      "id": "wall-street-mindset",
+      "name": "Wall Street Mindset",
+      "category": "finance",
+      "status": "active",
+      "description": "A daily, data-first read of the U.S. market: what happened, whether it matters and what history says, plus market stories on YouTube. Observation, not a forecast.",
+      "primary": {
+        "label": "Open the Finance dashboard",
+        "url": "/finance.html"
+      },
+      "secondary": {
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"
+      },
+      "logo": "/branding/brands/wall-street-mindset.webp",
+      "socials": []
     },
     {
       "id": "ai-runtime",
@@ -155,8 +176,51 @@
   ],
   "featured_sites": [
     "cortexa-films",
-    "cortexa-ai"
+    "cortexa-ai",
+    "wall-street-mindset"
   ],
   "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side).",
-  "_brands_note": "Two brands on this site: Cortexa Films and Cortexa AI. The finance business is separate and is never mentioned here (user 2026-12-14)."
+  "_brands_note": "Two brands on this site: Cortexa Films and Cortexa AI. The finance business is separate and is never mentioned here (user 2026-12-14).",
+  "_finance_note": "finance.html is rendered by build.py from finance.template.html (user 2026-12-21: finance consolidates into cortexa.media, Cortex Alpha retires later). No leveraged/inverse ETF content on that page. Screener links point at the Cortex Alpha pages until they move.",
+  "finance": {
+    "data_base": "",
+    "screener_base": "https://www.cortexalpha.ai",
+    "etf_url": "https://www.cortexalpha.ai/etf-returns.html",
+    "stock_url": "https://www.cortexalpha.ai/stocks.html",
+    "popular_url": "https://www.cortexalpha.ai/popular-stocks.html",
+    "wsm_youtube": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw",
+    "_fallback_note": "Shown until the live feed /etfs/channelVideos.json loads; leveraged-ETF titles are filtered on the page anyway.",
+    "fallback_videos": [
+      {
+        "id": "eXdsQTCO6tM",
+        "title": "SCHD Is Up 28% While the S&P 500 Is Up 4%. Do Dividend ETFs Win in Downturns?",
+        "published": "2026-12-12"
+      },
+      {
+        "id": "ouxCg-GA8Ik",
+        "title": "The Fed Hiked. Will the S&P 500 Hold 7,000? | Triple Bottom or Breakdown?",
+        "published": "2026-12-12"
+      },
+      {
+        "id": "Vt1Zd-NNEUs",
+        "title": "Volatility ETFs Just Surged 21%. Here's What Usually Happens Next",
+        "published": "2026-12-11"
+      },
+      {
+        "id": "6i614rFMnOQ",
+        "title": "Wall Street Mindset Edge – The S&P Just Lost Its 200-Day",
+        "published": "2026-12-07"
+      },
+      {
+        "id": "Ju1sbKeoQCU",
+        "title": "USOI Pays 68% a Year. Did It Beat USO? (Covered-Call Oil ETN Tested)",
+        "published": "2026-12-05"
+      },
+      {
+        "id": "2KJExnJdgco",
+        "title": "Cybersecurity ETFs Surge as Nasdaq Falls: BUG vs HACK vs IHAK vs CIBR",
+        "published": "2026-12-05"
+      }
+    ]
+  }
 }

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cortexa Finance — The market, read daily</title>
+<meta name="description" content="A daily read of the U.S. market from Cortexa: market state, the S&P 500, the sharpest data insights, what history says, sector rotation, breadth and popular stocks. Observation, not a forecast.">
+<link rel="canonical" href="https://cortexa.media/finance.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cortexa">
+<meta property="og:title" content="Cortexa Finance — The market, read daily">
+<meta property="og:description" content="What's happening, does it matter, and what does history say? A daily market read from Cortexa.">
+<meta property="og:url" content="https://cortexa.media/finance.html">
+<meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E60LZQXRPR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E60LZQXRPR');</script>
+<style>
+:root{--bg:#07080b;--bg-2:#0d0f14;--card:#11141a;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);--text:#f3f1ec;--dim:#b4b3ba;--faint:#8b8a93;--accent:#e9b872;
+      --up:#3ddc84;--down:#ff5c6c;--cyan:#4fd8ff;--amber:#ffb547;--violet:#a78bfa;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--dim);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:99;border-radius:6px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.up{color:var(--up)}.down{color:var(--down)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(7,8,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;letter-spacing:.18em;font-size:15px}
+.logo img{width:38px;height:38px}
+.logo small{font-weight:600;letter-spacing:.12em;color:var(--accent);font-size:12px;margin-left:2px}
+nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--dim)}
+nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+nav a.on{color:var(--text);background:rgba(233,184,114,.12)}
+/* screener bar */
+.tools{display:flex;gap:10px;flex-wrap:wrap;padding:18px 0 0}
+.tool{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line-2);border-radius:12px;background:var(--card);color:var(--text);font-weight:700;font-size:14px;transition:border-color .2s,transform .2s}
+.tool:hover{border-color:var(--accent);transform:translateY(-1px)}
+.tool svg{width:16px;height:16px;stroke:var(--accent)}
+.tool span{color:var(--faint);font-weight:500;font-size:12px}
+/* sections */
+.sec{padding:34px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.sh h2{color:var(--text);font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.sh .bar2{width:4px;height:20px;border-radius:2px;background:var(--accent)}
+.sh .s{font-size:13px;color:var(--faint)}
+.sh a.s{color:var(--accent);font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up)}
+.eyebrow .asof{color:var(--faint);letter-spacing:.06em;font-weight:600}
+/* hero */
+.hero{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:center;padding:30px 0 6px}
+.core{position:relative;aspect-ratio:1;max-width:340px}
+.core svg{width:100%;height:100%}
+.core .lab{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.core .k{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--faint)}
+.core .state{font-size:34px;font-weight:800;color:var(--text);letter-spacing:-.02em;margin:4px 0}
+.core .score{font-size:12px;color:var(--dim);max-width:170px}
+.why{font-size:13px;color:var(--dim);text-align:center;margin-top:8px}
+.why b{color:var(--text)}
+h1{color:var(--text);font-size:clamp(28px,4vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.025em;margin:12px 0 14px}
+h1 .grad{background:linear-gradient(90deg,var(--accent),#f6dcae);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brief{font-size:17px;color:var(--text);opacity:.92;min-height:84px}
+.caret{display:inline-block;width:8px;height:18px;background:var(--accent);vertical-align:-3px;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.auto{font-size:12.5px;color:var(--faint);margin-top:10px}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;min-width:0}
+.chip .l{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--faint)}
+.chip .v{font-family:var(--mono);color:var(--text);font-size:16px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .d{display:block;font-size:12px;margin-top:1px}
+/* horizontal rails */
+.rail{display:grid;grid-auto-flow:column;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#2a2d36 transparent}
+.rail>*{scroll-snap-align:start}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:#2a2d36;border-radius:3px}
+/* videos */
+.vidwrap{display:grid;gap:16px}
+.vid.big{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.vid.big .t{font-size:24px!important;line-height:1.25;letter-spacing:-.015em;padding:26px 30px!important}
+.vid.big .lede{display:block;font-size:14px;font-weight:500;color:var(--dim);margin-top:12px;letter-spacing:0}
+.vid{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,transform .2s}
+.vid:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.vid .th{position:relative;aspect-ratio:16/9;background:#000}
+.vid .th img{width:100%;height:100%;object-fit:cover}
+.vid .pl{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.65);display:grid;place-items:center;border:1px solid rgba(255,255,255,.3)}
+.vid .pl svg{width:12px;fill:#fff;margin-left:2px}
+.vid .t{font-family:Inter,system-ui,sans-serif;color:var(--text);font-weight:700;font-size:14px;padding:12px 14px 14px;line-height:1.35}
+.vid .when{display:block;color:var(--faint);font-weight:500;font-size:12px;margin-top:4px}
+.vid.big .t{font-size:18px;padding:16px 18px 18px}
+.vid.big .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#000;background:var(--accent);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+.vids{grid-auto-columns:minmax(240px,260px)}
+.more{display:grid;place-items:center;text-align:center;background:linear-gradient(160deg,#1a1410,#11141a);border:1px dashed rgba(233,184,114,.4);border-radius:16px;color:var(--accent);font-weight:700;padding:20px;min-width:200px}
+/* S&P overview */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sp-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sp-h .tr{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--faint)}
+.spot{font-family:var(--mono);font-size:40px;color:var(--text);font-weight:700;letter-spacing:-.02em;margin-top:10px}
+.chg{font-family:var(--mono);font-size:16px;font-weight:700}
+.sub{font-size:12px;color:var(--faint);margin-top:4px}
+.rl{display:flex;justify-content:space-between;margin-top:20px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--faint)}
+.rl .v{font-family:var(--mono);color:var(--text);font-size:14px;letter-spacing:0;margin-top:2px}
+.rl div:last-child{text-align:right}
+.rbar{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(255,92,108,.35),rgba(255,181,71,.3),rgba(61,220,132,.35));margin:10px 0 4px}
+.rbar .tk{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px;transform:translateX(-50%)}
+.rbar .mk{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--bg);box-shadow:0 0 0 2px #fff;transform:translate(-50%,-50%)}
+.dmas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.dma{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.dma .l{font-size:11px;font-weight:700;color:var(--faint);display:flex;align-items:center;gap:6px}
+.dma .l i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dma .v{font-family:var(--mono);color:var(--text);font-size:13.5px;font-weight:700;margin-top:3px}
+.dma .p{font-size:11.5px;font-family:var(--mono)}
+.spside{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.spside .chip .v{font-size:18px}
+.spside .note{grid-column:1/-1;font-size:13px;color:var(--dim);line-height:1.6}
+/* insights deck */
+.deck{grid-auto-columns:minmax(270px,300px)}
+.card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--up);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:220px}
+.card.t-down{border-left-color:var(--down)}.card.t-warn{border-left-color:var(--amber)}
+.card .tag{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.card .hd{color:var(--text);font-weight:700;font-size:15.5px;line-height:1.35}
+.card .sb{font-size:13px;color:var(--dim);flex:1}
+.card .tk{display:flex;gap:6px;flex-wrap:wrap}
+.card .tk a{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);padding:2px 7px;border-radius:6px}
+.card .tk a:hover{border-color:var(--accent)}
+.card .meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint)}
+.conf i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2a2d36;margin-left:3px}
+.conf i.on{background:var(--accent)}
+/* history */
+.hist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:border-color .2s}
+.hcard:hover{border-color:var(--line-2)}
+.hcard .k{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--cyan)}
+.hcard .n{font-family:var(--mono);color:var(--text);font-size:30px;font-weight:700;margin:6px 0}
+.hcard .n span{font-family:Inter,sans-serif}
+.hcard .t{font-size:13px;color:var(--dim)}
+.hcard .t b{color:var(--text)}
+.hcard .pb{height:6px;border-radius:3px;background:#22252d;margin:12px 0 8px;overflow:hidden}
+.hcard .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--up))}
+.fn{font-size:11.5px!important;color:var(--faint)!important}
+/* orbit + weather */
+#orbitSvg svg{width:100%;height:auto;display:block}
+.qlab{font-size:10px;font-weight:800;letter-spacing:.14em;font-family:Inter,sans-serif}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--faint);margin-top:8px}
+.big{font-family:var(--mono);color:var(--text);font-size:34px;font-weight:700;margin-top:6px}
+.band{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--down),var(--amber),var(--up));margin-top:12px;opacity:.8}
+.pin{position:absolute;top:-5px;width:4px;height:20px;background:#fff;border-radius:2px;transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+.bandl{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:6px}
+.wxrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.wxrow .chip .v{font-size:14px}
+/* popular stocks */
+.stk{grid-auto-columns:minmax(178px,1fr)}
+.sc{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;transition:border-color .2s,transform .2s}
+.sc:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.sc .a{display:flex;justify-content:space-between;align-items:baseline}
+.sc .sym{font-family:var(--mono);color:var(--text);font-weight:700;font-size:15px}
+.sc .d1{font-family:var(--mono);font-size:13px;font-weight:700}
+.sc .nm{font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.sc .px{font-family:var(--mono);color:var(--text);font-size:17px;font-weight:700;margin-top:8px}
+.sc .mr{position:relative;height:5px;border-radius:3px;background:#22252d;margin:10px 0 6px}
+.sc .mr b{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.sc .ft{display:flex;justify-content:space-between;font-size:11px;color:var(--faint)}
+.sc .dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2a2d36;margin-left:3px}
+.sc .dots i.on{background:var(--up)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+.tabs button.on{color:#000;background:var(--accent);border-color:var(--accent)}
+/* from Cortexa */
+.cx{margin-top:44px;padding:30px 0;background:linear-gradient(180deg,var(--bg-2),var(--bg));border-top:1px solid var(--line)}
+.films{grid-auto-columns:minmax(150px,170px)}
+.tile{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#000;border:1px solid var(--line)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.04)}
+.tile .meta{position:absolute;inset:auto 0 0 0;padding:34px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.92));display:flex;flex-direction:column;gap:3px}
+.tile .tag{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.tile .t{color:#fff;font-size:12.5px;font-weight:700;line-height:1.3}
+.tile .play{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.tile .play svg{width:9px;fill:#fff;margin-left:2px}
+.cxgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:24px;align-items:center}
+.cxtext h2{color:var(--text);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:8px 0 10px}
+.cxtext p{font-size:14.5px}
+.cxlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--faint)}
+footer .disc{max-width:900px;margin-bottom:12px}
+footer ul{display:flex;gap:16px;list-style:none;flex-wrap:wrap;margin-top:8px}
+footer a:hover{color:var(--text)}
+dialog{border:0;padding:0;background:transparent;max-width:min(960px,94vw);width:100%;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog .close{display:block;margin:0 0 8px auto;background:none;border:1px solid var(--line-2);color:#fff;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.player{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.player.v{aspect-ratio:9/16;max-height:82vh;margin:0 auto}
+.player iframe{width:100%;height:100%;border:0}
+.empty{color:var(--faint);font-size:13.5px}
+@media (max-width:980px){
+  .vid.big{grid-template-columns:1fr}.vid.big .t{font-size:19px!important;padding:16px 18px!important}
+  .hero{grid-template-columns:1fr;gap:10px}.core{max-width:280px;margin:0 auto}
+  .chips{grid-template-columns:repeat(3,1fr)}
+  .vidwrap,.grid2,.cxgrid{grid-template-columns:1fr}
+  .hist{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 28px)}
+  nav .hide-s{display:none}
+  .chips{grid-template-columns:repeat(2,1fr)}
+  .dmas{grid-template-columns:repeat(2,1fr)}
+  .spot{font-size:32px}
+  .logo small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38">CORTEXA <small>FINANCE</small></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a class="on" href="/finance.html" aria-current="page">Finance</a></li>
+        <li class="hide-s"><a href="#watch">Watch</a></li>
+        <li class="hide-s"><a href="#insights">Insights</a></li>
+        <li><a href="#from-cortexa">Films</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- 1. SCREENERS -->
+  <div class="tools" aria-label="Screeners">
+    <a class="tool" href="{{ETF_URL}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>ETF Screener <span>returns · 150+ ETFs</span></a>
+    <a class="tool" href="{{STOCK_URL}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Stock Screener <span>trend · valuation</span></a>
+    <a class="tool" href="{{POPULAR_URL}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Popular Stocks <span>moving-average map</span></a>
+  </div>
+
+  <!-- 2. MARKET READ -->
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <div class="core" id="core" role="img" aria-label="Market state loading">
+        <svg viewBox="0 0 400 400" aria-hidden="true"><g id="rings"></g><g id="breadthArc"></g></svg>
+        <div class="lab"><div class="k">MARKET STATE</div><div class="state" id="state">—</div><div class="score" id="score"></div></div>
+      </div>
+      <p class="why" id="why"></p>
+    </div>
+    <div>
+      <div class="eyebrow"><span class="dot"></span>THE MARKET, READ DAILY <span class="asof" id="asof">loading…</span></div>
+      <h1 id="h1">What's happening, <span class="grad">does it matter</span>, and what does history say?</h1>
+      <p class="brief" id="brief"><span class="caret"></span></p>
+      <p class="auto">Written automatically from the latest close. Observation, not a forecast. <button id="share" class="linkbtn" type="button">Copy today's read</button></p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <!-- 3. WATCH THE STORY -->
+  <section class="sec" id="watch">
+    <div class="sh"><h2><span class="bar2" style="background:var(--down)"></span>Watch the story</h2><a class="s" href="{{WSM_YT}}" target="_blank" rel="noopener">Wall Street Mindset on YouTube →</a></div>
+    <div class="vidwrap"><div id="vidBig"></div><div class="rail vids" id="vids"></div></div>
+  </section>
+
+  <!-- 4. S&P 500 OVERVIEW -->
+  <section class="sec">
+    <div class="grid2">
+      <div class="panel" id="spx"><div class="empty">Loading the S&amp;P 500…</div></div>
+      <div class="panel"><div class="sh" style="margin-bottom:10px"><h2><span class="bar2" style="background:var(--violet)"></span>Momentum check</h2><span class="s">S&amp;P 500</span></div><div class="spside" id="spside"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. INSIGHTS -->
+  <section class="sec" id="insights">
+    <div class="sh"><h2><span class="bar2"></span>Today's sharpest insights</h2><span class="s">ranked by surprise × data confidence · scroll →</span></div>
+    <div class="rail deck" id="deck"></div>
+  </section>
+
+  <!-- 6. HISTORY SAYS -->
+  <section class="sec" id="histSec">
+    <div class="sh"><h2><span class="bar2" style="background:var(--cyan)"></span>History says</h2><span class="s">where today sits against every past drop</span></div>
+    <div class="hist" id="hist"><div class="empty">Loading history…</div></div>
+  </section>
+
+  <!-- 7. ORBIT + WEATHER -->
+  <section class="sec grid2">
+    <div class="panel" id="orbit">
+      <div class="sh"><h2><span class="bar2" style="background:var(--cyan)"></span>Sector orbit</h2><span class="s" id="orbitNote"></span></div>
+      <div id="orbitSvg"></div>
+      <div class="legend"><span>→ right: stronger than SPY</span><span>↑ up: strength improving</span><span>trail: last 6 weeks</span></div>
+    </div>
+    <div class="panel" id="wx">
+      <div class="sh"><h2><span class="bar2" style="background:var(--amber)"></span>Market weather</h2><span class="s" id="wxNote"></span></div>
+      <div class="eyebrow" style="color:var(--faint)">STOCKS ABOVE THEIR 50-DAY AVERAGE</div>
+      <div class="big" id="b50">—</div>
+      <div class="band"><span class="pin" id="pin" style="left:0"></span></div>
+      <div class="bandl"><span>0% · washed out</span><span>50%</span><span>100% · everything rising</span></div>
+      <svg id="spark" viewBox="0 0 300 70" preserveAspectRatio="none" style="width:100%;height:70px;margin-top:14px" aria-hidden="true"></svg>
+      <div class="wxrow">
+        <div class="chip"><div class="l">ADV / DEC</div><div class="v" id="ad">—</div></div>
+        <div class="chip"><div class="l">NEW HIGHS / LOWS</div><div class="v" id="hl">—</div></div>
+        <div class="chip"><div class="l">MEGA-CAPS &gt; 50D</div><div class="v" id="mega">—</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. POPULAR STOCKS -->
+  <section class="sec" id="popular">
+    <div class="sh"><h2><span class="bar2" style="background:var(--up)"></span>Popular stocks</h2>
+      <div class="tabs" id="stkTabs" role="tablist"><button class="on" data-k="cap" type="button">Largest</button><button data-k="up" type="button">Top movers today</button><button data-k="ytd" type="button">Best YTD</button><button data-k="down" type="button">Biggest drops</button></div></div>
+    <div class="rail stk" id="stk"><div class="empty">Loading stocks…</div></div>
+    <p class="auto"><a class="linkbtn" href="{{POPULAR_URL}}">See every popular stock by moving-average strength →</a></p>
+  </section>
+</main>
+
+<!-- FROM CORTEXA: finance visitors discover the rest of the company -->
+<section class="cx" id="from-cortexa">
+  <div class="wrap cxgrid">
+    <div class="cxtext">
+      <div class="eyebrow">Also from Cortexa</div>
+      <h2>Between market closes, watch something human.</h2>
+      <p>Cortexa Films makes short films about kindness, courage and second chances, watched by millions. Cortexa AI explains the AI changes that affect your work and your money, in plain words.</p>
+      <div class="cxlinks">
+        <a class="tool" href="/#showing">Watch Cortexa Films</a>
+        <a class="tool" href="{{CAI_URL}}" target="_blank" rel="noopener">Cortexa AI on YouTube</a>
+      </div>
+    </div>
+    <div class="rail films">
+{{FILMS}}
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="disc">Cortexa Finance reports what the data shows today and what followed similar conditions in the past. It does not predict prices and is not investment advice. Market data may be delayed. Past performance does not guarantee future results.</p>
+    <div>&copy; <span id="yr">2026</span> {{COPYRIGHT}} All rights reserved.</div>
+    <ul aria-label="Cortexa brands and policies">
+{{FOOTER_LINKS}}
+      <li><a href="/privacy.html">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog id="player" aria-label="Video player">
+  <button class="close" type="button" aria-label="Close video">Close ✕</button>
+  <div class="player" id="frame"></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+const DATA = "{{DATA_BASE}}";          // market data served on this domain (same JSON the daily jobs publish)
+const SITE = "{{SCREENER_BASE}}";      // ETF / stock detail pages (screeners) until they move here
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const pct = (v, d=1, sign=true) => v == null || isNaN(v) ? "—" : (sign && v > 0 ? "+" : "") + Number(v).toFixed(d) + "%";
+const cls = v => v > 0 ? "up" : v < 0 ? "down" : "";
+const money = v => v == null || isNaN(v) ? "—" : "$" + Number(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+const get = p => fetch(DATA + p, {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* Leveraged / inverse products stay off this page (insights and videos about them are skipped). */
+let LEV = new Set("TQQQ SQQQ UPRO SPXL SPXU SPXS SSO SDS QLD QID SOXL SOXS UVXY SVXY TNA TZA LABU LABD FNGU FNGD TECL TECS NUGT DUST JNUG JDST UGL GLL USD SH PSQ DOG RWM TSLL NVDL CONL MSTU MSTX BITX UDOW SDOW SPUU TMF TMV YINN YANG ERX ERY".split(" "));
+const LEVTXT = /leverag|inverse|volatility etf|\b[23]x\b|daily reset/i;
+const isLev = (tickers, text) => (tickers || []).some(t => LEV.has(String(t).toUpperCase())) || LEVTXT.test(text || "") ||
+  (String(text || "").toUpperCase().match(/\b[A-Z]{2,5}\b/g) || []).some(t => LEV.has(t));
+
+const STATE_COL = {Healthy:"#3ddc84", Repairing:"#4fd8ff", Mixed:"#a78bfa", Narrowing:"#ffb547", Pullback:"#ff8a4c", Correction:"#ff5c6c"};
+function marketState(b, days){
+  const sp = b && b.sp500 || {}, dd = sp.pct_below_52w_high;
+  const now = days[days.length-1], ago = days[Math.max(0, days.length-21)], ago10 = days[Math.max(0, days.length-11)];
+  const br = now ? now.pct_above_50 : null, chg20 = now && ago ? now.pct_above_50 - ago.pct_above_50 : 0, chg10 = now && ago10 ? now.pct_above_50 - ago10.pct_above_50 : 0;
+  const above200 = sp.dmas && sp.dmas.dma_200 && sp.dmas.dma_200.position === "Above";
+  let s, why;
+  if (dd != null && dd <= -10) { s = "Correction"; why = `S&P 500 ${Math.abs(dd).toFixed(1)}% below its 52-week high`; }
+  else if (dd != null && dd <= -5 && chg10 > 0) { s = "Repairing"; why = "5–10% below the high, breadth improving over 10 sessions"; }
+  else if (dd != null && dd <= -5) { s = "Pullback"; why = `S&P 500 ${Math.abs(dd).toFixed(1)}% below its 52-week high, breadth not yet improving`; }
+  else if (dd != null && dd > -5 && chg20 <= -8) { s = "Narrowing"; why = "near the high while fewer stocks participate"; }
+  else if (above200 && br >= 60) { s = "Healthy"; why = "above the 200-day with broad participation"; }
+  else { s = "Mixed"; why = "no single condition dominates"; }
+  return {s, why, br};
+}
+function drawCore(st){
+  const col = STATE_COL[st.s] || "#3ddc84";
+  $("#state").textContent = st.s; $("#state").style.color = col;
+  $("#why").innerHTML = `<b>Why ${esc(st.s.toLowerCase())}:</b> ${esc(st.why)}.`;
+  $("#core").setAttribute("aria-label", `Market state: ${st.s}. ${st.why}.`);
+  let g = "";
+  for (let i = 0; i < 3; i++) { const r = 150 - i*26;
+    g += `<circle cx="200" cy="200" r="${r}" fill="none" stroke="${col}" stroke-opacity="${.2 - i*.045}" stroke-width="1" stroke-dasharray="${2+i*3} ${6+i*4}">${reduce ? "" :
+      `<animateTransform attributeName="transform" type="rotate" from="${i%2?360:0} 200 200" to="${i%2?0:360} 200 200" dur="${40+i*18}s" repeatCount="indefinite"/>`}</circle>`; }
+  $("#rings").innerHTML = g;
+  const R = 172, C = 2*Math.PI*R, f = Math.max(0, Math.min(1, (st.br||0)/100));
+  $("#breadthArc").innerHTML = `<circle cx="200" cy="200" r="${R}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="7"/>
+    <circle id="arc" cx="200" cy="200" r="${R}" fill="none" stroke="${col}" stroke-opacity=".85" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 200 200)" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>`;
+  requestAnimationFrame(() => setTimeout(() => { $("#arc").style.strokeDashoffset = C*(1-f); }, 60));
+}
+function typeBrief(text){
+  const el = $("#brief");
+  if (reduce) { el.textContent = text; return; }
+  let i = 0; const tick = () => { i += 2; el.innerHTML = esc(text.slice(0, i)) + '<span class="caret"></span>'; if (i < text.length) setTimeout(tick, 14); }; tick();
+}
+function writeBrief(b, days){
+  const sp = b.sp500 || {}, now = days[days.length-1], ago = days[Math.max(0, days.length-21)], parts = [];
+  const n = sp.dmas_above_count, ma = n === 0 ? "below all 4 of its key moving averages" : n === 4 ? "above all 4 of its key moving averages" : `above ${n} of its 4 key moving averages`;
+  if (sp.spot != null) parts.push(`The S&P 500 closed at ${Number(sp.spot).toLocaleString()} (${pct(sp.change_pct, 2)}), ${Math.abs(sp.pct_below_52w_high).toFixed(1)}% below its 52-week high and ${ma}.`);
+  if (now && ago) parts.push(`${now.pct_above_50.toFixed(0)}% of ${now.n.toLocaleString()} U.S. stocks sit above their 50-day average, ${now.pct_above_50 >= ago.pct_above_50 ? "up" : "down"} from ${ago.pct_above_50.toFixed(0)}% four weeks ago.`);
+  if (now && now.top_sector) parts.push(`Strongest sector by breadth: ${now.top_sector}.`);
+  typeBrief(parts.join(" "));
+}
+function chips(b, days){
+  const m = b.macro || {}, sp = b.sp500 || {}, now = days[days.length-1];
+  const C = [["S&P 500", sp.spot != null ? Number(sp.spot).toLocaleString(undefined,{maximumFractionDigits:0}) : "—", sp.change_pct],
+    ["VIX", m.vix && m.vix.price, m.vix && m.vix.change_pct, true],
+    ["10Y YIELD", m.ten_year_yield && m.ten_year_yield.price + "%", m.ten_year_yield && m.ten_year_yield.change_pct],
+    ["BITCOIN", m.bitcoin && "$" + Number(m.bitcoin.price).toLocaleString(undefined,{maximumFractionDigits:0}), m.bitcoin && m.bitcoin.change_pct],
+    ["BREADTH 50D", now ? now.pct_above_50.toFixed(0) + "%" : "—", null]];
+  $("#chips").innerHTML = C.map(([l, v, d, inv]) => `<div class="chip"><div class="l">${l}</div><div class="v">${esc(v ?? "—")}</div>${d != null ? `<span class="d ${inv ? cls(-d) : cls(d)}">${pct(d, 2)}</span>` : ""}</div>`).join("");
+}
+
+/* S&P 500 overview: price, 52-week range with the 4 moving averages on it */
+function spOverview(b){
+  const s = b.sp500; if (!s) return;
+  const DC = {20:"#dba81a", 50:"#d66a22", 100:"#2a7ad6", 200:"#8042c7"};
+  const fr = v => Math.max(0, Math.min(1, (v - s.low_52w) / ((s.high_52w - s.low_52w) || 1))) * 100;
+  const trend = String(s.trend || ""), tc = /BULL/.test(trend) ? "up" : /BEAR/.test(trend) ? "down" : "";
+  const d = w => (s.dmas || {})["dma_" + w] || {};
+  const t = new Date(b.generated_at_utc);
+  $("#spx").innerHTML = `<div class="sp-h"><div class="eyebrow">S&amp;P 500 OVERVIEW</div><div class="tr">TREND: <span class="${tc}">${esc(trend.charAt(0) + trend.slice(1).toLowerCase())}</span></div></div>
+    <div class="spot">${Number(s.spot).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+    <div class="chg ${cls(s.change)}">${s.change > 0 ? "+" : ""}${Number(s.change).toFixed(2)} (${pct(s.change_pct, 2)})</div>
+    <div class="sub">As of ${t.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</div>
+    <div class="rl"><div>52W LOW<div class="v">${money(s.low_52w)}</div></div><div>52W HIGH<div class="v">${money(s.high_52w)}</div></div></div>
+    <div class="rbar">${[20,50,100,200].map(w => d(w).value ? `<span class="tk" style="left:${fr(d(w).value).toFixed(2)}%;background:${DC[w]}" title="${w}-day average"></span>` : "").join("")}<span class="mk" style="left:${fr(s.spot).toFixed(2)}%" title="Today"></span></div>
+    <div class="dmas">${[20,50,100,200].map(w => `<div class="dma"><div class="l"><i style="background:${DC[w]}"></i>${w} DMA</div><div class="v">${money(d(w).value)}</div><div class="p ${cls(-(d(w).pct_vs_spot||0))}">${d(w).position === "Above" ? "price above" : "price below"}</div></div>`).join("")}</div>`;
+  const rsi = s.rsi_14;
+  $("#spside").innerHTML = `
+    <div class="chip"><div class="l">RSI (14)</div><div class="v">${rsi != null ? Number(rsi).toFixed(1) : "—"}</div><span class="d">${esc(s.rsi_label || "")}</span></div>
+    <div class="chip"><div class="l">MACD</div><div class="v ${s.macd_bullish ? "up" : "down"}">${s.macd_bullish ? "Bullish" : "Bearish"}</div><span class="d">momentum cross</span></div>
+    <div class="chip"><div class="l">VS 52W HIGH</div><div class="v ${cls(s.pct_below_52w_high)}">${pct(s.pct_below_52w_high, 2)}</div><span class="d">${s.pct_below_52w_high < 0 ? "below the high" : "at the high"}</span></div>
+    <div class="chip"><div class="l">VS 52W LOW</div><div class="v up">${pct(s.pct_above_52w_low, 2)}</div><span class="d">above the low</span></div>
+    <p class="note">${s.dmas_above_count === 4 ? "Price sits above all four averages: short- and long-term trend agree." : s.dmas_above_count === 0 ? "Price sits below all four averages: every timeframe is still down." : `Price sits above ${s.dmas_above_count} of 4 averages: short and long timeframes disagree, which usually means a market in transition.`} RSI near 50 is neutral; above 70 is stretched, below 30 washed out.</p>`;
+}
+
+function deck(cards){
+  const score = c => (c.curiosity_score||5) * (c.confidence_score||.8);
+  cards = cards.filter(c => !isLev(c.tickers, [c.tag, c.headline, c.sub].join(" ")));
+  const pick = k => { const seen = new Set(); return cards.filter(c => c._kind === k).sort((a, b) => score(b) - score(a)).filter(c => !seen.has(c.detector_id) && seen.add(c.detector_id)); };
+  const S = pick("stock"), E = pick("etf"), top = [];
+  for (let i = 0; top.length < 10 && (i < S.length || i < E.length); i++) { if (S[i]) top.push(S[i]); if (E[i] && top.length < 10) top.push(E[i]); }
+  $("#deck").innerHTML = top.map(c => {
+    const t = c.tone === "down" ? "down" : c.tone === "warn" ? "warn" : "up", conf = Math.round((c.confidence_score||0)*5);
+    const base = SITE + (c._kind === "stock" ? "/stock.html?ticker=" : "/etf.html?ticker=");
+    return `<article class="card t-${t}"><div class="tag">${esc(c.tag)}${c.period ? " · " + esc(c.period) : ""}</div><div class="hd">${esc(c.headline)}</div><div class="sb">${esc(c.sub)}</div>
+      <div class="tk">${(c.tickers||[]).slice(0,5).map(x => `<a href="${base}${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div>
+      <div class="meta"><span>${c._kind === "stock" ? "Stocks" : "ETFs"}</span><span>confidence <span class="conf">${[1,2,3,4,5].map(i => `<i class="${i<=conf?"on":""}"></i>`).join("")}</span></span></div></article>`;
+  }).join("") || `<div class="panel empty">No insights published for today yet.</div>`;
+}
+
+function historySays(ETF){
+  const cards = ["SPY", "QQQ", "IWM"].map(t => ETF[t]).filter(e => e && e.drawdown && e.drawdown.stats);
+  if (!cards.length) { $("#histSec").style.display = "none"; return; }
+  $("#hist").innerHTML = cards.map(e => {
+    const d = e.drawdown, yrs = String(d.since || "").slice(0,4);
+    const thr = [50,30,20,10].find(t => d.depth <= -t || d.dd <= -t);
+    const href = `${SITE}/etf.html?ticker=${e.ticker}`;
+    if (!thr) {   // within 10% of the record: show what past 10% drops looked like
+      const st = d.stats["10"] || {};
+      return `<a class="hcard" href="${href}"><div class="k">${esc(e.ticker)} · ${Math.abs(d.dd).toFixed(1)}% BELOW ITS RECORD</div>
+        <div class="n">${d.sessions_since_record ?? "—"} <span style="font-size:13px;color:var(--faint)">sessions since the ${esc(d.record_date)} record</span></div>
+        <div class="t">Not yet a 10% drop. Since ${yrs}, ${e.ticker} has fallen 10%+ <b>${st.n_recovered ?? "—"}</b> times and recovered each time it did; median trip back <b>${st.median_days ?? "—"}</b> trading days.</div>
+        <div class="t fn" style="margin-top:10px">past cases, not a forecast</div></a>`;
+    }
+    const st = d.stats[thr] || {}, med = st.median_days, sx = d.sessions_since_cross && d.sessions_since_cross[thr];
+    const txt = st.n_recovered ? `${e.ticker} has fallen ${thr}%+ ${st.n_recovered} time${st.n_recovered>1?"s":""} before since ${yrs}, and reached a new record each time. Median trip back: <b>${med}</b> trading days; longest ${Number(st.max_days).toLocaleString()}.`
+                               : `${e.ticker}'s first ${thr}% drop since ${yrs}: no past case to compare.`;
+    const f = med && sx != null ? Math.min(1, sx / med) : 0;
+    return `<a class="hcard" href="${href}"><div class="k">${esc(e.ticker)} · ${Math.abs(d.dd).toFixed(1)}% BELOW ITS RECORD</div>
+      <div class="n">${d.sessions_since_record} <span style="font-size:13px;color:var(--faint)">sessions since the ${esc(d.record_date)} record</span></div>
+      <div class="t">${txt}</div>${med && sx != null ? `<div class="pb"><i style="width:${(f*100).toFixed(0)}%"></i></div><div class="t fn">${sx} sessions since the first ${thr}% close (${esc(d.cross_dates && d.cross_dates[thr])}) · median trip back ${med} · past cases, not a forecast</div>` : ""}</a>`;
+  }).join("");
+}
+
+function orbit(rot){
+  if (!rot || !rot.sectors) return;
+  $("#orbitNote").textContent = "vs SPY · week ending " + rot.week_ending;
+  const W = 560, H = 380, P = 34, all = rot.sectors.flatMap(s => s.trail.map(t => [t[1], t[2]]));
+  const span = Math.max(4, ...all.map(a => Math.abs(a[0]-100)), ...all.map(a => Math.abs(a[1]-100))) * 1.12;
+  const X = v => P + (v - (100-span)) / (2*span) * (W - 2*P), Y = v => H - P - (v - (100-span)) / (2*span) * (H - 2*P);
+  const QC = {Leading:"#3ddc84", Weakening:"#ffb547", Lagging:"#ff5c6c", Improving:"#4fd8ff"};
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sector rotation chart versus SPY">
+    <rect x="${X(100)}" y="${P}" width="${W-P-X(100)}" height="${Y(100)-P}" fill="#3ddc84" fill-opacity=".05"/><rect x="${P}" y="${P}" width="${X(100)-P}" height="${Y(100)-P}" fill="#4fd8ff" fill-opacity=".05"/>
+    <rect x="${P}" y="${Y(100)}" width="${X(100)-P}" height="${H-P-Y(100)}" fill="#ff5c6c" fill-opacity=".05"/><rect x="${X(100)}" y="${Y(100)}" width="${W-P-X(100)}" height="${H-P-Y(100)}" fill="#ffb547" fill-opacity=".05"/>
+    <line x1="${X(100)}" y1="${P}" x2="${X(100)}" y2="${H-P}" stroke="rgba(255,255,255,.18)" stroke-dasharray="4 5"/><line x1="${P}" y1="${Y(100)}" x2="${W-P}" y2="${Y(100)}" stroke="rgba(255,255,255,.18)" stroke-dasharray="4 5"/>
+    <text class="qlab" x="${W-P-6}" y="${P+16}" text-anchor="end" fill="#3ddc84">LEADING</text><text class="qlab" x="${P+6}" y="${P+16}" fill="#4fd8ff">IMPROVING</text>
+    <text class="qlab" x="${P+6}" y="${H-P-8}" fill="#ff5c6c">LAGGING</text><text class="qlab" x="${W-P-6}" y="${H-P-8}" text-anchor="end" fill="#ffb547">WEAKENING</text>`;
+  rot.sectors.forEach((r, k) => {
+    const pts = r.trail.map(t => [X(t[1]), Y(t[2])]), col = QC[r.quadrant] || "#fff", len = 900;
+    const d = "M" + pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" L");
+    s += `<path d="${d}" fill="none" stroke="${col}" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${reduce?0:len}">${reduce ? "" : `<animate attributeName="stroke-dashoffset" from="${len}" to="0" dur="1.6s" begin="${.1*k}s" fill="freeze"/>`}</path>`;
+    pts.slice(0,-1).forEach((p, i) => s += `<circle cx="${p[0]}" cy="${p[1]}" r="${1.5+i*.4}" fill="${col}" fill-opacity=".5"/>`);
+    const [lx, ly] = pts[pts.length-1];
+    s += `<g><circle cx="${lx}" cy="${ly}" r="7" fill="${col}"><title>${esc(r.sector)}: ${r.quadrant}; 4-week relative return ${pct(r.rel_return_4w)}</title></circle><text x="${lx+10}" y="${ly+4}" font-size="11" font-weight="700" fill="#f3f1ec" font-family="JetBrains Mono,monospace">${esc(r.ticker)}</text></g>`;
+  });
+  $("#orbitSvg").innerHTML = s + "</svg>";
+}
+
+function weather(days){
+  if (!days.length) return;
+  const now = days[days.length-1], ago = days[Math.max(0, days.length-21)];
+  $("#wxNote").textContent = `as of ${now.date}`;
+  $("#b50").innerHTML = `${now.pct_above_50.toFixed(1)}% <span style="font-size:14px" class="${cls(now.pct_above_50 - ago.pct_above_50)}">${pct(now.pct_above_50 - ago.pct_above_50, 1)} pts vs 4 wks</span>`;
+  setTimeout(() => { $("#pin").style.left = `calc(${now.pct_above_50}% - 2px)`; }, 80);
+  $("#ad").innerHTML = `<span class="up">${now.adv.toLocaleString()}</span> / <span class="down">${now.dec.toLocaleString()}</span>`;
+  $("#hl").innerHTML = `<span class="up">${now.new_highs}</span> / <span class="down">${now.new_lows}</span>`;
+  $("#mega").textContent = now.mega_above_50.toFixed(0) + "%";
+  const v = days.map(d => d.pct_above_50), lo = Math.min(...v) - 3, hi = Math.max(...v) + 3;
+  const line = "M" + v.map((y, i) => [(i/(v.length-1))*300, 70 - (y-lo)/(hi-lo)*66].map(n => n.toFixed(1)).join(",")).join(" L");
+  $("#spark").innerHTML = `<defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb547" stop-opacity=".35"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs>
+    <path d="${line} L300,70 L0,70 Z" fill="url(#sg)"/><path d="${line}" fill="none" stroke="#ffb547" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+}
+
+/* Watch the story: newest long video big, the next 5 in a scroller, then YouTube */
+const PLAY = '<span class="pl"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>';
+const FALLBACK = [{{FALLBACK_VIDEOS}}];
+function videos(list){
+  list = list.filter(v => !isLev([], v.title)).slice(0, 6);
+  if (!list.length) return;
+  const when = p => p ? new Date(p + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric"}) : "";
+  const a = (v, big) => `<a class="vid${big ? " big" : ""}" href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener" data-yt="${esc(v.id)}" data-title="${esc(v.title)}">
+    <div class="th"><img loading="${big ? "eager" : "lazy"}" src="https://i.ytimg.com/vi/${esc(v.id)}/${big ? "maxresdefault" : "hqdefault"}.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'" alt="">${PLAY}</div>
+    <div class="t">${big ? '<span class="tag">LATEST STORY</span><br>' : ""}${esc(v.title)}<span class="when">${when(v.published)}</span>${big ? '<span class="lede">Wall Street Mindset turns the day\'s numbers into a story: what moved, why, and what past cases show.</span>' : ""}</div></a>`;
+  $("#vidBig").innerHTML = a(list[0], true);
+  $("#vids").innerHTML = list.slice(1).map(v => a(v)).join("") + `<a class="more" href="{{WSM_YT}}" target="_blank" rel="noopener">More stories<br>on YouTube →</a>`;
+}
+
+/* Popular stocks: the most-followed names, horizontally */
+let STK = [];
+function stocks(k){
+  const rows = STK.slice();
+  const r = (x, p) => (x.absolute_returns || {})[p];
+  const sorted = k === "up" ? rows.sort((a, b) => (r(b,"1D") ?? -1e9) - (r(a,"1D") ?? -1e9))
+    : k === "down" ? rows.sort((a, b) => (r(a,"1D") ?? 1e9) - (r(b,"1D") ?? 1e9))
+    : k === "ytd" ? rows.sort((a, b) => (r(b,"YTD") ?? -1e9) - (r(a,"YTD") ?? -1e9))
+    : rows.sort((a, b) => (b.market_cap||0) - (a.market_cap||0));
+  $("#stk").innerHTML = sorted.slice(0, 20).map(s => {
+    const p = s.current_price, d = s.dma || {}, above = [20,50,100,200].filter(w => d[w] && p > d[w]).length;
+    const f = s.week52_high > s.week52_low ? Math.max(0, Math.min(1, (p - s.week52_low) / (s.week52_high - s.week52_low))) * 100 : 50;
+    const nm = String(s.name || "").replace(/\s*-\s*(Common|Class|Ordinary|American).*$/i, "").replace(/,? Inc\.?$/,"");
+    return `<a class="sc" href="${SITE}/stock.html?ticker=${encodeURIComponent(s.symbol)}"><div class="a"><span class="sym">${esc(s.symbol)}</span><span class="d1 ${cls(r(s,"1D"))}">${pct(r(s,"1D"), 2)}</span></div>
+      <div class="nm">${esc(nm)}</div><div class="px">${money(p)}</div>
+      <div class="mr" title="52-week range"><b style="left:${f.toFixed(1)}%"></b></div>
+      <div class="ft"><span>YTD <span class="${cls(r(s,"YTD"))}">${pct(r(s,"YTD"))}</span></span><span class="dots" title="Above ${above} of 4 moving averages">${[0,1,2,3].map(i => `<i class="${i < above ? "on" : ""}"></i>`).join("")}</span></div></a>`;
+  }).join("") || `<div class="empty">No stock data yet.</div>`;
+}
+$("#stkTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#stkTabs button").forEach(x => x.classList.toggle("on", x === b)); stocks(b.dataset.k); });
+
+$("#share").addEventListener("click", () => { const t = $("#brief").textContent + " — cortexa.media/finance"; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $("#share").textContent = "Copied ✓"; }).catch(() => {}); });
+
+/* Click-to-load player: nothing from YouTube loads until a title is selected */
+const dlg = $("#player"), frame = $("#frame");
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-yt]"); if (!a || !dlg.showModal) return; e.preventDefault();
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
+  frame.classList.toggle("v", a.classList.contains("tile"));
+  f.title = a.dataset.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  frame.replaceChildren(f); dlg.showModal();
+});
+dlg.addEventListener("close", () => frame.replaceChildren());
+dlg.querySelector(".close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+/* ---- boot ---- */
+videos(FALLBACK);
+get("/etfs/channelVideos.json").then(d => { const v = d && (d.videos || []).filter(x => !x.short); if (v && v.length) videos(v); });
+Promise.all([get("/market-brief/latest/brief.json"), get("/stocks/breadth_history.json"), get("/etfs/sectorRotation.json")]).then(([b, bh, rot]) => {
+  const days = (bh && bh.days) || [];
+  if (b) {
+    const st = marketState(b, days);
+    drawCore(st);
+    $("#score").textContent = st.br != null ? `${st.br.toFixed(0)}% of stocks above their 50-day` : "";
+    writeBrief(b, days); chips(b, days); spOverview(b);
+    $("#asof").textContent = "as of " + new Date(b.generated_at_utc).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+    Promise.all([get(`/stocks/insights/daily/${b.date}.json`), get(`/etfs/insights/daily/${b.date}.json`)]).then(([s, e]) =>
+      deck([...((s && s.cards) || []).map(c => ({...c, _kind:"stock"})), ...((e && e.cards) || []).map(c => ({...c, _kind:"etf"}))]));
+  } else { $("#brief").textContent = "Today's read is loading. Please refresh in a moment."; }
+  orbit(rot); weather(days);
+});
+get("/etfs/etfReturns.json").then(d => {
+  const ETF = {};
+  if (d) for (const [cat, arr] of Object.entries(d.categories || {})) for (const e of arr) {
+    if (/leverag|inverse/i.test(cat) && e.ticker) LEV.add(e.ticker);
+    if (e.ticker && !e.error) ETF[e.ticker] = e;
+  }
+  historySays(ETF);
+});
+get("/stocks/priorityStockMetrics.json").then(d => {   // one card per company (GOOGL/GOOG, BRK.A/BRK.B): keep the larger-volume class
+  const by = {}; for (const s of ((d && d.stocks) || [])) { if (!s.current_price || (s.market_cap || 0) < 2e9) continue;
+    const k = String(s.name || s.symbol).split(/\s+-\s+|,|\s+Class\s/)[0].trim().toLowerCase(); if (!by[k] || (s.volume||0) > (by[k].volume||0)) by[k] = s; }
+  STK = Object.values(by); stocks("cap"); });
+})();
+</script>
+</body>
+</html>
