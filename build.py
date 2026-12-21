@@ -64,7 +64,10 @@ if email:
     jsonld["contactPoint"] = {"@type": "ContactPoint", "contactType": "business enquiries", "email": email}
 
 foot = "\n".join(f'      <li><a href="{e(b["primary"]["url"])}"{ext(b["primary"]["url"])}>{e(b["name"])}</a></li>' for b in live)
-LINE = {"cortexa-films": "Original short films, microdramas and series",
+soc = [x for x in byid["cortexa-films"]["socials"] if x["label"] in ("Instagram", "TikTok", "Facebook")]
+films_social = ('    <ul class="soc" aria-label="Cortexa Films on social media"><li>Cortexa Films on</li>' + "".join(
+    f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["label"])}</a></li>' for x in soc) + "</ul>")
+LINE = {"cortexa-films": "Original films, microdramas and series",
         "cortexa-ai": "AI news and ideas explained simply, for everyone",
         "wall-street-mindset": "The market, read daily: data, history and stories"}
 sites = "\n".join(
@@ -78,7 +81,7 @@ t = open("hub.template.html").read()
 for k, v in {"{{BRANDS}}": "\n".join(blocks), "{{JSONLD}}": json.dumps(jsonld, indent=2, ensure_ascii=False),
              "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{HERO}}": "\n".join(tile(m, i < 2) for i, m in enumerate(hero)),
              "{{RAIL}}": "\n".join(tile(m) for m in show if m not in hero), "{{STATS}}": stats, "{{SITES}}": sites, "{{PRELOAD}}": pre,
-             "{{FOOTER_LINKS}}": foot}.items():
+             "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social}.items():
     assert k in t, k
     t = t.replace(k, v)
 assert "{{" not in t
@@ -91,7 +94,7 @@ F = R["finance"]
 films = [m for m in show if m["brand"] == "cortexa-films"][:6] + [m for m in show if m["brand"] == "cortexa-ai"][:2]
 ft = open("finance.template.html").read()
 for k, v in {"{{FILMS}}": "\n".join(tile(m) for m in films), "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."),
-             "{{FOOTER_LINKS}}": foot, "{{DATA_BASE}}": F["data_base"], "{{SCREENER_BASE}}": F["screener_base"],
+             "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social, "{{DATA_BASE}}": F["data_base"], "{{SCREENER_BASE}}": F["screener_base"],
              "{{ETF_URL}}": e(F["etf_url"]), "{{STOCK_URL}}": e(F["stock_url"]), "{{POPULAR_URL}}": e(F["popular_url"]),
              "{{WSM_YT}}": e(F["wsm_youtube"]), "{{CAI_URL}}": e(byid["cortexa-ai"]["primary"]["url"]),
              "{{FALLBACK_VIDEOS}}": ",".join(json.dumps(v, ensure_ascii=False).replace("</", "<\\/") for v in F["fallback_videos"])}.items():
@@ -121,7 +124,7 @@ ss = "\n".join(f'        <a class="sv" href="https://www.youtube.com/shorts/{e(v
 at = open("ai.template.html").read()
 for k, v in {"{{LATEST}}": avid(longs[0], True), "{{RAIL}}": "\n".join(avid(v) for v in longs[1:8]), "{{SHORTS}}": ss,
              "{{AI_YT}}": AI_YT, "{{FIRST7}}": e(A["first7"]), "{{PLAYLIST}}": e(A["playlist"]), "{{COURSE}}": e(A["course_url"]),
-             "{{DISCOVERY_UNTIL}}": A["discovery_until"], "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{FOOTER_LINKS}}": foot}.items():
+             "{{DISCOVERY_UNTIL}}": A["discovery_until"], "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social}.items():
     assert k in at, k
     at = at.replace(k, v)
 assert "{{" not in at
