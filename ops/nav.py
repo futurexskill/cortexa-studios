@@ -33,6 +33,10 @@ CSS = """<style id="cxn-css">
 .cxn .cxn-menu a:last-child{border-bottom:0}
 .cxn .cxn-menu a.on{color:#e9b872!important}
 .cxn .cxn-sub{border-top:1px solid rgba(255,255,255,.06)}
+.cxn-note{background:linear-gradient(90deg,rgba(233,184,114,.10),rgba(233,184,114,.03));border-bottom:1px solid rgba(233,184,114,.16);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;line-height:1.45;color:#b4b3ba}
+.cxn-note div{width:min(1200px,100% - 40px);margin:0 auto;padding:9px 0}
+.cxn-note b{color:#e9b872;font-weight:700}
+@media (max-width:640px){.cxn-note div{width:calc(100% - 28px);font-size:12.5px}}
 .cxn .cxn-sub div{width:min(1200px,100% - 40px);margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:44px;align-items:center}
 .cxn .cxn-sub div::-webkit-scrollbar{display:none}
 .cxn .cxn-sub a{white-space:nowrap;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:#8b8a93!important;text-decoration:none!important}
@@ -93,11 +97,15 @@ def header(section=None, sub=None):
         subbar = '<nav class="cxn-sub" aria-label="Markets"><div>' + "".join(
             f'<a href="{u}"{" aria-current=\"page\"" if u == sub else ""} class="{"on " if u == sub else ""}{"cxn-desk" if u == "/markets.html" else ""}">{t}</a>' for u, t in SUB) + "</div></nav>"
     pad = "<style>html{scroll-padding-top:128px}</style>" if section == "markets" else ""
+    # Markets pages: a light, witty "not advice" line under the header (user 2026-12-21: "for entertainment only, not
+    # financial advice, sound witty"). Scrolls away with the page; the full disclaimer stays above the footer.
+    note = ('<div class="cxn-note" role="note"><div><b>For entertainment and education only.</b> '
+            "Not financial advice: we read the market, we don’t run your money.</div></div>") if section == "markets" else ""
     return ("<!--CXNAV-->" + CSS + pad +
             '<header class="cxn" id="cxn"><div class="cxn-bar">'
             '<a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a>'
             f'<nav aria-label="Main"><ul class="cxn-links">{top}</ul></nav>'
-            f'</div>{subbar}</header>' + TOP + "<!--/CXNAV-->")
+            f'</div>{subbar}</header>' + note + TOP + "<!--/CXNAV-->")
 
 
 # ---- one footer for every page (user 2026-12-21: "all pages should have same footer as the homepage", organised,
