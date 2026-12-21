@@ -151,7 +151,7 @@ display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.85);
 @keyframes cxnUp{40%{transform:translateY(-14px);opacity:0}41%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
 @media (max-width:640px){.cxn-top{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){.cxn-top,.cxn-top svg.a{transition:none;animation:none}}
-</style><header class="cxn" id="cxn"><div class="cxn-bar"><a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a><nav aria-label="Main"><ul class="cxn-links"><li><a href="/finance.html">Markets</a></li><li><a href="/ai.html" class="on" aria-current="page">AI</a></li></ul></nav></div></header><button class="cxn-top" id="cxnTop" type="button" aria-label="Back to top">
+</style><header class="cxn" id="cxn"><div class="cxn-bar"><a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a><nav aria-label="Main"><ul class="cxn-links"><li><a href="/markets.html">Markets</a></li><li><a href="/ai.html" class="on" aria-current="page">AI</a></li></ul></nav></div></header><button class="cxn-top" id="cxnTop" type="button" aria-label="Back to top">
 <svg class="r" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="cxnTopG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d29a"/><stop offset="1" stop-color="#c98a3a"/></linearGradient></defs><circle class="t" cx="26" cy="26" r="23"/><circle class="p" cx="26" cy="26" r="23"/></svg>
 <svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>(function(){var b=document.getElementById("cxnTop");if(!b)return;var p=b.querySelector(".p"),L=144.5,t=0;
@@ -238,24 +238,12 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
 
   <section class="sec">
     <div class="wrap more">
-      <a href="/finance.html"><b>Markets →</b>The market, read daily: data, history and stories.</a>
+      <a href="/markets.html"><b>Markets →</b>The market, read daily: data, history and stories.</a>
       <a href="/#showing"><b>Films →</b>Films about kindness, courage and second chances.</a>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div>
-    <ul aria-label="Cortexa brands and policies">
-      <li><a href="https://www.youtube.com/@cortexafilms" target="_blank" rel="noopener">Cortexa Films</a></li>
-      <li><a href="/ai.html">Cortexa AI</a></li>
-      <li><a href="/finance.html">Wall Street Mindset</a></li>
-      <li><a href="/privacy.html">Privacy</a></li>
-    </ul>
-    <ul class="soc" aria-label="Cortexa Films on social media"><li>Cortexa Films on</li><li><a href="https://www.instagram.com/cortexafilms/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@cortexafilms" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/p/Cortexa-Films-61596012118510/" target="_blank" rel="noopener">Facebook</a></li></ul>
-  </div>
-</footer>
 
 <dialog id="player" aria-label="Video player">
   <button class="close" type="button" aria-label="Close video">Close ✕</button>
@@ -278,5 +266,21 @@ dlg.addEventListener("close", function(){ frame.replaceChildren(); });
 dlg.querySelector(".close").addEventListener("click", function(){ dlg.close(); });
 dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 </script>
+<!--CXFOOT--><style id="cxf-css">
+.cxf{background:#07080b;border-top:1px solid rgba(255,255,255,.09);color:#8b8a93;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;margin-top:64px}
+.cxf *{box-sizing:border-box}
+.cxf .cxf-in{width:min(1200px,100% - 40px);margin:0 auto;padding:48px 0 28px}
+.cxf .cxf-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+.cxf .cxf-brand a{display:inline-flex;align-items:center;gap:10px;color:#f3f1ec!important;text-decoration:none!important;font-weight:800;letter-spacing:.18em;font-size:15px}
+.cxf .cxf-brand img{width:34px;height:34px;display:block}
+.cxf .cxf-brand p{margin:14px 0 0;max-width:260px;color:#8b8a93}
+.cxf h3{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e9b872}
+.cxf ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.cxf a{color:#b4b3ba!important;text-decoration:none!important}
+.cxf a:hover{color:#f3f1ec!important;text-decoration:underline!important}
+.cxf .cxf-bot{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:#6f6e77}
+@media (max-width:900px){.cxf .cxf-top{grid-template-columns:repeat(2,1fr)}.cxf .cxf-brand{grid-column:1/-1}}
+@media (max-width:640px){.cxf .cxf-in{width:calc(100% - 28px);padding:40px 0 24px}.cxf .cxf-top{gap:28px 20px}}
+</style><footer class="cxf" aria-label="Cortexa"><div class="cxf-in"><div class="cxf-top"><div class="cxf-brand"><a href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="34" height="34">CORTEXA</a><p>Stories. Knowledge. Intelligence. Original films, AI explained and the market, read daily.</p></div><div class="cxf-col"><h3>Explore</h3><ul><li><a href="/#showing">Films</a></li><li><a href="/markets.html">Markets</a></li><li><a href="/ai.html">AI</a></li></ul></div><div class="cxf-col"><h3>Watch on YouTube</h3><ul><li><a href="https://www.youtube.com/@cortexafilms" target="_blank" rel="noopener">Cortexa Films</a></li><li><a href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">Cortexa AI</a></li><li><a href="https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw" target="_blank" rel="noopener">Wall Street Mindset</a></li></ul></div><div class="cxf-col"><h3>Cortexa Films</h3><ul><li><a href="https://www.instagram.com/cortexafilms/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@cortexafilms" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/p/Cortexa-Films-61596012118510/" target="_blank" rel="noopener">Facebook</a></li></ul></div><div class="cxf-col"><h3>Legal</h3><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/finance/terms-of-use.html">Terms of Use</a></li></ul></div></div><div class="cxf-bot">&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div></div></footer><script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script><!--/CXFOOT-->
 </body>
 </html>

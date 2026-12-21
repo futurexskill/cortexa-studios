@@ -82,7 +82,7 @@
       "description": "A daily, data-first read of the U.S. market: what happened, whether it matters and what history says, plus market stories on YouTube. Observation, not a forecast.",
       "primary": {
         "label": "Open the Finance dashboard",
-        "url": "/finance.html"
+        "url": "/markets.html"
       },
       "secondary": {
         "label": "Watch on YouTube",

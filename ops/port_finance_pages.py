@@ -31,13 +31,16 @@ def port(fn):
     s = s.replace("https://cortexalpha.ai/icons/og-image.png", "https://cortexa.media/branding/cortexa-og-v4.jpg")
     # absolute + internal links
     s = re.sub(r"https://(www\.)?cortexalpha\.ai/(" + LOCAL + r")\.html", r"https://cortexa.media/finance/\2.html", s)
-    s = re.sub(r"https://(www\.)?cortexalpha\.ai/?", "https://cortexa.media/finance.html", s)
+    s = re.sub(r"https://(www\.)?cortexalpha\.ai/?", "https://cortexa.media/markets.html", s)
     s = re.sub(r"""(["'`(])/(""" + LOCAL + r""")\.html""", r"\1/finance/\2.html", s)
-    s = re.sub(r"""(["'`])/(market-dashboard|insights|cortex-alpha-10|index)\.html""", r"\1/finance.html", s)
+    s = re.sub(r"""(["'`])/(market-dashboard|insights|cortex-alpha-10|index)\.html""", r"\1/markets.html", s)
     s = re.sub(r"https://(www\.)?thecortexa\.com/?", "https://cortexa.media/", s)
     # footer: one company line
     s = s.replace('Cortex Alpha · <a href="https://cortexa.media/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">A Cortexa brand</a>',
-                  '<a href="/" style="color:inherit;text-decoration:underline">Cortexa</a> · <a href="/finance.html" style="color:inherit;text-decoration:underline">Cortexa Finance</a><br>Cortexa Films on <a href="https://www.instagram.com/cortexafilms/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Instagram</a> · <a href="https://www.tiktok.com/@cortexafilms" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">TikTok</a> · <a href="https://www.facebook.com/p/Cortexa-Films-61596012118510/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Facebook</a>')
+                  '<a href="/" style="color:inherit;text-decoration:underline">Cortexa</a> · <a href="/markets.html" style="color:inherit;text-decoration:underline">Cortexa Finance</a><br>Cortexa Films on <a href="https://www.instagram.com/cortexafilms/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Instagram</a> · <a href="https://www.tiktok.com/@cortexafilms" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">TikTok</a> · <a href="https://www.facebook.com/p/Cortexa-Films-61596012118510/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Facebook</a>')
+    # old per-page footer -> only the data note; the shared Cortexa footer (ops/nav.py) is added after </body> handling
+    s = must(r'<div class="footer">\s*(Market data may be delayed[^<]*)?(?:<br>)?\s*<div style="margin-top:10px;">[\s\S]*?</div>[\s\S]*?</div>',
+             lambda m: '<div class="footer">' + (m.group(1) or "").strip() + "</div>" if m.group(1) else "", s, "old footer")
     # brand names
     s = s.replace("CORTEX ALPHA", "CORTEXA FINANCE").replace("Cortex Alpha", "Cortexa Finance").replace("cortexalpha.ai", "cortexa.media")
     # leveraged ETFs stay listed, never featured
