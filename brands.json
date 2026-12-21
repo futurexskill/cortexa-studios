@@ -189,9 +189,9 @@
   "finance": {
     "data_base": "",
     "screener_base": "/finance",
-    "etf_url": "/finance/etf-returns.html",
-    "stock_url": "/finance/stocks.html",
-    "popular_url": "/finance/popular-stocks.html",
+    "etf_url": "/markets/etf-returns.html",
+    "stock_url": "/markets/stocks.html",
+    "popular_url": "/markets/popular-stocks.html",
     "wsm_youtube": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw",
     "_fallback_note": "Shown until the live feed /etfs/channelVideos.json loads; leveraged-ETF titles are filtered on the page anyway.",
     "fallback_videos": [

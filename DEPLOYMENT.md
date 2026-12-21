@@ -181,7 +181,7 @@ deleted after 30 days) → Lambda `cortexa-mail-forwarder` (`register/forwarder/
 (env FORWARD_TO), From "<sender> via Cortexa <hello@cortexa.media>", Reply-To = original sender. Nothing bounces.
 
 ## 2026-12-21: markets.html, one footer, cortexalpha.ai redirects
-- The Markets page is **markets.html** (was finance.html). `/finance.html` 301s to `/markets.html` (CloudFront function redirect-to-cortexa-media, source in ops/cloudfront/).
+- The Markets page is **markets.html** (was finance.html) and the screeners live in **/markets/** (was /finance/). `/finance.html` and `/finance/*` 301 to the new paths (CloudFront function redirect-to-cortexa-media, source in ops/cloudfront/).
 - **One footer on every page**: `footer()` in ops/nav.py (Explore · Watch on YouTube: Cortexa Films / Cortexa AI / Wall Street Mindset · Cortexa Films Instagram/TikTok/Facebook · Legal). build.py and `python3 ops/nav.py` inject it as `<!--CXFOOT-->`; templates have no footer of their own.
 - **cortexalpha.ai + wallstreetmindset.com** (distribution E136RWMV6JPH92, function redirect-wsm-to-cortexalpha): every page 301s to the matching cortexa.media page (home + unknown pages -> /markets.html, query kept). /etfs/*, /stocks/*, /market-brief/* data and static assets still serve.
 - Function changes: update-function, test-function on DEVELOPMENT, then publish-function.

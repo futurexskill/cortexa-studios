@@ -1,7 +1,7 @@
-"""Port the market screeners from the retired Cortex Alpha site (../website) into cortexa.media/finance/.
+"""Port the market screeners from the retired Cortex Alpha site (../website) into cortexa.media/markets/.
 User 2026-12-21: ETF returns, stock screener, popular stocks (and their detail pages) live on cortexa.media; nothing
 links to cortexalpha.ai (that domain goes away in 2027); every ETF is listed (leveraged included) but leveraged funds are never highlighted in a card or featured video.
-Run from thecortexa/: python3 ops/port_finance_pages.py   (rewrites finance/*.html; fails loudly if a rule stops matching)."""
+Run from thecortexa/: python3 ops/port_finance_pages.py   (rewrites markets/*.html; fails loudly if a rule stops matching)."""
 import re, sys
 
 SRC = "../website/"
@@ -20,9 +20,9 @@ def must(pat, rep, s, name, flags=0, count=0):
 def port(fn):
     s = open(SRC + fn).read()
     # shared header/theme -> Cortexa copies; the leveraged-data shim runs before every page script
-    s = must(r'<head>', '<head>\n<script src="/finance/finance-data.js"></script>', s, "shim", count=1)
+    s = must(r'<head>', '<head>\n<script src="/markets/finance-data.js"></script>', s, "shim", count=1)
     s = must(r'\s*<script src="/cortex-nav.js"[^>]*></script>', "", s, "old nav script")   # shared menu: ops/nav.py
-    s = s.replace('href="/cortex-header.css"', 'href="/finance/cortex-header.css"').replace('href="/cortex-theme.css"', 'href="/finance/cortex-theme.css"')
+    s = s.replace('href="/cortex-header.css"', 'href="/markets/cortex-header.css"').replace('href="/cortex-theme.css"', 'href="/markets/cortex-theme.css"')
     s = s.replace(GA_OLD, GA_NEW)
     # icons / manifest
     s = re.sub(r'\s*<link rel="manifest"[^>]*>', "", s)
@@ -30,9 +30,9 @@ def port(fn):
         s = s.replace("/icons/" + a, "/icons/" + b)
     s = s.replace("https://cortexalpha.ai/icons/og-image.png", "https://cortexa.media/branding/cortexa-og-v4.jpg")
     # absolute + internal links
-    s = re.sub(r"https://(www\.)?cortexalpha\.ai/(" + LOCAL + r")\.html", r"https://cortexa.media/finance/\2.html", s)
+    s = re.sub(r"https://(www\.)?cortexalpha\.ai/(" + LOCAL + r")\.html", r"https://cortexa.media/markets/\2.html", s)
     s = re.sub(r"https://(www\.)?cortexalpha\.ai/?", "https://cortexa.media/markets.html", s)
-    s = re.sub(r"""(["'`(])/(""" + LOCAL + r""")\.html""", r"\1/finance/\2.html", s)
+    s = re.sub(r"""(["'`(])/(""" + LOCAL + r""")\.html""", r"\1/markets/\2.html", s)
     s = re.sub(r"""(["'`])/(market-dashboard|insights|cortex-alpha-10|index)\.html""", r"\1/markets.html", s)
     s = re.sub(r"https://(www\.)?thecortexa\.com/?", "https://cortexa.media/", s)
     # footer: one company line
@@ -51,8 +51,8 @@ def port(fn):
     bad = re.findall(r"cortexalpha|Cortex Alpha|aidk6iF|8SBLPbmVk44", s)
     if bad:
         sys.exit(f"{fn}: leftovers {sorted(set(bad))}")
-    open("finance/" + fn, "w").write(s)
-    print(f"finance/{fn}: {len(s):,} chars")
+    open("markets/" + fn, "w").write(s)
+    print(f"markets/{fn}: {len(s):,} chars")
 
 
 for p in PAGES:

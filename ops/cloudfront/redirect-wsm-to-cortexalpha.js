@@ -6,9 +6,9 @@
 var DEST = 'https://cortexa.media';
 var MAP = {
     '/': '/markets.html', '/index.html': '/markets.html',
-    '/etf-returns.html': '/finance/etf-returns.html', '/etf.html': '/finance/etf.html',
-    '/stocks.html': '/finance/stocks.html', '/stock.html': '/finance/stock.html',
-    '/popular-stocks.html': '/finance/popular-stocks.html', '/terms-of-use.html': '/finance/terms-of-use.html',
+    '/etf-returns.html': '/markets/etf-returns.html', '/etf.html': '/markets/etf.html',
+    '/stocks.html': '/markets/stocks.html', '/stock.html': '/markets/stock.html',
+    '/popular-stocks.html': '/markets/popular-stocks.html', '/terms-of-use.html': '/markets/terms-of-use.html',
     '/privacy.html': '/privacy.html', '/sitemap.xml': '/sitemap.xml', '/robots.txt': '/robots.txt'
 };
 

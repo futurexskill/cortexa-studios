@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="/finance/finance-data.js"></script>
+<script src="/markets/finance-data.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>Stock Screener — Price, DMA &amp; Multi-Year Returns | Cortexa Finance</title>
@@ -10,7 +10,7 @@
 <meta name="author" content="Cortexa Finance">
 <meta name="theme-color" content="#05070d">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://cortexa.media/finance/stocks.html">
+<link rel="canonical" href="https://cortexa.media/markets/stocks.html">
 
 <meta name="application-name" content="Cortexa Finance">
 <meta name="apple-mobile-web-app-title" content="Cortexa Finance">
@@ -23,7 +23,7 @@
 <meta property="og:site_name" content="Cortexa Finance">
 <meta property="og:title" content="Stock Screener — Price, DMA & Multi-Year Returns">
 <meta property="og:description" content="Screen every US-listed common stock by moving average position, market cap, and multi-year returns.">
-<meta property="og:url" content="https://cortexa.media/finance/stocks.html">
+<meta property="og:url" content="https://cortexa.media/markets/stocks.html">
 <meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
 <meta property="og:image:width" content="200">
 <meta property="og:image:height" content="200">
@@ -44,7 +44,7 @@
   "@type": "Dataset",
   "name": "Cortexa Finance — Stock Screener Dataset",
   "description": "Price, moving averages (20/50/100/200-day), 52-week range, market cap, forward P/E, and multi-year lump-sum returns for every US-listed common stock, refreshed hourly during market hours.",
-  "url": "https://cortexa.media/finance/stocks.html",
+  "url": "https://cortexa.media/markets/stocks.html",
   "creator": { "@type": "Organization", "name": "Cortexa Finance", "url": "https://cortexa.media/markets.html" },
   "temporalCoverage": "2016/..",
   "variableMeasured": ["20 Day Moving Average", "50 Day Moving Average", "100 Day Moving Average", "200 Day Moving Average", "52 Week High", "52 Week Low", "Market Cap", "Forward P/E", "1Y Return", "5Y Return", "10Y Return"],
@@ -387,8 +387,8 @@
   }
 
 </style>
-<link rel="stylesheet" href="/finance/cortex-theme.css">
-<link rel="stylesheet" href="/finance/cortex-header.css">
+<link rel="stylesheet" href="/markets/cortex-theme.css">
+<link rel="stylesheet" href="/markets/cortex-header.css">
 </head>
 <body>
 <!--CXNAV--><style id="cxn-css">
@@ -442,7 +442,7 @@ display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.85);
 @keyframes cxnUp{40%{transform:translateY(-14px);opacity:0}41%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
 @media (max-width:640px){.cxn-top{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){.cxn-top,.cxn-top svg.a{transition:none;animation:none}}
-</style><style>html{scroll-padding-top:128px}</style><header class="cxn" id="cxn"><div class="cxn-bar"><a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a><nav aria-label="Main"><ul class="cxn-links"><li><a href="/markets.html" class="on" aria-current="page">Markets</a></li><li><a href="/ai.html">AI</a></li></ul></nav></div><nav class="cxn-sub" aria-label="Markets"><div><a href="/markets.html" class="cxn-desk">Market Read</a><a href="/finance/etf-returns.html" class="">ETF Returns</a><a href="/finance/stocks.html" aria-current="page" class="on ">Stock Screener</a><a href="/finance/popular-stocks.html" class="">Popular Stocks</a></div></nav></header><button class="cxn-top" id="cxnTop" type="button" aria-label="Back to top">
+</style><style>html{scroll-padding-top:128px}</style><header class="cxn" id="cxn"><div class="cxn-bar"><a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a><nav aria-label="Main"><ul class="cxn-links"><li><a href="/markets.html" class="on" aria-current="page">Markets</a></li><li><a href="/ai.html">AI</a></li></ul></nav></div><nav class="cxn-sub" aria-label="Markets"><div><a href="/markets.html" class="cxn-desk">Market Read</a><a href="/markets/etf-returns.html" class="">ETF Returns</a><a href="/markets/stocks.html" aria-current="page" class="on ">Stock Screener</a><a href="/markets/popular-stocks.html" class="">Popular Stocks</a></div></nav></header><button class="cxn-top" id="cxnTop" type="button" aria-label="Back to top">
 <svg class="r" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="cxnTopG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d29a"/><stop offset="1" stop-color="#c98a3a"/></linearGradient></defs><circle class="t" cx="26" cy="26" r="23"/><circle class="p" cx="26" cy="26" r="23"/></svg>
 <svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>(function(){var b=document.getElementById("cxnTop");if(!b)return;var p=b.querySelector(".p"),L=144.5,t=0;
@@ -455,9 +455,9 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
   <a href="/" class="top-nav-brand"><span class="tri"></span>CORTEXA FINANCE</a>
   <div class="top-nav-links">
     <a href="/markets.html" data-path="/markets.html">Dashboard</a>
-    <a href="/finance/etf-returns.html" data-path="/finance/etf-returns.html">ETF Returns</a>
-    <a href="/finance/stocks.html" data-path="/finance/stocks.html">Stock Screener</a>
-    <a href="/finance/popular-stocks.html" data-path="/finance/popular-stocks.html">Popular Stocks</a>
+    <a href="/markets/etf-returns.html" data-path="/markets/etf-returns.html">ETF Returns</a>
+    <a href="/markets/stocks.html" data-path="/markets/stocks.html">Stock Screener</a>
+    <a href="/markets/popular-stocks.html" data-path="/markets/popular-stocks.html">Popular Stocks</a>
     <a href="/markets.html" data-path="/markets.html" class="ai-link">Insights</a>
     <a href="/markets.html" data-path="/markets.html">Alpha 10</a>
   </div>
@@ -467,9 +467,9 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
 <nav class="mobile-nav" id="mobileNav">
   <a href="/" data-path="/">Home</a>
   <a href="/markets.html" data-path="/markets.html">Dashboard</a>
-  <a href="/finance/etf-returns.html" data-path="/finance/etf-returns.html">ETF Returns</a>
-  <a href="/finance/stocks.html" data-path="/finance/stocks.html">Stock Screener</a>
-  <a href="/finance/popular-stocks.html" data-path="/finance/popular-stocks.html">Popular Stocks</a>
+  <a href="/markets/etf-returns.html" data-path="/markets/etf-returns.html">ETF Returns</a>
+  <a href="/markets/stocks.html" data-path="/markets/stocks.html">Stock Screener</a>
+  <a href="/markets/popular-stocks.html" data-path="/markets/popular-stocks.html">Popular Stocks</a>
   <a href="/markets.html" data-path="/markets.html" class="ai-link">Insights</a>
   <a href="/markets.html" data-path="/markets.html">Alpha 10</a>
 </nav>
@@ -508,8 +508,8 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
       <h3 class="fv-title">S&amp;P 500 Breaks Its 200-Day Average. Is a Bear Market Next?</h3>
       <p class="fv-desc">The S&amp;P 500 fell 2% and closed below its 200-day average. Since 1950, 23 of the 28 breaks like this never became a bear market. What happened every time.</p>
       <div class="fv-chips">
-        <a class="fv-chip" href="/finance/etf.html?ticker=SPY">SPY <span class="lev">S&amp;P 500</span></a>
-        <a class="fv-chip" href="/finance/etf.html?ticker=QQQ">QQQ <span class="lev">Nasdaq-100</span></a>
+        <a class="fv-chip" href="/markets/etf.html?ticker=SPY">SPY <span class="lev">S&amp;P 500</span></a>
+        <a class="fv-chip" href="/markets/etf.html?ticker=QQQ">QQQ <span class="lev">Nasdaq-100</span></a>
       </div>
       <div class="fv-actions">
         <button class="fv-btn" id="fvPlayBtn" type="button">&#9654; Play video</button>
@@ -1085,7 +1085,7 @@ function renderJumpSearchResults() {
     </div>`;
   holder.querySelectorAll(".search-result-row").forEach(row => {
     row.addEventListener("mousedown", () => {
-      window.location.href = `/finance/stock.html?ticker=${row.dataset.ticker}`;
+      window.location.href = `/markets/stock.html?ticker=${row.dataset.ticker}`;
     });
   });
 }
@@ -1109,7 +1109,7 @@ function wireJumpSearch() {
   input.addEventListener("keydown", e => {
     if (e.key === "Enter") {
       const matches = jumpSearchMatches();
-      if (matches.length) window.location.href = `/finance/stock.html?ticker=${matches[0].ticker}`;
+      if (matches.length) window.location.href = `/markets/stock.html?ticker=${matches[0].ticker}`;
     } else if (e.key === "Escape") {
       jumpSearchTerm = "";
       input.value = "";
@@ -1257,7 +1257,7 @@ function attachSortHandlers() {
   });
   document.querySelectorAll("table.stock-table tbody tr[data-ticker]").forEach(tr => {
     tr.addEventListener("click", () => {
-      window.location.href = `/finance/stock.html?ticker=${tr.dataset.ticker}`;
+      window.location.href = `/markets/stock.html?ticker=${tr.dataset.ticker}`;
     });
   });
   const showMoreBtn = document.getElementById("showMoreBtn");
@@ -1295,6 +1295,6 @@ loadData();
 .cxf .cxf-bot{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:#6f6e77}
 @media (max-width:900px){.cxf .cxf-top{grid-template-columns:repeat(2,1fr)}.cxf .cxf-brand{grid-column:1/-1}}
 @media (max-width:640px){.cxf .cxf-in{width:calc(100% - 28px);padding:40px 0 24px}.cxf .cxf-top{gap:28px 20px}}
-</style><footer class="cxf" aria-label="Cortexa"><div class="cxf-in"><div class="cxf-top"><div class="cxf-brand"><a href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="34" height="34">CORTEXA</a><p>Stories. Knowledge. Intelligence. Original films, AI explained and the market, read daily.</p></div><div class="cxf-col"><h3>Explore</h3><ul><li><a href="/#showing">Films</a></li><li><a href="/markets.html">Markets</a></li><li><a href="/ai.html">AI</a></li></ul></div><div class="cxf-col"><h3>Watch on YouTube</h3><ul><li><a href="https://www.youtube.com/@cortexafilms" target="_blank" rel="noopener">Cortexa Films</a></li><li><a href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">Cortexa AI</a></li><li><a href="https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw" target="_blank" rel="noopener">Wall Street Mindset</a></li></ul></div><div class="cxf-col"><h3>Cortexa Films</h3><ul><li><a href="https://www.instagram.com/cortexafilms/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@cortexafilms" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/p/Cortexa-Films-61596012118510/" target="_blank" rel="noopener">Facebook</a></li></ul></div><div class="cxf-col"><h3>Legal</h3><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/finance/terms-of-use.html">Terms of Use</a></li></ul></div></div><div class="cxf-bot">&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div></div></footer><script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script><!--/CXFOOT-->
+</style><footer class="cxf" aria-label="Cortexa"><div class="cxf-in"><div class="cxf-top"><div class="cxf-brand"><a href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="34" height="34">CORTEXA</a><p>Stories. Knowledge. Intelligence. Original films, AI explained and the market, read daily.</p></div><div class="cxf-col"><h3>Explore</h3><ul><li><a href="/#showing">Films</a></li><li><a href="/markets.html">Markets</a></li><li><a href="/ai.html">AI</a></li></ul></div><div class="cxf-col"><h3>Watch on YouTube</h3><ul><li><a href="https://www.youtube.com/@cortexafilms" target="_blank" rel="noopener">Cortexa Films</a></li><li><a href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">Cortexa AI</a></li><li><a href="https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw" target="_blank" rel="noopener">Wall Street Mindset</a></li></ul></div><div class="cxf-col"><h3>Cortexa Films</h3><ul><li><a href="https://www.instagram.com/cortexafilms/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@cortexafilms" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/p/Cortexa-Films-61596012118510/" target="_blank" rel="noopener">Facebook</a></li></ul></div><div class="cxf-col"><h3>Legal</h3><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/markets/terms-of-use.html">Terms of Use</a></li></ul></div></div><div class="cxf-bot">&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div></div></footer><script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script><!--/CXFOOT-->
 </body>
 </html>

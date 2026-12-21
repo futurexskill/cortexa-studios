@@ -4,12 +4,12 @@ build.py calls inject() on index.html + finance.html; static pages: python3 ops/
 import re, sys
 
 AI_URL = "/ai.html"
-SUB = [("/markets.html", "Market Read"), ("/finance/etf-returns.html", "ETF Returns"),
-       ("/finance/stocks.html", "Stock Screener"), ("/finance/popular-stocks.html", "Popular Stocks")]
+SUB = [("/markets.html", "Market Read"), ("/markets/etf-returns.html", "ETF Returns"),
+       ("/markets/stocks.html", "Stock Screener"), ("/markets/popular-stocks.html", "Popular Stocks")]
 STATIC = {"privacy.html": None, "register.html": None, "unsubscribe.html": None, "verify.html": None,
-          "finance/etf-returns.html": "/finance/etf-returns.html", "finance/etf.html": "/finance/etf-returns.html",
-          "finance/stocks.html": "/finance/stocks.html", "finance/stock.html": "/finance/stocks.html",
-          "finance/popular-stocks.html": "/finance/popular-stocks.html", "finance/terms-of-use.html": "markets"}
+          "markets/etf-returns.html": "/markets/etf-returns.html", "markets/etf.html": "/markets/etf-returns.html",
+          "markets/stocks.html": "/markets/stocks.html", "markets/stock.html": "/markets/stocks.html",
+          "markets/popular-stocks.html": "/markets/popular-stocks.html", "markets/terms-of-use.html": "markets"}
 
 CSS = """<style id="cxn-css">
 .cxn{position:sticky;top:0;z-index:90;background:rgba(7,8,11,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -120,7 +120,7 @@ def footer():
             col("Watch on YouTube", [("Cortexa Films", yt("cortexa-films")), ("Cortexa AI", yt("cortexa-ai")),
                                      ("Wall Street Mindset", yt("wall-street-mindset"))]) +
             col("Cortexa Films", [(k, soc[k]) for k in ("Instagram", "TikTok", "Facebook") if k in soc]) +
-            col("Legal", [("Privacy", "/privacy.html"), ("Terms of Use", "/finance/terms-of-use.html")]))
+            col("Legal", [("Privacy", "/privacy.html"), ("Terms of Use", "/markets/terms-of-use.html")]))
     css = """<style id="cxf-css">
 .cxf{background:#07080b;border-top:1px solid rgba(255,255,255,.09);color:#8b8a93;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;margin-top:64px}
 .cxf *{box-sizing:border-box}
@@ -168,6 +168,6 @@ def inject_footer(html):
 if __name__ == "__main__":
     for fn, sub in STATIC.items():
         s = open(fn).read()
-        sec = "markets" if fn.startswith("finance/") else None
+        sec = "markets" if fn.startswith("markets/") else None
         open(fn, "w").write(inject_footer(inject(s, sec, sub if sub and sub.startswith("/") else None)))
         print("menu:", fn)
