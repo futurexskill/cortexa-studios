@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/finance/no-leverage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>ETF Returns — Lumpsum &amp; DCA Performance | Cortexa Finance</title>
+<meta name="description" content="Compare lumpsum and dollar-cost average (DCA) returns across every US-listed ETF — a full filterable, sortable, searchable table.">
+<meta name="keywords" content="ETF returns, ETF performance, best ETF returns, DCA returns, lump sum ETF returns, SPY returns, QQQ returns, sector ETF performance, ETF comparison, ETF screener, ETF dashboard">
+<meta name="author" content="Cortexa Finance">
+<meta name="theme-color" content="#05070d">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cortexa.media/finance/etf-returns.html">
+
+<meta name="application-name" content="Cortexa Finance">
+<meta name="apple-mobile-web-app-title" content="Cortexa Finance">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="msapplication-TileImage" content="/icons/icon-192.png">
+<meta name="msapplication-TileColor" content="#109648">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cortexa Finance">
+<meta property="og:title" content="ETF Returns — Lumpsum & DCA Performance">
+<meta property="og:description" content="Compare lumpsum and DCA returns across every US-listed ETF — a full filterable, sortable, searchable table.">
+<meta property="og:url" content="https://cortexa.media/finance/etf-returns.html">
+<meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
+<meta property="og:image:width" content="200">
+<meta property="og:image:height" content="200">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ETF Returns — Lumpsum & DCA Performance">
+<meta name="twitter:description" content="Compare lumpsum and DCA returns across every US-listed ETF — a full filterable, sortable, searchable table.">
+<meta name="twitter:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
+
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Cortexa Finance — ETF Returns Dataset",
+  "description": "Lumpsum and dollar-cost average (DCA) returns across 145+ ETFs, updated twice daily on trading days.",
+  "url": "https://cortexa.media/finance/etf-returns.html",
+  "creator": { "@type": "Organization", "name": "Cortexa Finance", "url": "https://cortexa.media/finance.html" },
+  "temporalCoverage": "2010/..",
+  "variableMeasured": ["1M Return", "3M Return", "YTD Return", "1Y Return", "5Y Return", "10Y Return"],
+  "keywords": ["ETF returns", "DCA returns", "lump sum returns", "SPY", "QQQ", "sector ETF", "ETF performance"],
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E60LZQXRPR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E60LZQXRPR');
+</script>
+
+<style>
+  :root{
+    --bg:#05070d;
+    --card:#0e1526;
+    --card-2:#0f2620;
+    --border:rgba(120,160,255,0.14);
+    --green:#1fc77a;
+    --red:#ff5470;
+    --amber:#ffb547;
+    --ink:#eef3ff;
+    --muted:#8b97b3;
+    --lev:#a78bfa;
+    --idx:#38bdf8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding:20px 14px 60px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;}
+  /* ---- Featured video (Wall Street Mindset) ---- */
+  .fv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:center;
+      max-width:980px;margin:18px auto 6px;padding:14px;border:1px solid var(--border);border-radius:18px;
+      background:linear-gradient(135deg,#0b1120 0%,var(--card-2) 100%);box-shadow:0 8px 28px rgba(16,150,72,0.08);}
+  .fv-media{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;
+      border-radius:12px;overflow:hidden;background:#0b1222;box-shadow:0 6px 18px rgba(0,0,0,0.18);}
+  .fv-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease,filter .35s ease;}
+  .fv-media:hover img,.fv-media:focus-visible img{transform:scale(1.03);filter:brightness(0.92);}
+  .fv-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .fv-play{position:absolute;left:14px;bottom:14px;width:64px;height:44px;border-radius:12px;
+      background:rgba(220,0,0,0.92);display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 20px rgba(0,0,0,0.35);transition:transform .2s ease,background .2s ease;}
+  .fv-media:hover .fv-play{transform:scale(1.08);background:#e00;}
+  .fv-play::after{content:"";margin-left:5px;border-left:18px solid rgba(120,160,255,0.14);border-top:11px solid transparent;border-bottom:11px solid transparent;}
+  .fv-kicker{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.6px;
+      text-transform:uppercase;color:var(--green);}
+  .fv-kicker .dot{width:8px;height:8px;border-radius:50%;background:#e00;box-shadow:0 0 0 4px rgba(224,0,0,0.12);}
+  .fv-title{font-family:'Archivo Black',sans-serif;font-size:clamp(18px,2.1vw,23px);line-height:1.22;margin:8px 0 8px;color:var(--ink);}
+  .fv-desc{margin:0 0 12px;color:var(--muted);font-size:14.5px;line-height:1.5;}
+  .fv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .fv-chip{display:inline-flex;align-items:baseline;gap:6px;padding:7px 11px;border-radius:999px;text-decoration:none;
+      border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:800;font-size:13.5px;transition:border-color .15s,transform .15s;}
+  .fv-chip:hover{border-color:var(--green);transform:translateY(-1px);}
+  .fv-chip .lev{font-size:11px;font-weight:800;color:var(--lev);}
+  .fv-chip .ret{font-size:12px;font-weight:700;}
+  .fv-chip .ret.up{color:var(--green);} .fv-chip .ret.down{color:var(--red);}
+  .fv-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .fv-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:10px;padding:10px 16px;
+      background:var(--green);color:#05070d;font:800 14px 'Inter',sans-serif;}
+  .fv-btn:hover{filter:brightness(1.07);}
+  .fv-link{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:2px solid rgba(16,150,72,0.35);padding-bottom:1px;}
+  .fv-link:hover{border-bottom-color:var(--green);}
+  .fv-note{font-size:11.5px;color:var(--muted);margin-top:10px;}
+  @media (max-width:760px){
+    .fv{grid-template-columns:1fr;gap:12px;padding:10px;border-radius:16px;margin-top:14px;}
+    .fv-body{padding:2px 4px 6px;}
+    .fv-title{font-size:18px;}
+    .fv-desc{font-size:14px;}
+    .fv-btn{flex:1;justify-content:center;}
+    .fv-play{width:54px;height:38px;left:10px;bottom:10px;}
+  }
+
+  #app{overflow-anchor:none;}
+  .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;flex-wrap:nowrap;}
+  .brand .tri{
+    width:0;height:0;flex-shrink:0;
+    border-left:11px solid transparent;
+    border-right:11px solid transparent;
+    border-bottom:19px solid var(--green);
+  }
+  .brand h1{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(18px,6.4vw,30px);
+    color:var(--green);
+    margin:0;
+    letter-spacing:0.3px;
+    text-align:center;
+    white-space:nowrap;
+  }
+  a.brand-link{text-decoration:none;}
+  h2.title{
+    font-family:'Archivo Black',sans-serif;
+    text-align:center;
+    font-size:clamp(18px,4.8vw,24px);
+    margin:14px 0 6px;
+  }
+  .subdate{text-align:center;color:var(--muted);font-size:15px;font-weight:500;margin-bottom:22px;}
+
+  .search-wrap{position:relative;max-width:320px;margin:16px auto 0;}
+  input[type="text"].search-input{
+    width:100%;padding:10px 14px 10px 42px;border-radius:20px;border:1px solid var(--border);
+    font-size:14px;outline:none;background:var(--surface);color:var(--ink);font-family:inherit;
+  }
+  input[type="text"].search-input:focus{border-color:var(--green);}
+  .search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:14px;line-height:1;color:var(--muted);pointer-events:none;}
+  .search-results{
+    position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:30;overflow:hidden;max-height:280px;overflow-y:auto;
+  }
+  .search-result-row{
+    padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;
+    align-items:center;justify-content:space-between;gap:10px;
+  }
+  .search-result-row:last-child{border-bottom:none;}
+  .search-result-row:hover{background:var(--card);}
+  .search-result-row .tk{font-weight:800;font-size:13px;color:var(--ink);flex-shrink:0;}
+  .search-result-row .nm{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  .show-more-row{text-align:center;margin-top:14px;}
+  .show-more-btn{
+    font-family:inherit;font-size:13px;font-weight:700;color:var(--green);background:none;
+    border:1px solid var(--border);border-radius:10px;padding:9px 18px;cursor:pointer;transition:all .12s ease;
+  }
+  .show-more-btn:hover{border-color:var(--green);background:var(--card-2);}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:20px;}
+  .card.plain{background:var(--surface);}
+  .section-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:800;font-size:16px;margin-bottom:4px;}
+  .section-title .bar{width:4px;height:16px;border-radius:2px;background:var(--green);align-self:center;}
+  .section-sub{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:14px;}
+  .section-head-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;}
+
+  .toggle{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px;}
+  .toggle button{
+    border:none;background:transparent;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;
+    cursor:pointer;color:var(--muted);font-family:inherit;transition:all .12s ease;white-space:nowrap;
+  }
+  .toggle button.active{background:var(--green);color:#05070d;}
+
+  input[type="text"]{
+    font-family:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);
+    background:var(--surface);color:var(--ink);outline:none;width:100%;
+  }
+  input[type="text"]:focus{border-color:var(--green);}
+
+  .green{color:var(--green);}
+  .red{color:var(--red);}
+  .muted-cell{color:var(--muted);}
+
+  /* Moving-average and AUM filters (mirrors stocks.html's Filters card) */
+  .filter-section{margin-bottom:10px;}
+  .filter-section:last-child{margin-bottom:0;}
+
+  .dma-filter-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;}
+  @media (min-width:640px){.dma-filter-list{grid-template-columns:repeat(4,1fr);}}
+  .dma-filter-row{display:flex;flex-direction:column;gap:6px;}
+  .dma-filter-row .lbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;}
+  .dma-toggle{display:flex;background:var(--card);border-radius:8px;padding:2px;gap:2px;width:100%;}
+  .dma-toggle button{
+    flex:1;border:none;background:transparent;padding:6px 4px;border-radius:6px;font-size:11px;font-weight:700;
+    cursor:pointer;color:var(--muted);font-family:inherit;transition:all .12s ease;white-space:nowrap;
+  }
+  .dma-toggle button.active[data-mode="above"]{background:var(--green);color:#05070d;}
+  .dma-toggle button.active[data-mode="below"]{background:var(--red);color:#05070d;}
+  .dma-toggle button.active[data-mode="all"]{background:var(--ink);color:#05070d;}
+
+  /* Disclosure summary is styled as an obvious clickable row (background + border +
+     bold label), not just a plain text label with a small chevron users could
+     easily miss was interactive at all. */
+  .filter-disclosure{border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .filter-disclosure summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 14px;font-size:13px;font-weight:800;color:var(--ink);background:var(--card);
+    transition:background .12s ease;
+  }
+  .filter-disclosure summary:hover{background:var(--card-2);}
+  .filter-disclosure summary::-webkit-details-marker{display:none;}
+  .filter-disclosure[open] summary{border-bottom:1px solid var(--border);}
+  .filter-disclosure-chevron{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s ease;flex-shrink:0;}
+  .filter-disclosure[open] .filter-disclosure-chevron{transform:rotate(-135deg);}
+  .filter-disclosure-body{padding:14px;background:var(--surface);}
+  .filter-disclosure-mini-btns{display:flex;gap:6px;margin-bottom:10px;}
+  .filter-mini-btn{
+    font-family:inherit;font-size:10.5px;font-weight:700;color:var(--green);background:none;
+    border:1px solid var(--border);border-radius:6px;padding:3px 9px;cursor:pointer;transition:all .12s ease;
+  }
+  .filter-mini-btn:hover{border-color:var(--green);background:var(--card-2);}
+
+  .filter-pills{display:flex;flex-wrap:wrap;gap:6px;}
+  .col-checkbox-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;}
+  @media (min-width:520px){.col-checkbox-list{grid-template-columns:repeat(3,1fr);}}
+  .col-checkbox-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;user-select:none;}
+  .col-checkbox-item input[type="checkbox"]{width:16px;height:16px;accent-color:var(--idx);cursor:pointer;flex-shrink:0;}
+  .filter-pill{
+    display:inline-flex;align-items:center;padding:6px 12px;border-radius:20px;border:1px solid var(--border);
+    background:var(--surface);font-size:11.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:all .12s ease;
+    font-family:inherit;white-space:nowrap;
+  }
+  .filter-pill:hover{border-color:var(--idx);}
+  .filter-pill.active{background:var(--idx);border-color:var(--idx);color:#05070d;}
+
+  /* Category pills */
+  .cat-pills{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:8px;}
+  .cat-pill{
+    padding:4px 9px;border-radius:20px;border:1px solid var(--border);font-size:10px;font-weight:700;
+    cursor:pointer;background:var(--surface);color:var(--ink);transition:all .12s ease;font-family:inherit;white-space:nowrap;
+  }
+  .cat-pill.excluded{color:#b8bec7;background:var(--card);text-decoration:line-through;border-color:var(--border);}
+  .cat-pill.all-btn.active{border-color:var(--green);background:var(--green);color:#05070d;}
+  .cat-pill.none-btn.active{border-color:var(--red);background:var(--red);color:#05070d;}
+  .cat-pill-divider{width:1px;height:18px;background:var(--border);margin:0 2px;}
+  .filter-summary{font-size:11px;color:var(--muted);}
+
+  /* All ETFs table */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table.etf-table{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px;min-width:760px;}
+  table.etf-table thead tr{border-bottom:2px solid var(--border);}
+  table.etf-table thead th{
+    text-align:center;padding:8px 10px;font-weight:700;color:var(--muted);font-size:11px;
+    cursor:pointer;user-select:none;white-space:nowrap;
+  }
+  table.etf-table thead th.col-ticker{text-align:left;}
+  table.etf-table thead th.active{color:var(--green);}
+  table.etf-table tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s ease;}
+  table.etf-table tbody tr:hover{background:var(--card);}
+  table.etf-table tbody td{padding:8px 10px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.col-ticker{font-weight:800;color:var(--ink);text-align:left;cursor:help;}
+  td.col-type{text-align:left;color:var(--muted);font-size:10.5px;}
+  .lev-badge{margin-left:4px;font-size:9px;font-weight:700;padding:1px 3px;border-radius:3px;}
+  .lev-badge.bull{background:rgba(255,84,112,0.13);color:var(--red);}
+  .lev-badge.bear{background:rgba(167,139,250,0.14);color:var(--lev);}
+  .sort-arrow{font-size:9px;margin-left:2px;}
+
+  .mobile-col-filter{display:none;}
+
+  @media (max-width:640px){
+    .col-mobile-hide{display:none;}
+    .col-mobile-period-hidden{display:none;}
+    .mobile-col-filter{display:block;margin-bottom:14px;}
+    table.etf-table{font-size:14.5px;}
+    table.etf-table thead th{font-size:12.5px;}
+
+    .section-title{font-size:17px;}
+    .section-sub{font-size:12.5px;}
+    .subdate{font-size:16px;}
+    .filter-summary{font-size:12.5px;}
+    .cat-pill{font-size:12.5px;padding:5px 12px;}
+    .toggle button{font-size:13.5px;padding:8px 15px;}
+    input[type="text"]{font-size:16px;}
+
+    .table-toggle-row{justify-content:center;text-align:center;}
+    .table-toggle-row .section-sub{width:100%;}
+    .table-toggle-row .toggle{width:100%;max-width:280px;}
+    .table-toggle-row .toggle button{flex:1;}
+
+    .asof{font-size:13.5px;}
+    .disclaimer{font-size:14.5px;}
+    .footer{font-size:14.5px;}
+  }
+
+  .asof{font-size:12px;color:var(--muted);margin-top:14px;text-align:right;}
+  .disclaimer{color:var(--muted);font-size:13px;line-height:1.6;}
+  .disclaimer strong{color:var(--ink);}
+
+  .footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin-top:26px;padding-top:18px;border-top:1px solid var(--border);}
+  .footer a{color:var(--muted);text-decoration:underline;}
+  .state{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px;}
+
+  .scroll-top-btn{
+    position:fixed;bottom:22px;right:18px;width:46px;height:46px;border-radius:50%;
+    background:var(--green);color:#05070d;border:none;box-shadow:0 4px 14px rgba(0,0,0,0.25);
+    cursor:pointer;display:none;align-items:center;justify-content:center;font-size:20px;
+    z-index:1000;transition:opacity .2s ease,transform .12s ease;
+  }
+  .scroll-top-btn.visible{display:flex;}
+  .scroll-top-btn:active{transform:scale(0.92);}
+  .hamburger-btn{
+    position:fixed;top:16px;right:14px;z-index:60;width:40px;height:40px;
+    border-radius:10px;background:var(--surface);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:box-shadow .12s ease;
+  }
+  .hamburger-btn:hover{box-shadow:0 4px 14px rgba(0,0,0,0.14);}
+  .hamburger-btn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:1px;transition:transform .15s ease, opacity .15s ease;}
+  .hamburger-btn.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .hamburger-btn.open span:nth-child(2){opacity:0;}
+  .hamburger-btn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+  .mobile-nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:55;}
+  .mobile-nav-overlay.open{display:block;}
+
+  .mobile-nav{
+    display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:240px;
+    background:var(--surface);box-shadow:-2px 0 20px rgba(0,0,0,0.15);z-index:56;
+    transform:translateX(100%);transition:transform .2s ease;padding:70px 20px 20px;
+  }
+  .mobile-nav.open{transform:translateX(0);}
+  .mobile-nav a{
+    display:block;padding:12px 10px;font-size:16px;font-weight:700;color:var(--ink);
+    text-decoration:none;border-radius:8px;margin-bottom:2px;
+  }
+  .mobile-nav a:hover{background:var(--card);}
+  .mobile-nav a.active{background:var(--card-2);color:var(--green);}
+  .mobile-nav a.ai-link{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#ffffff;}
+  .mobile-nav a.ai-link.active{background:linear-gradient(135deg,#6d28d9,#4338ca);color:#ffffff;}
+
+  .top-nav{display:none;}
+  @media (min-width:900px){
+    .hamburger-btn, .mobile-nav-overlay, .mobile-nav{display:none !important;}
+    body{padding-top:0 !important;}
+    .brand-link, .brand{display:none;}
+    .top-nav{
+      display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+      position:sticky;top:0;z-index:60;height:56px;padding:0 24px;
+      background:var(--surface);border-bottom:1px solid var(--border);
+      box-shadow:0 1px 6px rgba(0,0,0,0.04);
+    }
+    .top-nav-brand{
+      justify-self:start;display:inline-flex;align-items:center;gap:8px;
+      font-family:'Archivo Black',sans-serif;font-size:16px;color:var(--green);
+      text-decoration:none;letter-spacing:0.3px;white-space:nowrap;
+    }
+    .top-nav-brand .tri{
+      width:0;height:0;flex-shrink:0;
+      border-left:7px solid transparent;border-right:7px solid transparent;
+      border-bottom:12px solid var(--green);
+    }
+    .top-nav-links{grid-column:2;display:flex;gap:4px;}
+    .top-nav-links a{
+      display:inline-flex;align-items:center;padding:9px 18px;border-radius:10px;
+      font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:none;
+      transition:background .12s ease,color .12s ease;
+    }
+    .top-nav-links a:hover{background:var(--card);}
+    .top-nav-links a.active{background:var(--green);color:#05070d;}
+    .top-nav-links a.ai-link{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#ffffff;box-shadow:0 1px 6px rgba(124,58,237,0.35);}
+    .top-nav-links a.ai-link:hover{background:linear-gradient(135deg,#6d28d9,#4338ca);color:#ffffff;}
+    .top-nav-links a.ai-link.active{background:linear-gradient(135deg,#6d28d9,#4338ca);color:#ffffff;}
+  }
+
+</style>
+<link rel="stylesheet" href="/finance/cortex-theme.css">
+<link rel="stylesheet" href="/finance/cortex-header.css">
+</head>
+<body>
+<nav class="top-nav" id="topNav">
+  <a href="/" class="top-nav-brand"><span class="tri"></span>CORTEXA FINANCE</a>
+  <div class="top-nav-links">
+    <a href="/finance.html" data-path="/finance.html">Dashboard</a>
+    <a href="/finance/etf-returns.html" data-path="/finance/etf-returns.html">ETF Returns</a>
+    <a href="/finance/stocks.html" data-path="/finance/stocks.html">Stock Screener</a>
+    <a href="/finance/popular-stocks.html" data-path="/finance/popular-stocks.html">Popular Stocks</a>
+    <a href="/finance.html" data-path="/finance.html" class="ai-link">Insights</a>
+    <a href="/finance.html" data-path="/finance.html">Alpha 10</a>
+  </div>
+</nav>
+<button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="/" data-path="/">Home</a>
+  <a href="/finance.html" data-path="/finance.html">Dashboard</a>
+  <a href="/finance/etf-returns.html" data-path="/finance/etf-returns.html">ETF Returns</a>
+  <a href="/finance/stocks.html" data-path="/finance/stocks.html">Stock Screener</a>
+  <a href="/finance/popular-stocks.html" data-path="/finance/popular-stocks.html">Popular Stocks</a>
+  <a href="/finance.html" data-path="/finance.html" class="ai-link">Insights</a>
+  <a href="/finance.html" data-path="/finance.html">Alpha 10</a>
+</nav>
+<script>
+(function(){
+  const btn = document.getElementById('hamburgerBtn');
+  const overlay = document.getElementById('mobileNavOverlay');
+  const nav = document.getElementById('mobileNav');
+  function toggle(open){
+    btn.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    nav.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', () => toggle(!nav.classList.contains('open')));
+  overlay.addEventListener('click', () => toggle(false));
+  nav.querySelectorAll('a').forEach(a => {
+    if (a.getAttribute('data-path') === window.location.pathname) a.classList.add('active');
+    a.addEventListener('click', () => toggle(false));
+  });
+  document.querySelectorAll('.top-nav-links a').forEach(a => {
+    if (a.getAttribute('data-path') === window.location.pathname) a.classList.add('active');
+  });
+})();
+</script>
+
+<div class="wrap" id="pageTop">
+  <a class="brand-link" href="/">
+    <div class="brand"><span class="tri"></span><h1>CORTEXA FINANCE</h1></div>
+  </a>
+  <h2 class="title">ETF Returns</h2>
+</div>
+
+
+<div class="wrap" id="app">
+  <div class="state">Loading ETF returns…</div>
+</div>
+
+<!-- Featured video after the ETF list (SSO vs SPY vs UPRO). Built once; render() slots it into #fvBottomSlot. -->
+<div id="fvBottomHolder" hidden>
+</div>
+
+<button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+
+<script>
+const ETF_RETURNS_URL = "/etfs/etfReturns.json";
+const ETF_RETURNS_LONGTAIL_URL = "/etfs/etfReturnsLongTail.json";
+const EXTENDED_CATEGORY = "extended";
+const PERIODS = ["1M","3M","YTD","1Y","5Y","10Y"];
+// 10Y also gets its own extra column for the annualized rate -- CAGR (Lump Sum) or XIRR
+// (DCA) -- as a separate sortable column rather than packed into the 10Y cell, so you can
+// sort by "which ETF compounded fastest" independently of "which ETF returned the most
+// dollars over 10Y". Its own synthetic column key (not a real period in PERIODS/the
+// backend's data) since it's not a period, just a second view of the 10Y period.
+const ANNUALIZED_COL_KEY = "10Y_ANN";
+const ANNUALIZED_BASE_PERIOD = "10Y";
+const DMA_WINDOWS = [20, 50, 100, 200];
+// ETF fund size runs much smaller than individual stock market cap -- these tiers are
+// scaled for that (compare MCAP_BUCKETS in stocks.html, which top out at "Mega >= $200B").
+const AUM_BUCKETS = [
+  {key: "mega",  label: "Mega ≥ $50B",     min: 50e9,  max: Infinity},
+  {key: "large", label: "Large $10B–$50B", min: 10e9,  max: 50e9},
+  {key: "mid",   label: "Mid $1B–$10B",    min: 1e9,   max: 10e9},
+  {key: "small", label: "Small $100M–$1B", min: 100e6, max: 1e9},
+  {key: "micro", label: "Micro < $100M",   min: 0,     max: 100e6},
+  // The ~5,500-ETF long-tail universe (loaded on search/browse) doesn't carry AUM at
+  // all yet -- surface that honestly as its own bucket instead of silently excluding
+  // those rows whenever an AUM filter is active.
+  {key: "na",    label: "N/A",             isNA: true},
+];
+// Every column here is togglable via the mobile-only "Columns" filter -- Ticker (and Type,
+// which stays permanently hidden on mobile) are the only ones that aren't. All default
+// on, matching the table's original mobile appearance exactly except AUM/ER, which are new.
+// Ticker and Price are always shown on mobile -- everything below is optional and
+// picked via the "Columns" dropdown. (Name isn't a column at all any more -- it shows as
+// a hover tooltip on the ticker instead, desktop and mobile alike.)
+const MOBILE_COLUMNS = [
+  {key: "total_assets", label: "AUM", defaultOn: true},
+  {key: "expense_ratio", label: "ER", defaultOn: true},
+  {key: "1D", label: "1D", defaultOn: true},
+  ...PERIODS.map(p => ({key: p, label: p, defaultOn: true})),
+  {key: ANNUALIZED_COL_KEY, label: "10Y Ann.", defaultOn: true},
+];
+const MOBILE_COLUMN_KEYS = MOBILE_COLUMNS.map(c => c.key);
+const CATEGORY_LABELS = {
+  mainIndex: "Main Index",
+  sector: "Sector",
+  international: "International",
+  smartBeta: "Smart Beta",
+  thematic: "Thematic",
+  commodity: "Commodity",
+  fixedIncome: "Fixed Income",
+  crypto: "Crypto",
+  currency: "Currency",
+  [EXTENDED_CATEGORY]: "Others",
+};
+
+let ALL_ROWS = [];
+let RAW_CATEGORIES = {};
+let GENERATED_AT = null;
+let TOTAL_ETFS = 0;
+
+let tableReturnType = "absolute";
+let excludedCategories = new Set();
+let dmaFilters = {20: "all", 50: "all", 100: "all", 200: "all"};
+let selectedAumBuckets = new Set(); // empty = no AUM filter
+let sortCol = "1Y";
+let sortDir = "desc";
+let tickerSearch = "";
+// The DMA toggle click handler triggers a full render() (unlike AUM/Columns/Category,
+// which only refresh the table) -- without tracking open state explicitly, this
+// disclosure would visibly snap shut after every single DMA filter click.
+let dmaDisclosureOpen = false;
+const PAGE_SIZE = 50;
+let visibleRowCount = PAGE_SIZE;
+let longTailLoaded = false;
+let longTailLoading = null;
+let longTailMeta = null;
+let jumpSearchTerm = "";
+
+// Mobile-only: which columns to show (desktop always shows all of them -- this only ever
+// affects the .col-mobile-period-hidden CSS rule, which is nested inside the same
+// max-width:640px media query as the existing .col-mobile-hide columns).
+const MOBILE_COLS_STORAGE_KEY = "etfReturnsMobileColsV2";
+let visibleMobileCols = new Set(MOBILE_COLUMNS.filter(c => c.defaultOn).map(c => c.key));
+try {
+  const saved = JSON.parse(localStorage.getItem(MOBILE_COLS_STORAGE_KEY) || "null");
+  if (Array.isArray(saved)) visibleMobileCols = new Set(saved.filter(c => MOBILE_COLUMN_KEYS.includes(c)));
+} catch (err) { /* private browsing or blocked storage -- default stands */ }
+
+function fmt(val) {
+  if (val === null || val === undefined || isNaN(val)) return "N/A";
+  return (val >= 0 ? "+" : "") + val.toFixed(1) + "%";
+}
+function fmtPrice(val) {
+  if (val === null || val === undefined || isNaN(val)) return "—";
+  return "$" + Number(val).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits: val < 10 ? 3 : 2});
+}
+function fmtAum(val) {
+  if (val === null || val === undefined || isNaN(val)) return "—";
+  if (val >= 1e9) return "$" + (val / 1e9).toFixed(1) + "B";
+  if (val >= 1e6) return "$" + (val / 1e6).toFixed(0) + "M";
+  return "$" + Number(val).toLocaleString('en-US');
+}
+function fmtExpenseRatio(val) {
+  if (val === null || val === undefined || isNaN(val)) return "—";
+  return val.toFixed(2) + "%";
+}
+function returnColorClass(val) {
+  if (val === null || val === undefined || isNaN(val)) return "muted-cell";
+  return val >= 0 ? "green" : "red";
+}
+function getReturn(etf, period, type) {
+  const src = type === "dca" ? etf.dca
+    : type === "cagr" ? etf.cagr
+    : type === "dcaXirr" ? etf.dcaXirr
+    : etf.absolute;
+  const v = src ? src[period] : null;
+  return (v === null || v === undefined || isNaN(v)) ? null : v;
+}
+async function loadData() {
+  const app = document.getElementById("app");
+  try {
+    const res = await fetch(ETF_RETURNS_URL, {cache: "no-cache"});
+    if (!res.ok) throw new Error("etfReturns.json " + res.status);
+    const data = await res.json();
+    GENERATED_AT = data.generated_at;
+    TOTAL_ETFS = data.total_etfs || 0;
+    RAW_CATEGORIES = data.categories || {};
+    if (window.fvFill) { try { window.fvFill(RAW_CATEGORIES); } catch (e) {} }
+    const byTicker = new Map();
+    Object.keys(RAW_CATEGORIES).forEach(cat => {
+      (RAW_CATEGORIES[cat] || []).forEach(etf => {
+        const row = {
+          ticker: etf.ticker,
+          name: etf.name || etf.ticker,
+          category: cat,
+          leverage: etf.leverage || null,
+          direction: etf.direction || null,
+          price: etf.current_price,
+          absolute: etf.absolute_returns || {},
+          dca: etf.dca_returns || {},
+          cagr: etf.cagr_returns || {},
+          dcaXirr: etf.dca_xirr_returns || {},
+          dma: etf.dma || {},
+          dmaSlope: etf.dma_slope || {},
+          totalAssets: etf.total_assets,
+          expenseRatio: etf.expense_ratio,
+        };
+        // A ticker can legitimately sit in more than one curated category (e.g.
+        // UVXY is tagged both "leveraged" and "volatility" -- it's also leveraged,
+        // but volatility is the defining characteristic). Keep one row per ticker
+        // for display; volatility wins if both are present, matching the same
+        // priority the long-tail auto-classifier uses.
+        const existing = byTicker.get(row.ticker);
+        if (!existing || row.category === "volatility") byTicker.set(row.ticker, row);
+      });
+    });
+    ALL_ROWS = Array.from(byTicker.values());
+    render();
+  } catch (err) {
+    app.innerHTML = `<div class="state">Couldn't load ETF returns.<br>${err.message || err}</div>`;
+    console.error(err);
+  }
+}
+
+function normalizeLongTailRow(e) {
+  // leverage/direction/category are inferred server-side from the fund name (Nasdaq's
+  // symbol directory carries no curated category data); falls back to the generic
+  // "Other ETFs" catch-all when no signal matched (e.g. active/structured products).
+  const category = e.category || EXTENDED_CATEGORY;
+  return {
+    ticker: e.symbol,
+    name: e.name || e.symbol,
+    category,
+    leverage: e.leverage || null, direction: e.direction || null,
+    price: e.current_price,
+    absolute: e.absolute_returns || {},
+    dca: e.dca_returns || {},
+    cagr: e.cagr_returns || {},
+    dcaXirr: e.dca_xirr_returns || {},
+    // The long-tail (~5,500 ETF) universe is refreshed on its own ~12-day full-cycle
+    // schedule (24 chunks), so these fields lag the curated list's twice-daily refresh
+    // but use the same field names/shapes -- default to empty until that ticker's
+    // chunk has run at least once, so the DMA/AUM filters treat a not-yet-populated
+    // row as "doesn't match" rather than crashing on it.
+    dma: e.dma || {},
+    dmaSlope: e.dma_slope || {},
+    totalAssets: e.total_assets ?? null,
+    expenseRatio: e.expense_ratio ?? null,
+  };
+}
+
+// Fetches the ~5,500-ETF long-tail universe on demand (not on page load) -- the
+// curated ~145 load instantly; this is only pulled in once the user actually
+// searches or browses beyond that, keeping the default page load light.
+async function ensureLongTailLoaded() {
+  if (longTailLoaded) return;
+  if (longTailLoading) return longTailLoading;
+  longTailLoading = (async () => {
+    try {
+      const res = await fetch(ETF_RETURNS_LONGTAIL_URL, {cache: "no-cache"});
+      if (!res.ok) throw new Error("etfReturnsLongTail.json " + res.status);
+      const data = await res.json();
+      longTailMeta = {
+        total_symbols: data.total_symbols,
+        total_long_tail_universe: data.total_long_tail_universe,
+        generated_at: data.generated_at,
+      };
+      const existingTickers = new Set(ALL_ROWS.map(r => r.ticker));
+      (data.etfs || []).forEach(e => {
+        if (existingTickers.has(e.symbol)) return;
+        ALL_ROWS.push(normalizeLongTailRow(e));
+      });
+      longTailLoaded = true;
+    } catch (err) {
+      console.error("Could not load extended ETF universe:", err);
+    } finally {
+      longTailLoading = null;
+    }
+  })();
+  return longTailLoading;
+}
+
+function triggerLongTailLoad() {
+  if (longTailLoaded) return;
+  ensureLongTailLoaded().then(() => {
+    refreshTableOnly(true);
+  });
+}
+
+function asOfLabel() {
+  if (!GENERATED_AT) return "";
+  return new Date(GENERATED_AT).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZone:'America/New_York'}) + " ET";
+}
+
+function getSearchTerms() {
+  return tickerSearch.trim().toUpperCase().split(/\s+/).filter(Boolean);
+}
+
+function dmaFilterPass(etf, window) {
+  const mode = dmaFilters[window];
+  if (mode === "all") return true;
+  const dma = etf.dma[String(window)];
+  if (dma === null || dma === undefined || etf.price === null || etf.price === undefined) return false;
+  return mode === "above" ? etf.price > dma : etf.price < dma;
+}
+
+function matchesAumBuckets(totalAssets) {
+  if (selectedAumBuckets.size === 0) return true;
+  const isMissing = totalAssets === null || totalAssets === undefined;
+  if (isMissing) return selectedAumBuckets.has("na");
+  return AUM_BUCKETS.some(b => !b.isNA && selectedAumBuckets.has(b.key) && totalAssets >= b.min && totalAssets < b.max);
+}
+
+function getFilteredSortedEtfs() {
+  const searchTerms = getSearchTerms();
+  const filtered = ALL_ROWS
+    .filter(e => !excludedCategories.has(e.category))
+    .filter(e => matchesAumBuckets(e.totalAssets))
+    .filter(e => DMA_WINDOWS.every(w => dmaFilterPass(e, w)))
+    .filter(e => searchTerms.length === 0 || searchTerms.includes(e.ticker.toUpperCase()));
+  const getSortVal = (etf) => {
+    if (sortCol === "price") return etf.price ?? -9999;
+    if (sortCol === "total_assets") return etf.totalAssets ?? -9999;
+    if (sortCol === "expense_ratio") return etf.expenseRatio ?? -9999;
+    if (sortCol === "1D") return getReturn(etf, "1D", "absolute") ?? -9999;
+    if (sortCol === ANNUALIZED_COL_KEY) {
+      return getReturn(etf, ANNUALIZED_BASE_PERIOD, tableReturnType === "dca" ? "dcaXirr" : "cagr") ?? -9999;
+    }
+    return getReturn(etf, sortCol, tableReturnType) ?? -9999;
+  };
+  return [...filtered].sort((a, b) => {
+    const av = getSortVal(a);
+    const bv = getSortVal(b);
+    return sortDir === "desc" ? bv - av : av - bv;
+  });
+}
+
+function headerCell(key, label, extraClass = "") {
+  const active = sortCol === key;
+  const arrow = active ? `<span class="sort-arrow">${sortDir === "desc" ? "▼" : "▲"}</span>` : "";
+  return `<th class="${extraClass} ${active ? "active" : ""}" data-key="${key}">${label}${arrow}</th>`;
+}
+
+// On mobile, the table's own CSS min-width used to be a fixed 600px regardless of how many
+// return columns are actually visible -- with most columns hidden by the filter above, that
+// forced the few remaining columns (Ticker/Price) to stretch across the full 600px, pushing
+// whichever period columns were left on-screen further right than the viewport. Sizing it to
+// the actual visible column count keeps the table only as wide as it needs to be.
+function mobileTableMinWidthPx() {
+  const alwaysVisibleCols = 2; // Ticker, Price -- Type stays hidden on mobile regardless
+  const perColPx = 80;
+  return Math.max(260, (alwaysVisibleCols + visibleMobileCols.size) * perColPx);
+}
+
+function mcls(key) {
+  return visibleMobileCols.has(key) ? "" : "col-mobile-period-hidden";
+}
+
+function renderAllEtfsTable() {
+  const rows = getFilteredSortedEtfs();
+  const visibleRows = rows.slice(0, visibleRowCount);
+  const remaining = rows.length - visibleRows.length;
+  const annLabel = `10Y ${tableReturnType === "dca" ? "XIRR" : "CAGR"}`;
+  const headHtml = `
+    <th class="col-ticker">Ticker</th>
+    <th class="col-type col-mobile-hide">Type</th>
+    ${headerCell("price", "Price")}
+    ${headerCell("total_assets", "AUM", mcls("total_assets"))}
+    ${headerCell("expense_ratio", "ER", mcls("expense_ratio"))}
+    ${headerCell("1D", "1D", mcls("1D"))}
+    ${PERIODS.map(p => headerCell(p, p, mcls(p))).join("")}
+    ${headerCell(ANNUALIZED_COL_KEY, annLabel, mcls(ANNUALIZED_COL_KEY))}
+  `;
+  const bodyHtml = visibleRows.map(etf => {
+    const d1 = getReturn(etf, "1D", "absolute");
+    const annVal = getReturn(etf, ANNUALIZED_BASE_PERIOD, tableReturnType === "dca" ? "dcaXirr" : "cagr");
+    return `
+    <tr data-ticker="${etf.ticker}">
+      <td class="col-ticker" title="${etf.name.replace(/"/g, '&quot;')}">${etf.ticker}${etf.leverage ? `<span class="lev-badge ${etf.direction === 'bull' ? 'bull' : 'bear'}">${etf.leverage}</span>` : ""}</td>
+      <td class="col-type col-mobile-hide">${CATEGORY_LABELS[etf.category] || etf.category}</td>
+      <td>${fmtPrice(etf.price)}</td>
+      <td class="${mcls("total_assets")}">${fmtAum(etf.totalAssets)}</td>
+      <td class="${mcls("expense_ratio")}">${fmtExpenseRatio(etf.expenseRatio)}</td>
+      <td class="${returnColorClass(d1)} ${mcls("1D")}">${fmt(d1)}</td>
+      ${PERIODS.map(p => {
+        const val = getReturn(etf, p, tableReturnType);
+        return `<td class="${returnColorClass(val)} ${mcls(p)}">${fmt(val)}</td>`;
+      }).join("")}
+      <td class="${returnColorClass(annVal)} ${mcls(ANNUALIZED_COL_KEY)}">${fmt(annVal)}</td>
+    </tr>`;
+  }).join("");
+
+  const isMobile = window.matchMedia("(max-width:640px)").matches;
+  const tableStyle = isMobile ? ` style="min-width:${mobileTableMinWidthPx()}px;"` : "";
+  return `
+    <div class="table-scroll">
+      <table class="etf-table"${tableStyle}>
+        <thead><tr>${headHtml}</tr></thead>
+        <tbody>${bodyHtml || `<tr><td colspan="13" style="text-align:center;padding:30px;color:var(--muted);">No ETFs match your filters.</td></tr>`}</tbody>
+      </table>
+    </div>
+    ${remaining > 0
+      ? `<div class="show-more-row"><button class="show-more-btn" id="showMoreBtn">Load ${Math.min(PAGE_SIZE, remaining)} more (${remaining} left) →</button></div>`
+      // The curated ~145 are exhausted, but that's not the whole ETF universe -- without
+      // this, the button just vanishes here, which reads as "that's all of them" to a
+      // first-time visitor. Keep the same button id so the existing click handler (which
+      // already calls triggerLongTailLoad()) wires up with no extra code.
+      : !longTailLoaded
+        ? `<div class="show-more-row"><button class="show-more-btn" id="showMoreBtn">${longTailLoading ? "Loading the full ETF universe…" : "Load 5,600+ more ETFs →"}</button></div>`
+        : ""}`;
+}
+
+function categoryCountLabel() {
+  const rows = getFilteredSortedEtfs();
+  const searchTerms = getSearchTerms();
+  // Leads with "curated" (not just "matching") and puts a concrete number on the rest
+  // of the universe up front -- a first-time visitor who only reads the first clause
+  // otherwise walks away thinking 145ish is the entire site, not just the hand-picked
+  // starting list.
+  const parts = [`Showing ${Math.min(visibleRowCount, rows.length)} of ${rows.length} curated ETFs`];
+  if (longTailLoading) {
+    parts.push("loading the full 5,600+ ETF universe…");
+  } else if (!longTailLoaded) {
+    parts.push("5,600+ more ETFs available — search any ticker or scroll down to load them");
+  } else if (longTailMeta) {
+    parts.push(`${longTailMeta.total_symbols} of ${longTailMeta.total_long_tail_universe} extended ETFs loaded so far (refreshes daily)`);
+  }
+  if (excludedCategories.size > 0 && excludedCategories.size < Object.keys(CATEGORY_LABELS).length) {
+    parts.push(`${excludedCategories.size} categor${excludedCategories.size === 1 ? "y" : "ies"} hidden`);
+  }
+  const activeDma = DMA_WINDOWS.filter(w => dmaFilters[w] !== "all");
+  if (activeDma.length) parts.push(activeDma.map(w => `${dmaFilters[w] === "above" ? "Above" : "Below"} ${w} DMA`).join(", "));
+  if (selectedAumBuckets.size > 0) {
+    parts.push(AUM_BUCKETS.filter(b => selectedAumBuckets.has(b.key)).map(b => b.label).join(", "));
+  }
+  if (searchTerms.length > 0) parts.push(`filtered by: ${searchTerms.join(", ")}`);
+  return `<div class="filter-summary">${parts.join(" · ")}</div>`;
+}
+
+function renderCategoryPills() {
+  const allKeys = Object.keys(CATEGORY_LABELS);
+  const pillsHtml = allKeys.map(key => {
+    const excluded = excludedCategories.has(key);
+    return `<button class="cat-pill ${excluded ? "excluded" : ""}" data-cat="${key}">${excluded ? "✕ " : ""}${CATEGORY_LABELS[key]}</button>`;
+  }).join("");
+  return `
+    <div class="cat-pills" id="catPills">
+      <button class="cat-pill all-btn ${excludedCategories.size === 0 ? "active" : ""}" data-action="all">All</button>
+      <button class="cat-pill none-btn ${excludedCategories.size === allKeys.length ? "active" : ""}" data-action="none">None</button>
+      <div class="cat-pill-divider"></div>
+      ${pillsHtml}
+    </div>`;
+}
+
+function renderDmaFilterRow(window) {
+  const mode = dmaFilters[window];
+  return `
+    <div class="dma-filter-row">
+      <div class="lbl">${window} DMA</div>
+      <div class="dma-toggle" data-window="${window}">
+        <button data-mode="all" class="${mode === 'all' ? 'active' : ''}">All</button>
+        <button data-mode="above" class="${mode === 'above' ? 'active' : ''}">Above</button>
+        <button data-mode="below" class="${mode === 'below' ? 'active' : ''}">Below</button>
+      </div>
+    </div>`;
+}
+
+function renderAllEtfsSection() {
+  return `
+    <div class="card plain">
+      <div class="section-head-row" style="margin-bottom:4px;">
+        <div class="section-title" style="margin-bottom:0;">Filters</div>
+        <button class="show-more-btn" id="clearFiltersBtn">✕ Clear Filters</button>
+      </div>
+      <div class="section-sub">Screen by moving-average position and fund size</div>
+
+      <div class="filter-section">
+        <details class="filter-disclosure" id="dmaDisclosure" ${dmaDisclosureOpen ? "open" : ""}>
+          <summary>
+            <span>Moving Averages</span>
+            <span class="filter-disclosure-chevron"></span>
+          </summary>
+          <div class="filter-disclosure-body">
+            <div class="dma-filter-list">
+              ${DMA_WINDOWS.map(renderDmaFilterRow).join("")}
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="filter-section">
+        <details class="filter-disclosure">
+          <summary>
+            <span>AUM</span>
+            <span class="filter-disclosure-chevron"></span>
+          </summary>
+          <div class="filter-disclosure-body">
+            <div class="filter-pills" id="aumBuckets">
+              ${AUM_BUCKETS.map(b => `<button type="button" class="filter-pill ${selectedAumBuckets.has(b.key) ? 'active' : ''}" data-bucket="${b.key}">${b.label}</button>`).join("")}
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="filter-section">
+        <details class="filter-disclosure">
+          <summary>
+            <span>Category</span>
+            <span class="filter-disclosure-chevron"></span>
+          </summary>
+          <div class="filter-disclosure-body">
+            <div id="catPillsHolder">${renderCategoryPills()}</div>
+          </div>
+        </details>
+      </div>
+      <div style="margin-top:14px;">
+        <input type="text" id="tickerSearchInput" placeholder="Filter, space separated e.g. SPY QQQ SPXL" value="${tickerSearch.replace(/"/g, '&quot;')}">
+      </div>
+
+      <div class="filter-section mobile-col-filter">
+        <details class="filter-disclosure">
+          <summary>
+            <span>Columns (this device only)</span>
+            <span class="filter-disclosure-chevron"></span>
+          </summary>
+          <div class="filter-disclosure-body">
+            <div class="section-sub" style="margin-bottom:8px;">Ticker and Price always show. Pick anything else to display:</div>
+            <div class="filter-disclosure-mini-btns">
+              <button type="button" class="filter-mini-btn" id="periodColsAllBtn">All</button>
+              <button type="button" class="filter-mini-btn" id="periodColsNoneBtn">None</button>
+            </div>
+            <div class="col-checkbox-list" id="periodColumnsHolder">
+              ${MOBILE_COLUMNS.map(c => {
+                const label = c.key === ANNUALIZED_COL_KEY
+                  ? `10Y ${tableReturnType === "dca" ? "XIRR" : "CAGR"}`
+                  : c.label;
+                return `
+                <label class="col-checkbox-item">
+                  <input type="checkbox" data-period-col="${c.key}" ${visibleMobileCols.has(c.key) ? 'checked' : ''}>
+                  <span>${label}</span>
+                </label>`;
+              }).join("")}
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="section-head-row table-toggle-row" style="margin-top:18px;">
+        <div class="section-sub" style="margin-bottom:0;">Compare All US listed ETFs</div>
+        <div class="toggle" id="tableTypeToggle">
+          <button data-type="dca" class="${tableReturnType === 'dca' ? 'active' : ''}">DCA Returns</button>
+          <button data-type="absolute" class="${tableReturnType === 'absolute' ? 'active' : ''}">Lump Sum</button>
+        </div>
+      </div>
+      <div id="filterSummaryHolder">${categoryCountLabel()}</div>
+      <div id="tableHolder" style="margin-top:10px;">${renderAllEtfsTable()}</div>
+      ${GENERATED_AT ? `<div class="asof">As of ${asOfLabel()}</div>` : ""}
+    </div>`;
+}
+
+function jumpSearchMatches() {
+  const q = jumpSearchTerm.trim().toLowerCase();
+  if (!q) return [];
+  return ALL_ROWS
+    .filter(e => e.ticker.toLowerCase().includes(q) || e.name.toLowerCase().includes(q))
+    .sort((a, b) => {
+      const aStarts = a.ticker.toLowerCase().startsWith(q) ? 0 : 1;
+      const bStarts = b.ticker.toLowerCase().startsWith(q) ? 0 : 1;
+      if (aStarts !== bStarts) return aStarts - bStarts;
+      return a.ticker.localeCompare(b.ticker);
+    })
+    .slice(0, 8);
+}
+
+function renderJumpSearchResults() {
+  const holder = document.getElementById("jumpSearchResults");
+  if (!holder) return; // page re-rendered before an async load resolved
+  const matches = jumpSearchMatches();
+  if (!matches.length) { holder.innerHTML = ""; return; }
+  holder.innerHTML = `
+    <div class="search-results">
+      ${matches.map(m => `
+        <div class="search-result-row" data-ticker="${m.ticker}">
+          <span class="tk">${m.ticker}</span>
+          <span class="nm">${m.name}</span>
+        </div>`).join("")}
+    </div>`;
+  holder.querySelectorAll(".search-result-row").forEach(row => {
+    row.addEventListener("mousedown", () => {
+      window.location.href = `/finance/etf.html?ticker=${row.dataset.ticker}`;
+    });
+  });
+}
+
+function renderJumpSearch() {
+  return `
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="jumpSearchInput" placeholder="Search any ETF..." value="${jumpSearchTerm.replace(/"/g, '&quot;')}" autocomplete="off">
+      <div id="jumpSearchResults"></div>
+    </div>`;
+}
+
+function wireJumpSearch() {
+  const input = document.getElementById("jumpSearchInput");
+  if (!input) return;
+  input.addEventListener("input", e => {
+    jumpSearchTerm = e.target.value;
+    renderJumpSearchResults();
+    if (!longTailLoaded) ensureLongTailLoaded().then(() => renderJumpSearchResults());
+  });
+  input.addEventListener("focus", () => {
+    if (!longTailLoaded) ensureLongTailLoaded().then(() => renderJumpSearchResults());
+  });
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const matches = jumpSearchMatches();
+      if (matches.length) window.location.href = `/finance/etf.html?ticker=${matches[0].ticker}`;
+    } else if (e.key === "Escape") {
+      jumpSearchTerm = "";
+      input.value = "";
+      renderJumpSearchResults();
+    }
+  });
+  input.addEventListener("blur", () => {
+    setTimeout(() => { const r = document.getElementById("jumpSearchResults"); if (r) r.innerHTML = ""; }, 150);
+  });
+}
+
+function render() {
+  const scrollY = window.scrollY;
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    ${renderJumpSearch()}
+
+    <div style="margin-top:22px;">${renderAllEtfsSection()}</div>
+
+    <div id="fvBottomSlot" style="margin-top:22px;"></div>
+
+    <div class="card plain">
+      <div class="section-title"><span class="bar"></span>⚠️ Disclaimer</div>
+      <p class="disclaimer" style="margin-top:10px;">
+        <strong>Lumpsum returns</strong> assume a single investment made at the start of the period and held to today.
+        <strong>DCA returns</strong> assume equal periodic investments spread evenly across the period, a more realistic proxy for regular investing.
+        The <strong>10Y Ann.</strong> column is a separate annualized figure alongside the plain 10Y total return -- Lumpsum shows <strong>CAGR</strong> (compound annual growth rate) and DCA shows <strong>XIRR</strong> (the annualized return on the periodic contributions, accounting for when each one was made), so the two are directly comparable; every other period (1M/3M/YTD/1Y/5Y) shows simple total return only.
+        All data is for educational use only and is not investment advice. Returns may exclude dividends or fees.
+        Past performance is not indicative of future results — consult a financial advisor before investing.
+      </p>
+    </div>
+
+    <div class="footer">
+      Market data may be delayed and is provided for educational purposes only.<br>
+      <div style="margin-top:10px;">
+        <a href="/finance/terms-of-use.html">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a>
+      </div>
+      © 2026 Cortexa. All rights reserved. <a href="/" style="color:inherit;text-decoration:underline">Cortexa</a> · <a href="/finance.html" style="color:inherit;text-decoration:underline">Cortexa Finance</a>.
+    </div>
+  `;
+
+  attachHandlers();
+  if (window.placeFvBottom) window.placeFvBottom();  // featured video after the list (built once, re-slotted)
+  window.scrollTo(0, scrollY);
+}
+
+function attachHandlers() {
+  wireJumpSearch();
+  document.getElementById("tableTypeToggle").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-type]");
+    if (!btn) return;
+    tableReturnType = btn.dataset.type;
+    render();
+  });
+
+  const searchInput = document.getElementById("tickerSearchInput");
+  searchInput.addEventListener("input", e => {
+    tickerSearch = e.target.value;
+    visibleRowCount = PAGE_SIZE;
+    triggerLongTailLoad();
+    refreshTableOnly();
+  });
+  searchInput.addEventListener("focus", () => triggerLongTailLoad());
+
+  document.querySelectorAll(".dma-toggle").forEach(group => {
+    group.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-mode]");
+      if (!btn) return;
+      dmaFilters[group.dataset.window] = btn.dataset.mode;
+      visibleRowCount = PAGE_SIZE;
+      triggerLongTailLoad();
+      render();
+    });
+  });
+
+  document.getElementById("aumBuckets").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-bucket]");
+    if (!btn) return;
+    const active = !btn.classList.contains("active");
+    btn.classList.toggle("active", active);
+    if (active) selectedAumBuckets.add(btn.dataset.bucket);
+    else selectedAumBuckets.delete(btn.dataset.bucket);
+    visibleRowCount = PAGE_SIZE;
+    triggerLongTailLoad();
+    refreshTableOnly(true);
+  });
+
+  document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+    dmaFilters = {20: "all", 50: "all", 100: "all", 200: "all"};
+    selectedAumBuckets = new Set();
+    visibleRowCount = PAGE_SIZE;
+    render();
+  });
+
+  document.getElementById("periodColumnsHolder").addEventListener("change", e => {
+    const cb = e.target.closest("input[data-period-col]");
+    if (!cb) return;
+    if (cb.checked) visibleMobileCols.add(cb.dataset.periodCol);
+    else visibleMobileCols.delete(cb.dataset.periodCol);
+    try { localStorage.setItem(MOBILE_COLS_STORAGE_KEY, JSON.stringify([...visibleMobileCols])); } catch (err) { /* ignore */ }
+    refreshTableOnly();
+  });
+
+  function setAllMobileCols(on) {
+    visibleMobileCols = on ? new Set(MOBILE_COLUMN_KEYS) : new Set();
+    document.querySelectorAll('#periodColumnsHolder input[data-period-col]').forEach(cb => {
+      cb.checked = on;
+    });
+    try { localStorage.setItem(MOBILE_COLS_STORAGE_KEY, JSON.stringify([...visibleMobileCols])); } catch (err) { /* ignore */ }
+    refreshTableOnly();
+  }
+  document.getElementById("periodColsAllBtn").addEventListener("click", () => setAllMobileCols(true));
+  document.getElementById("periodColsNoneBtn").addEventListener("click", () => setAllMobileCols(false));
+
+  document.getElementById("dmaDisclosure").addEventListener("toggle", e => { dmaDisclosureOpen = e.target.open; });
+
+  attachCategoryPillHandlers();
+  attachSortHandlers();
+}
+
+function attachCategoryPillHandlers() {
+  document.getElementById("catPills").addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    if (btn.dataset.action === "all") {
+      excludedCategories = new Set();
+    } else if (btn.dataset.action === "none") {
+      excludedCategories = new Set(Object.keys(CATEGORY_LABELS));
+    } else if (btn.dataset.cat) {
+      const key = btn.dataset.cat;
+      if (excludedCategories.has(key)) excludedCategories.delete(key);
+      else excludedCategories.add(key);
+    }
+    visibleRowCount = PAGE_SIZE;
+    triggerLongTailLoad();
+    refreshTableOnly(true);
+  });
+}
+
+function refreshTableOnly(refreshPills) {
+  document.getElementById("tableHolder").innerHTML = renderAllEtfsTable();
+  document.getElementById("filterSummaryHolder").innerHTML = categoryCountLabel();
+  if (refreshPills) {
+    document.getElementById("catPillsHolder").innerHTML = renderCategoryPills();
+    attachCategoryPillHandlers();
+  }
+  attachSortHandlers();
+}
+
+function attachSortHandlers() {
+  document.querySelectorAll("table.etf-table thead th[data-key]").forEach(th => {
+    th.addEventListener("click", () => {
+      const key = th.dataset.key;
+      if (sortCol === key) {
+        sortDir = sortDir === "desc" ? "asc" : "desc";
+      } else {
+        sortCol = key;
+        sortDir = "desc";
+      }
+      // Sorting should reflect the full ~5,650-ETF universe, not just whatever's
+      // loaded so far -- otherwise "top 1Y" etc. would silently only rank the 146
+      // curated ETFs until the user happened to search/filter/load-more first.
+      triggerLongTailLoad();
+      refreshTableOnly();
+    });
+  });
+  document.querySelectorAll("table.etf-table tbody tr[data-ticker]").forEach(tr => {
+    tr.addEventListener("click", () => {
+      window.location.href = `/finance/etf.html?ticker=${tr.dataset.ticker}`;
+    });
+  });
+  const showMoreBtn = document.getElementById("showMoreBtn");
+  if (showMoreBtn) {
+    showMoreBtn.addEventListener("click", () => {
+      visibleRowCount += PAGE_SIZE;
+      triggerLongTailLoad();
+      refreshTableOnly();
+    });
+  }
+}
+
+function setupScrollTop() {
+  const btn = document.getElementById("scrollTopBtn");
+  window.addEventListener("scroll", () => {
+    btn.classList.toggle("visible", window.scrollY > 400);
+  });
+  btn.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
+}
+
+setupScrollTop();
+loadData();
+</script>
+<script src="/finance/finance-nav.js" defer></script>
+</body>
+</html>

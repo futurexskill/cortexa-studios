@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/finance/no-leverage.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Stock Screener — Price, DMA &amp; Multi-Year Returns | Cortexa Finance</title>
+<meta name="description" content="Screen every US-listed common stock by 20/50/100/200-day moving average position, market cap, and multi-year lump-sum returns — a full filterable, sortable, searchable table.">
+<meta name="keywords" content="stock screener, moving average screener, above 200 day moving average, stock returns, market cap filter, stock comparison, stock dashboard">
+<meta name="author" content="Cortexa Finance">
+<meta name="theme-color" content="#05070d">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cortexa.media/finance/stocks.html">
+
+<meta name="application-name" content="Cortexa Finance">
+<meta name="apple-mobile-web-app-title" content="Cortexa Finance">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="msapplication-TileImage" content="/icons/icon-192.png">
+<meta name="msapplication-TileColor" content="#109648">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cortexa Finance">
+<meta property="og:title" content="Stock Screener — Price, DMA & Multi-Year Returns">
+<meta property="og:description" content="Screen every US-listed common stock by moving average position, market cap, and multi-year returns.">
+<meta property="og:url" content="https://cortexa.media/finance/stocks.html">
+<meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
+<meta property="og:image:width" content="200">
+<meta property="og:image:height" content="200">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stock Screener — Price, DMA & Multi-Year Returns">
+<meta name="twitter:description" content="Screen every US-listed common stock by moving average position, market cap, and multi-year returns.">
+<meta name="twitter:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
+
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Cortexa Finance — Stock Screener Dataset",
+  "description": "Price, moving averages (20/50/100/200-day), 52-week range, market cap, forward P/E, and multi-year lump-sum returns for every US-listed common stock, refreshed hourly during market hours.",
+  "url": "https://cortexa.media/finance/stocks.html",
+  "creator": { "@type": "Organization", "name": "Cortexa Finance", "url": "https://cortexa.media/finance.html" },
+  "temporalCoverage": "2016/..",
+  "variableMeasured": ["20 Day Moving Average", "50 Day Moving Average", "100 Day Moving Average", "200 Day Moving Average", "52 Week High", "52 Week Low", "Market Cap", "Forward P/E", "1Y Return", "5Y Return", "10Y Return"],
+  "keywords": ["stock screener", "moving average", "market cap", "stock returns", "stock comparison"],
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E60LZQXRPR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E60LZQXRPR');
+</script>
+
+<style>
+  :root{
+    --bg:#05070d;
+    --card:#0e1526;
+    --card-2:#0f2620;
+    --border:rgba(120,160,255,0.14);
+    --green:#1fc77a;
+    --red:#ff5470;
+    --amber:#ffb547;
+    --ink:#eef3ff;
+    --muted:#8b97b3;
+    --idx:#38bdf8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding:20px 14px 60px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;}
+  #app{overflow-anchor:none;}
+  .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;flex-wrap:nowrap;}
+  .brand .tri{
+    width:0;height:0;flex-shrink:0;
+    border-left:11px solid transparent;
+    border-right:11px solid transparent;
+    border-bottom:19px solid var(--green);
+  }
+  .brand h1{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(18px,6.4vw,30px);
+    color:var(--green);
+    margin:0;
+    letter-spacing:0.3px;
+    text-align:center;
+    white-space:nowrap;
+  }
+  a.brand-link{text-decoration:none;}
+  h2.title{
+    font-family:'Archivo Black',sans-serif;
+    text-align:center;
+    font-size:clamp(18px,4.8vw,24px);
+    margin:14px 0 6px;
+  }
+  .subdate{text-align:center;color:var(--muted);font-size:15px;font-weight:500;margin-bottom:22px;}
+
+  .search-wrap{position:relative;max-width:320px;margin:16px auto 0;}
+  input[type="text"].search-input{
+    width:100%;padding:10px 14px 10px 42px;border-radius:20px;border:1px solid var(--border);
+    font-size:14px;outline:none;background:var(--surface);color:var(--ink);font-family:inherit;
+  }
+  input[type="text"].search-input:focus{border-color:var(--green);}
+  .search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:14px;line-height:1;color:var(--muted);pointer-events:none;}
+  .search-results{
+    position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:30;overflow:hidden;max-height:280px;overflow-y:auto;
+  }
+  .search-result-row{
+    padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;
+    align-items:center;justify-content:space-between;gap:10px;
+  }
+  .search-result-row:last-child{border-bottom:none;}
+  .search-result-row:hover{background:var(--card);}
+  .search-result-row .tk{font-weight:800;font-size:13px;color:var(--ink);flex-shrink:0;}
+  .search-result-row .nm{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  .show-more-row{text-align:center;margin-top:14px;}
+  .show-more-btn{
+    font-family:inherit;font-size:13px;font-weight:700;color:var(--green);background:none;
+    border:1px solid var(--border);border-radius:10px;padding:9px 18px;cursor:pointer;transition:all .12s ease;
+  }
+  .show-more-btn:hover{border-color:var(--green);background:var(--card-2);}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:20px;}
+  .card.plain{background:var(--surface);}
+  .section-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:800;font-size:16px;margin-bottom:4px;}
+  .section-title .bar{width:4px;height:16px;border-radius:2px;background:var(--green);align-self:center;}
+  .section-sub{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:14px;}
+  .section-head-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;}
+
+  input[type="text"]{
+    font-family:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);
+    background:var(--surface);color:var(--ink);outline:none;width:100%;
+  }
+  input[type="text"]:focus{border-color:var(--green);}
+
+  .green{color:var(--green);}
+  .red{color:var(--red);}
+  .amber{color:var(--amber);}
+  .muted-cell{color:var(--muted);}
+  .score-pill{display:inline-block;min-width:30px;text-align:center;padding:2px 8px;border-radius:20px;font-weight:800;font-size:12.5px;}
+  .score-pill.green{background:rgba(16,150,72,0.12);}
+  .score-pill.amber{background:rgba(191,121,10,0.12);}
+  .score-pill.red{background:rgba(211,47,47,0.12);}
+  .score-pill.muted-cell{background:var(--card);}
+
+  /* Filters */
+  .filter-section{margin-bottom:10px;}
+  .filter-section:last-child{margin-bottom:0;}
+
+  .dma-filter-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;}
+  @media (min-width:640px){.dma-filter-list{grid-template-columns:repeat(4,1fr);}}
+  .dma-filter-row{display:flex;flex-direction:column;gap:6px;}
+  .dma-filter-row .lbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;}
+  .dma-toggle{display:flex;background:var(--card);border-radius:8px;padding:2px;gap:2px;width:100%;}
+  .dma-toggle button{
+    flex:1;border:none;background:transparent;padding:6px 4px;border-radius:6px;font-size:11px;font-weight:700;
+    cursor:pointer;color:var(--muted);font-family:inherit;transition:all .12s ease;white-space:nowrap;
+  }
+  .dma-toggle button.active[data-mode="above"]{background:var(--green);color:#05070d;}
+  .dma-toggle button.active[data-mode="below"]{background:var(--red);color:#05070d;}
+  .dma-toggle button.active[data-mode="all"]{background:var(--ink);color:#05070d;}
+
+  /* Disclosure summary is styled as an obvious clickable row (background + border +
+     bold label + "Show/Hide" hint), not just a plain text label with a small chevron
+     users could easily miss was interactive at all. */
+  .filter-disclosure{border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .filter-disclosure summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 14px;font-size:13px;font-weight:800;color:var(--ink);background:var(--card);
+    transition:background .12s ease;
+  }
+  .filter-disclosure summary:hover{background:var(--card-2);}
+  .filter-disclosure summary::-webkit-details-marker{display:none;}
+  .filter-disclosure[open] summary{border-bottom:1px solid var(--border);}
+  .filter-disclosure-chevron{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s ease;flex-shrink:0;}
+  .filter-disclosure[open] .filter-disclosure-chevron{transform:rotate(-135deg);}
+  .filter-disclosure-body{padding:14px;background:var(--surface);}
+  .filter-disclosure-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--idx);color:#05070d;font-size:9.5px;font-weight:800;}
+  .filter-disclosure-mini-btns{display:flex;gap:6px;margin-bottom:10px;}
+  .filter-mini-btn{
+    font-family:inherit;font-size:10.5px;font-weight:700;color:var(--green);background:none;
+    border:1px solid var(--border);border-radius:6px;padding:3px 9px;cursor:pointer;transition:all .12s ease;
+  }
+  .filter-mini-btn:hover{border-color:var(--green);background:var(--card-2);}
+
+  .filter-pills{display:flex;flex-wrap:wrap;gap:6px;}
+  .col-checkbox-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;}
+  @media (min-width:520px){.col-checkbox-list{grid-template-columns:repeat(3,1fr);}}
+  .col-checkbox-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;user-select:none;}
+  .col-checkbox-item input[type="checkbox"]{width:16px;height:16px;accent-color:var(--idx);cursor:pointer;flex-shrink:0;}
+  .filter-pill{
+    display:inline-flex;align-items:center;padding:6px 12px;border-radius:20px;border:1px solid var(--border);
+    background:var(--surface);font-size:11.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:all .12s ease;
+    font-family:inherit;white-space:nowrap;
+  }
+  .filter-pill:hover{border-color:var(--idx);}
+  .filter-pill.active{background:var(--idx);border-color:var(--idx);color:#05070d;}
+
+  /* Sector pills */
+  .cat-pills{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:8px;}
+  .cat-pill{
+    padding:4px 9px;border-radius:20px;border:1px solid var(--border);font-size:10px;font-weight:700;
+    cursor:pointer;background:var(--surface);color:var(--ink);transition:all .12s ease;font-family:inherit;white-space:nowrap;
+  }
+  .cat-pill.excluded{color:#b8bec7;background:var(--card);text-decoration:line-through;border-color:var(--border);}
+  .cat-pill.all-btn.active{border-color:var(--green);background:var(--green);color:#05070d;}
+  .cat-pill.none-btn.active{border-color:var(--red);background:var(--red);color:#05070d;}
+  .cat-pill-divider{width:1px;height:18px;background:var(--border);margin:0 2px;}
+  .filter-summary{font-size:11px;color:var(--muted);}
+
+  /* Stock table */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table.stock-table{width:100%;border-collapse:collapse;background:var(--surface);font-size:12.5px;min-width:820px;}
+  table.stock-table thead tr{border-bottom:2px solid var(--border);}
+  table.stock-table thead th{
+    text-align:center;padding:8px 10px;font-weight:700;color:var(--muted);font-size:11px;
+    cursor:pointer;user-select:none;white-space:nowrap;
+  }
+  table.stock-table thead th.col-name{text-align:left;}
+  table.stock-table thead th.active{color:var(--green);}
+  table.stock-table tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s ease;}
+  table.stock-table tbody tr:hover{background:var(--card);}
+  table.stock-table tbody td{padding:8px 10px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.col-ticker{font-weight:800;color:var(--ink);}
+  td.col-name{text-align:left;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;}
+  td.col-sector{text-align:left;color:var(--muted);font-size:10.5px;}
+  .sort-arrow{font-size:9px;margin-left:2px;}
+
+  .mobile-col-filter{display:none;}
+  @media (max-width:640px){
+    .col-mobile-hide{display:none;}
+    .col-mobile-period-hidden{display:none;}
+    .mobile-col-filter{display:block;margin-bottom:14px;}
+    table.stock-table{font-size:14.5px;}
+    table.stock-table thead th{font-size:12.5px;}
+
+    .section-title{font-size:17px;}
+    .section-sub{font-size:12.5px;}
+    .subdate{font-size:16px;}
+    .filter-summary{font-size:12.5px;}
+    .cat-pill{font-size:12.5px;padding:5px 12px;}
+    input[type="text"]{font-size:16px;}
+  }
+
+  .asof{font-size:12px;color:var(--muted);margin-top:14px;text-align:right;}
+  .disclaimer{color:var(--muted);font-size:13px;line-height:1.6;}
+  .disclaimer strong{color:var(--ink);}
+
+  .footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin-top:26px;padding-top:18px;border-top:1px solid var(--border);}
+  .footer a{color:var(--muted);text-decoration:underline;}
+  .state{text-align:center;color:var(--muted);padding:60px 20px;font-size:15px;}
+
+  .scroll-top-btn{
+    position:fixed;bottom:22px;right:18px;width:46px;height:46px;border-radius:50%;
+    background:var(--green);color:#05070d;border:none;box-shadow:0 4px 14px rgba(0,0,0,0.25);
+    cursor:pointer;display:none;align-items:center;justify-content:center;font-size:20px;
+    z-index:1000;transition:opacity .2s ease,transform .12s ease;
+  }
+  .scroll-top-btn.visible{display:flex;}
+  .scroll-top-btn:active{transform:scale(0.92);}
+  .hamburger-btn{
+    position:fixed;top:16px;right:14px;z-index:60;width:40px;height:40px;
+    border-radius:10px;background:var(--surface);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:box-shadow .12s ease;
+  }
+  .hamburger-btn:hover{box-shadow:0 4px 14px rgba(0,0,0,0.14);}
+  .hamburger-btn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:1px;transition:transform .15s ease, opacity .15s ease;}
+  .hamburger-btn.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .hamburger-btn.open span:nth-child(2){opacity:0;}
+  .hamburger-btn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+  .mobile-nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:55;}
+  .mobile-nav-overlay.open{display:block;}
+
+  .mobile-nav{
+    display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:240px;
+    background:var(--surface);box-shadow:-2px 0 20px rgba(0,0,0,0.15);z-index:56;
+    transform:translateX(100%);transition:transform .2s ease;padding:70px 20px 20px;
+  }
+  .mobile-nav.open{transform:translateX(0);}
+  .mobile-nav a{
+    display:block;padding:12px 10px;font-size:16px;font-weight:700;color:var(--ink);
+    text-decoration:none;border-radius:8px;margin-bottom:2px;
+  }
+  .mobile-nav a:hover{background:var(--card);}
+  .mobile-nav a.active{background:var(--card-2);color:var(--green);}
+  .mobile-nav a.ai-link{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#ffffff;}
+  .mobile-nav a.ai-link.active{background:linear-gradient(135deg,#6d28d9,#4338ca);color:#ffffff;}
+
+  /* ---- Featured video (Wall Street Mindset) ---- */
+  .fv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:center;
+      max-width:980px;margin:18px auto 6px;padding:14px;border:1px solid var(--border);border-radius:18px;
+      background:linear-gradient(135deg,#0b1120 0%,var(--card-2) 100%);box-shadow:0 8px 28px rgba(16,150,72,0.08);}
+  .fv-media{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;
+      border-radius:12px;overflow:hidden;background:#0b1222;box-shadow:0 6px 18px rgba(0,0,0,0.18);}
+  .fv-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease,filter .35s ease;}
+  .fv-media:hover img,.fv-media:focus-visible img{transform:scale(1.03);filter:brightness(0.92);}
+  .fv-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .fv-play{position:absolute;left:14px;bottom:14px;width:64px;height:44px;border-radius:12px;
+      background:rgba(220,0,0,0.92);display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 20px rgba(0,0,0,0.35);transition:transform .2s ease,background .2s ease;}
+  .fv-media:hover .fv-play{transform:scale(1.08);background:#e00;}
+  .fv-play::after{content:"";margin-left:5px;border-left:18px solid rgba(120,160,255,0.14);border-top:11px solid transparent;border-bottom:11px solid transparent;}
+  .fv-kicker{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.6px;
+      text-transform:uppercase;color:var(--green);}
+  .fv-kicker .dot{width:8px;height:8px;border-radius:50%;background:#e00;box-shadow:0 0 0 4px rgba(224,0,0,0.12);}
+  .fv-title{font-family:'Archivo Black',sans-serif;font-size:clamp(18px,2.1vw,23px);line-height:1.22;margin:8px 0 8px;color:var(--ink);}
+  .fv-desc{margin:0 0 12px;color:var(--muted);font-size:14.5px;line-height:1.5;}
+  .fv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .fv-chip{display:inline-flex;align-items:baseline;gap:6px;padding:7px 11px;border-radius:999px;text-decoration:none;
+      border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:800;font-size:13.5px;transition:border-color .15s,transform .15s;}
+  .fv-chip:hover{border-color:var(--green);transform:translateY(-1px);}
+  .fv-chip .lev{font-size:11px;font-weight:800;color:#b9a3ff;}
+  .fv-chip .ret{font-size:12px;font-weight:700;}
+  .fv-chip .ret.up{color:var(--green);} .fv-chip .ret.down{color:var(--red);}
+  .fv-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .fv-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:10px;padding:10px 16px;
+      background:var(--green);color:#05070d;font:800 14px 'Inter',sans-serif;}
+  .fv-btn:hover{filter:brightness(1.07);}
+  .fv-link{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:2px solid rgba(16,150,72,0.35);padding-bottom:1px;}
+  .fv-link:hover{border-bottom-color:var(--green);}
+  .fv-note{font-size:11.5px;color:var(--muted);margin-top:10px;}
+  @media (max-width:760px){
+    .fv{grid-template-columns:1fr;gap:12px;padding:10px;border-radius:16px;margin-top:14px;}
+    .fv-body{padding:2px 4px 6px;}
+    .fv-title{font-size:18px;}
+    .fv-desc{font-size:14px;}
+    .fv-btn{flex:1;justify-content:center;}
+    .fv-play{width:54px;height:38px;left:10px;bottom:10px;}
+  }
+  .fv-wrap{max-width:1180px;margin:0 auto;}
+  .top-nav{display:none;}
+  @media (min-width:900px){
+    .hamburger-btn, .mobile-nav-overlay, .mobile-nav{display:none !important;}
+    body{padding-top:0 !important;}
+    .brand-link, .brand{display:none;}
+    .top-nav{
+      display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+      position:sticky;top:0;z-index:60;height:56px;padding:0 24px;
+      background:var(--surface);border-bottom:1px solid var(--border);
+      box-shadow:0 1px 6px rgba(0,0,0,0.04);
+    }
+    .top-nav-brand{
+      justify-self:start;display:inline-flex;align-items:center;gap:8px;
+      font-family:'Archivo Black',sans-serif;font-size:16px;color:var(--green);
+      text-decoration:none;letter-spacing:0.3px;white-space:nowrap;
+    }
+    .top-nav-brand .tri{
+      width:0;height:0;flex-shrink:0;
+      border-left:7px solid transparent;border-right:7px solid transparent;
+      border-bottom:12px solid var(--green);
+    }
+    .top-nav-links{grid-column:2;display:flex;gap:4px;}
+    .top-nav-links a{
+      display:inline-flex;align-items:center;padding:9px 18px;border-radius:10px;
+      font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:none;
+      transition:background .12s ease,color .12s ease;
+    }
+    .top-nav-links a:hover{background:var(--card);}
+    .top-nav-links a.active{background:var(--green);color:#05070d;}
+    .top-nav-links a.ai-link{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#ffffff;box-shadow:0 1px 6px rgba(124,58,237,0.35);}
+    .top-nav-links a.ai-link:hover{background:linear-gradient(135deg,#6d28d9,#4338ca);color:#ffffff;}
+    .top-nav-links a.ai-link.active{background:linear-gradient(135deg,#6d28d9,#4338ca);color:#ffffff;}
+  }
+
+</style>
+<link rel="stylesheet" href="/finance/cortex-theme.css">
+<link rel="stylesheet" href="/finance/cortex-header.css">
+</head>
+<body>
+<nav class="top-nav" id="topNav">
+  <a href="/" class="top-nav-brand"><span class="tri"></span>CORTEXA FINANCE</a>
+  <div class="top-nav-links">
+    <a href="/finance.html" data-path="/finance.html">Dashboard</a>
+    <a href="/finance/etf-returns.html" data-path="/finance/etf-returns.html">ETF Returns</a>
+    <a href="/finance/stocks.html" data-path="/finance/stocks.html">Stock Screener</a>
+    <a href="/finance/popular-stocks.html" data-path="/finance/popular-stocks.html">Popular Stocks</a>
+    <a href="/finance.html" data-path="/finance.html" class="ai-link">Insights</a>
+    <a href="/finance.html" data-path="/finance.html">Alpha 10</a>
+  </div>
+</nav>
+<button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="/" data-path="/">Home</a>
+  <a href="/finance.html" data-path="/finance.html">Dashboard</a>
+  <a href="/finance/etf-returns.html" data-path="/finance/etf-returns.html">ETF Returns</a>
+  <a href="/finance/stocks.html" data-path="/finance/stocks.html">Stock Screener</a>
+  <a href="/finance/popular-stocks.html" data-path="/finance/popular-stocks.html">Popular Stocks</a>
+  <a href="/finance.html" data-path="/finance.html" class="ai-link">Insights</a>
+  <a href="/finance.html" data-path="/finance.html">Alpha 10</a>
+</nav>
+<script>
+(function(){
+  const btn = document.getElementById('hamburgerBtn');
+  const overlay = document.getElementById('mobileNavOverlay');
+  const nav = document.getElementById('mobileNav');
+  function toggle(open){
+    btn.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    nav.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', () => toggle(!nav.classList.contains('open')));
+  overlay.addEventListener('click', () => toggle(false));
+  nav.querySelectorAll('a').forEach(a => {
+    if (a.getAttribute('data-path') === window.location.pathname) a.classList.add('active');
+    a.addEventListener('click', () => toggle(false));
+  });
+  document.querySelectorAll('.top-nav-links a').forEach(a => {
+    if (a.getAttribute('data-path') === window.location.pathname) a.classList.add('active');
+  });
+})();
+</script>
+
+<div class="fv-wrap">
+  <section class="fv" aria-label="Featured video">
+    <button class="fv-media" id="fvMedia" type="button" aria-label="Play video: S&amp;P 500 Breaks Its 200-Day Average. Is a Bear Market Next?">
+      <img src="https://i.ytimg.com/vi/fEA9BKPRuyI/maxresdefault.jpg"
+           onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/fEA9BKPRuyI/hqdefault.jpg'"
+           alt="Video thumbnail: S&amp;P 500 Breaks Its 200-Day Average. Is a Bear Market Next?" width="1280" height="720" decoding="async">
+      <span class="fv-play" aria-hidden="true"></span>
+    </button>
+    <div class="fv-body">
+      <div class="fv-kicker"><span class="dot"></span>Featured video · Wall Street Mindset</div>
+      <h3 class="fv-title">S&amp;P 500 Breaks Its 200-Day Average. Is a Bear Market Next?</h3>
+      <p class="fv-desc">The S&amp;P 500 fell 2% and closed below its 200-day average. Since 1950, 23 of the 28 breaks like this never became a bear market. What happened every time.</p>
+      <div class="fv-chips">
+        <a class="fv-chip" href="/finance/etf.html?ticker=SPY">SPY <span class="lev">S&amp;P 500</span></a>
+        <a class="fv-chip" href="/finance/etf.html?ticker=QQQ">QQQ <span class="lev">Nasdaq-100</span></a>
+      </div>
+      <div class="fv-actions">
+        <button class="fv-btn" id="fvPlayBtn" type="button">&#9654; Play video</button>
+        <a class="fv-link" href="https://youtu.be/fEA9BKPRuyI" target="_blank" rel="noopener">Watch on YouTube &#8599;</a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var media = document.getElementById('fvMedia');
+  function play(){
+    if (media.querySelector('iframe')) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/fEA9BKPRuyI?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = 'S&P 500 Breaks Its 200-Day Average. Is a Bear Market Next?';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    media.innerHTML = '';
+    media.appendChild(f);
+    media.style.cursor = 'default';
+    if (window.gtag) gtag('event', 'featured_video_play', {video_id: 'fEA9BKPRuyI', page: 'stocks'});
+  }
+  media.addEventListener('click', play);
+  document.getElementById('fvPlayBtn').addEventListener('click', function(){ play(); media.scrollIntoView({behavior:'smooth', block:'center'}); });
+})();
+</script>
+
+<div class="wrap" id="app">
+  <div class="state">Loading stock data…</div>
+</div>
+<button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+
+<script>
+const STOCK_METRICS_URL = "/stocks/stockMetrics.json";
+// Secondary dual-class share tickers -- excluded so a single company doesn't take two
+// rows for what's economically the same stock (GOOGL/GOOG are both Alphabet, BRK.A/BRK.B
+// both Berkshire). Keeps the more commonly-traded/referenced class of each pair.
+const DUPLICATE_SHARE_CLASS_EXCLUDE = new Set(["GOOG", "BRK.A"]);
+// A small hand-picked list of top-market-cap / popular stocks refreshed every 15 min
+// during market hours (vs. hourly for the full universe). Fetched separately and
+// overlaid onto the main data below by symbol -- best-effort: if it fails to load,
+// the page still works fine with just the hourly data.
+const PRIORITY_STOCK_METRICS_URL = "/stocks/priorityStockMetrics.json";
+const PERIODS = ["1W","1M","3M","YTD","1Y","5Y","10Y"];
+// Every column here is togglable via the mobile-only "Columns" filter -- Ticker (and Name/
+// Sector, which stay permanently hidden on mobile) are the only ones that aren't. Defaults
+// match the table's original mobile appearance exactly: Price/Mkt Cap/1D..10Y were always
+// shown, Volume/Fwd P/E were always hidden -- so a first-time visitor sees no change at all.
+// Ticker and Price are always shown on mobile -- everything below is optional and
+// picked via the "Columns" dropdown.
+const MOBILE_COLUMNS = [
+  {key: "healthScore", label: "Score", defaultOn: true},
+  {key: "market_cap", label: "Mkt Cap", defaultOn: true},
+  {key: "volume", label: "Volume", defaultOn: false},
+  {key: "forward_pe", label: "Fwd P/E", defaultOn: false},
+  {key: "1D", label: "1D", defaultOn: true},
+  ...PERIODS.map(p => ({key: p, label: p, defaultOn: true})),
+];
+const MOBILE_COLUMN_KEYS = MOBILE_COLUMNS.map(c => c.key);
+const DMA_WINDOWS = [20, 50, 100, 200];
+const SECTOR_LABELS = [
+  "Technology","Communication Services","Consumer Discretionary","Consumer Staples",
+  "Financials","Health Care","Industrials","Energy","Materials","Real Estate","Utilities","Others",
+];
+// Shortened for the pill button text only -- filtering/data matching still uses the
+// full SECTOR_LABELS value (which must match the sector strings stockMetrics.json
+// actually uses), this is purely cosmetic.
+const SECTOR_DISPLAY_LABELS = {"Communication Services": "Comm Services"};
+const MCAP_BUCKETS = [
+  {key: "mega",  label: "Mega ≥ $200B",       min: 200e9, max: Infinity},
+  {key: "large", label: "Large $10B–$200B",   min: 10e9,  max: 200e9},
+  {key: "mid",   label: "Mid $2B–$10B",       min: 2e9,   max: 10e9},
+  {key: "small", label: "Small $300M–$2B",    min: 300e6, max: 2e9},
+  {key: "micro", label: "Micro < $300M",      min: 0,     max: 300e6},
+];
+
+let ALL_ROWS = [];
+let GENERATED_AT = null;
+
+let excludedSectors = new Set();
+let dmaFilters = {20: "all", 50: "all", 100: "all", 200: "all"};
+let selectedMcapBuckets = new Set(); // empty = no market cap filter
+let sortCol = "market_cap";
+let sortDir = "desc";
+let tickerSearch = "";
+// Their own click handlers trigger a full render() (unlike Market Cap/Columns, which
+// only refresh the table) -- without tracking open state explicitly, these two
+// disclosures would visibly snap shut after every single filter click.
+let dmaDisclosureOpen = false;
+let sectorDisclosureOpen = false;
+const PAGE_SIZE = 50;
+let visibleRowCount = PAGE_SIZE;
+
+// Mobile-only: which columns to show (desktop always shows all of them -- this only ever
+// affects the .col-mobile-period-hidden CSS rule, which is nested inside the same
+// max-width:640px media query as the existing .col-mobile-hide columns).
+const MOBILE_COLS_STORAGE_KEY = "stockScreenerMobileColsV2";
+let visibleMobileCols = new Set(MOBILE_COLUMNS.filter(c => c.defaultOn).map(c => c.key));
+try {
+  const saved = JSON.parse(localStorage.getItem(MOBILE_COLS_STORAGE_KEY) || "null");
+  if (Array.isArray(saved)) visibleMobileCols = new Set(saved.filter(c => MOBILE_COLUMN_KEYS.includes(c)));
+} catch (err) { /* private browsing or blocked storage -- default stands */ }
+let jumpSearchTerm = "";
+
+function fmt(val) {
+  if (val === null || val === undefined || isNaN(val)) return "N/A";
+  return (val >= 0 ? "+" : "") + val.toFixed(1) + "%";
+}
+function fmtPrice(val) {
+  if (val === null || val === undefined || isNaN(val)) return "—";
+  return "$" + Number(val).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits: val < 10 ? 3 : 2});
+}
+function fmtMarketCap(val) {
+  if (val === null || val === undefined || isNaN(val) || val <= 0) return "—";
+  if (val >= 1e12) return "$" + (val/1e12).toFixed(2) + "T";
+  if (val >= 1e9) return "$" + (val/1e9).toFixed(1) + "B";
+  if (val >= 1e6) return "$" + (val/1e6).toFixed(0) + "M";
+  return "$" + val.toLocaleString('en-US');
+}
+function fmtVolume(val) {
+  if (val === null || val === undefined || isNaN(val) || val < 0) return "—";
+  if (val >= 1e9) return (val/1e9).toFixed(2) + "B";
+  if (val >= 1e6) return (val/1e6).toFixed(1) + "M";
+  if (val >= 1e3) return (val/1e3).toFixed(0) + "K";
+  return String(Math.round(val));
+}
+function returnColorClass(val) {
+  if (val === null || val === undefined || isNaN(val)) return "muted-cell";
+  return val >= 0 ? "green" : "red";
+}
+function matchesMcapBuckets(marketCap) {
+  if (selectedMcapBuckets.size === 0) return true;
+  if (marketCap === null || marketCap === undefined) return false;
+  return MCAP_BUCKETS.some(b => selectedMcapBuckets.has(b.key) && marketCap >= b.min && marketCap < b.max);
+}
+
+// --- Stock Health Score (v1) -----------------------------------------------------
+// A composite 0-100 score blending 5 equally-weighted signals, each computed
+// cross-sectionally against the currently loaded universe (percentile-based, not
+// hand-tuned thresholds), so it stays meaningful across market regimes rather than
+// baking in fixed "good P/E" style cutoffs:
+//   Trend        - % of {20,50,100,200} DMAs the price currently sits above
+//   Momentum     - percentile rank of blended {1M,3M,YTD,1Y} return vs. the universe
+//   Rel Strength - percentile rank of (1Y return - the stock's own sector's median 1Y
+//                  return), i.e. alpha vs. sector peers
+//   Valuation    - percentile rank of forward P/E within its own sector, inverted
+//                  (cheaper = higher score); sectors with <5 P/E data points, or a
+//                  stock missing P/E, skip this component rather than guessing
+//   Breakout     - position within the 52-week range: (price-low)/(high-low)
+// A stock missing a component (e.g. no forward P/E) has its score averaged over
+// only the components it has, rather than being defaulted to a neutral 50 or
+// penalized for missing data.
+function percentileRank(sortedAsc, value) {
+  if (!sortedAsc.length) return 50;
+  let lo = 0, hi = sortedAsc.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sortedAsc[mid] < value) lo = mid + 1; else hi = mid;
+  }
+  return (lo / sortedAsc.length) * 100;
+}
+
+function computeHealthScores(rows) {
+  const momentumVals = [];
+  const sectorReturns = {};
+  const sectorPe = {};
+
+  rows.forEach(s => {
+    const periods = ["1M", "3M", "YTD", "1Y"]
+      .map(p => s.absolute[p]).filter(v => v !== null && v !== undefined && !isNaN(v));
+    s._blendedMomentum = periods.length ? periods.reduce((a, b) => a + b, 0) / periods.length : null;
+    if (s._blendedMomentum !== null) momentumVals.push(s._blendedMomentum);
+
+    const y1 = s.absolute["1Y"];
+    if (y1 !== null && y1 !== undefined && !isNaN(y1)) {
+      (sectorReturns[s.sector] ||= []).push(y1);
+    }
+    if (s.forwardPe !== null && s.forwardPe !== undefined && !isNaN(s.forwardPe) && s.forwardPe > 0) {
+      (sectorPe[s.sector] ||= []).push(s.forwardPe);
+    }
+  });
+
+  const momentumSorted = momentumVals.slice().sort((a, b) => a - b);
+  const sectorReturnMedian = {};
+  Object.keys(sectorReturns).forEach(sec => {
+    const arr = sectorReturns[sec].slice().sort((a, b) => a - b);
+    sectorReturnMedian[sec] = arr[Math.floor(arr.length / 2)];
+  });
+  const sectorPeSorted = {};
+  Object.keys(sectorPe).forEach(sec => { sectorPeSorted[sec] = sectorPe[sec].slice().sort((a, b) => a - b); });
+
+  const alphaVals = [];
+  rows.forEach(s => {
+    const y1 = s.absolute["1Y"];
+    const secMedian = sectorReturnMedian[s.sector];
+    s._alpha = (y1 !== null && y1 !== undefined && !isNaN(y1) && secMedian !== undefined) ? y1 - secMedian : null;
+    if (s._alpha !== null) alphaVals.push(s._alpha);
+  });
+  const alphaSorted = alphaVals.slice().sort((a, b) => a - b);
+
+  const scores = new Map();
+  rows.forEach(s => {
+    const parts = [];
+
+    const dmaWindows = ["20", "50", "100", "200"];
+    const dmaPresent = dmaWindows.filter(w => s.dma[w] !== null && s.dma[w] !== undefined);
+    if (dmaPresent.length && s.price !== null && s.price !== undefined) {
+      const above = dmaPresent.filter(w => s.price >= s.dma[w]).length;
+      parts.push(["trend", (above / dmaPresent.length) * 100]);
+    }
+
+    if (s._blendedMomentum !== null) {
+      parts.push(["momentum", percentileRank(momentumSorted, s._blendedMomentum)]);
+    }
+
+    if (s._alpha !== null) {
+      parts.push(["rs", percentileRank(alphaSorted, s._alpha)]);
+    }
+
+    const peList = sectorPeSorted[s.sector];
+    if (peList && peList.length >= 5 && s.forwardPe !== null && s.forwardPe !== undefined && s.forwardPe > 0) {
+      parts.push(["valuation", 100 - percentileRank(peList, s.forwardPe)]);
+    }
+
+    if (s.week52High !== null && s.week52High !== undefined && s.week52Low !== null && s.week52Low !== undefined
+        && s.week52High > s.week52Low && s.price !== null && s.price !== undefined) {
+      const pos = ((s.price - s.week52Low) / (s.week52High - s.week52Low)) * 100;
+      parts.push(["breakout", Math.max(0, Math.min(100, pos))]);
+    }
+
+    // Require at least 3 of 5 components -- a thinly-traded penny stock with only a
+    // 52-week-range component (no returns, no DMA, no P/E) can otherwise land a
+    // meaningless "100" purely from a couple cents of noise (confirmed in production:
+    // a sub-$0.15 shell-company ticker with only "breakout" available scored 100).
+    if (parts.length < 3) { scores.set(s.ticker, null); return; }
+    const composite = parts.reduce((sum, [, v]) => sum + v, 0) / parts.length;
+    scores.set(s.ticker, {
+      composite: Math.round(composite),
+      components: Object.fromEntries(parts.map(([k, v]) => [k, Math.round(v)])),
+    });
+  });
+  return scores;
+}
+
+function scoreColorClass(v) {
+  if (v === null || v === undefined || isNaN(v)) return "muted-cell";
+  if (v >= 70) return "green";
+  if (v >= 40) return "amber";
+  return "red";
+}
+
+async function loadPriorityBySymbol() {
+  try {
+    const res = await fetch(PRIORITY_STOCK_METRICS_URL, {cache: "no-cache"});
+    if (!res.ok) throw new Error("priorityStockMetrics.json " + res.status);
+    const data = await res.json();
+    return new Map(
+      (data.stocks || [])
+        .filter(s => s.status !== "failed" && s.current_price)
+        .map(s => [s.symbol, s])
+    );
+  } catch (err) {
+    console.error("Could not load priority stock data (non-fatal):", err);
+    return new Map();
+  }
+}
+
+async function loadData() {
+  const app = document.getElementById("app");
+  try {
+    const [res, priorityBySymbol] = await Promise.all([
+      fetch(STOCK_METRICS_URL, {cache: "no-cache"}),
+      loadPriorityBySymbol(),
+    ]);
+    if (!res.ok) throw new Error("stockMetrics.json " + res.status);
+    const data = await res.json();
+    GENERATED_AT = data.generated_at;
+    ALL_ROWS = (data.stocks || [])
+      .map(s => priorityBySymbol.get(s.symbol) || s)
+      .filter(s => s.status !== "failed" && s.current_price && !DUPLICATE_SHARE_CLASS_EXCLUDE.has(s.symbol))
+      .map(s => ({
+        ticker: s.symbol,
+        name: s.name || s.symbol,
+        sector: s.sector || "Others",
+        price: s.current_price,
+        marketCap: s.market_cap,
+        forwardPe: s.forward_pe,
+        volume: s.volume,
+        dma: s.dma || {},
+        week52High: s.week52_high,
+        week52Low: s.week52_low,
+        absolute: s.absolute_returns || {},
+        lastUpdated: s.last_updated,
+      }));
+    const healthScores = computeHealthScores(ALL_ROWS);
+    ALL_ROWS.forEach(s => {
+      const hs = healthScores.get(s.ticker);
+      s.healthScore = hs ? hs.composite : null;
+    });
+    render();
+  } catch (err) {
+    app.innerHTML = `<div class="state">Couldn't load stock data.<br>${err.message || err}</div>`;
+    console.error(err);
+  }
+}
+
+function asOfLabel() {
+  if (!GENERATED_AT) return "";
+  return new Date(GENERATED_AT).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZone:'America/New_York'}) + " ET";
+}
+
+function getSearchTerms() {
+  return tickerSearch.trim().toUpperCase().split(/\s+/).filter(Boolean);
+}
+
+function dmaFilterPass(stock, window) {
+  const mode = dmaFilters[window];
+  if (mode === "all") return true;
+  const dma = stock.dma[String(window)];
+  if (dma === null || dma === undefined || stock.price === null || stock.price === undefined) return false;
+  return mode === "above" ? stock.price > dma : stock.price < dma;
+}
+
+function getFilteredSortedStocks() {
+  const searchTerms = getSearchTerms();
+  const filtered = ALL_ROWS
+    .filter(s => !excludedSectors.has(s.sector))
+    .filter(s => matchesMcapBuckets(s.marketCap))
+    .filter(s => DMA_WINDOWS.every(w => dmaFilterPass(s, w)))
+    .filter(s => searchTerms.length === 0 || searchTerms.includes(s.ticker.toUpperCase()));
+  const getSortVal = (s) => {
+    if (sortCol === "price") return s.price ?? -Infinity;
+    if (sortCol === "healthScore") return s.healthScore ?? -Infinity;
+    if (sortCol === "market_cap") return s.marketCap ?? -Infinity;
+    if (sortCol === "forward_pe") return s.forwardPe ?? -Infinity;
+    if (sortCol === "volume") return s.volume ?? -Infinity;
+    if (sortCol === "1D") return s.absolute["1D"] ?? -Infinity;
+    return s.absolute[sortCol] ?? -Infinity;
+  };
+  return [...filtered].sort((a, b) => {
+    const av = getSortVal(a);
+    const bv = getSortVal(b);
+    return sortDir === "desc" ? bv - av : av - bv;
+  });
+}
+
+function headerCell(key, label, extraClass = "") {
+  const active = sortCol === key;
+  const arrow = active ? `<span class="sort-arrow">${sortDir === "desc" ? "▼" : "▲"}</span>` : "";
+  return `<th class="${extraClass} ${active ? "active" : ""}" data-key="${key}">${label}${arrow}</th>`;
+}
+
+// On mobile, the table's own CSS min-width used to be a fixed 640px regardless of how many
+// return columns are actually visible -- with most columns hidden by the filter above, that
+// forced the few remaining columns (Ticker/Price/Mkt Cap) to stretch across the full 640px,
+// pushing whichever period columns were left on-screen further right than the viewport.
+// Sizing it to the actual visible column count keeps the table only as wide as it needs to be.
+function mobileTableMinWidthPx() {
+  const alwaysVisibleCols = 2; // Ticker, Price -- Name/Sector stay hidden on mobile regardless
+  const perColPx = 80;
+  return Math.max(260, (alwaysVisibleCols + visibleMobileCols.size) * perColPx);
+}
+
+function mcls(key) {
+  return visibleMobileCols.has(key) ? "" : "col-mobile-period-hidden";
+}
+
+function renderStockTable() {
+  const rows = getFilteredSortedStocks();
+  const visibleRows = rows.slice(0, visibleRowCount);
+  const remaining = rows.length - visibleRows.length;
+  const headHtml = `
+    <th class="col-ticker">Ticker</th>
+    <th class="col-name col-mobile-hide">Name</th>
+    <th class="col-sector col-mobile-hide">Sector</th>
+    ${headerCell("price", "Price")}
+    ${headerCell("healthScore", "Score", mcls("healthScore"))}
+    ${headerCell("market_cap", "Mkt Cap", mcls("market_cap"))}
+    ${headerCell("volume", "Volume", mcls("volume"))}
+    ${headerCell("forward_pe", "Fwd P/E", mcls("forward_pe"))}
+    ${headerCell("1D", "1D", mcls("1D"))}
+    ${PERIODS.map(p => headerCell(p, p, mcls(p))).join("")}
+  `;
+  const bodyHtml = visibleRows.map(s => {
+    const d1 = s.absolute["1D"];
+    return `
+    <tr data-ticker="${s.ticker}">
+      <td class="col-ticker">${s.ticker}</td>
+      <td class="col-name col-mobile-hide">${s.name}</td>
+      <td class="col-sector col-mobile-hide">${s.sector}</td>
+      <td>${fmtPrice(s.price)}</td>
+      <td class="${mcls("healthScore")}">${s.healthScore !== null && s.healthScore !== undefined ? `<span class="score-pill ${scoreColorClass(s.healthScore)}">${s.healthScore}</span>` : "—"}</td>
+      <td class="${mcls("market_cap")}">${fmtMarketCap(s.marketCap)}</td>
+      <td class="${mcls("volume")}">${fmtVolume(s.volume)}</td>
+      <td class="${mcls("forward_pe")}">${s.forwardPe !== null && s.forwardPe !== undefined ? s.forwardPe.toFixed(1) : "—"}</td>
+      <td class="${returnColorClass(d1)} ${mcls("1D")}">${fmt(d1)}</td>
+      ${PERIODS.map(p => {
+        const val = s.absolute[p];
+        return `<td class="${returnColorClass(val)} ${mcls(p)}">${fmt(val)}</td>`;
+      }).join("")}
+    </tr>`;
+  }).join("");
+
+  const isMobile = window.matchMedia("(max-width:640px)").matches;
+  const tableStyle = isMobile ? ` style="min-width:${mobileTableMinWidthPx()}px;"` : "";
+  return `
+    <div class="table-scroll">
+      <table class="stock-table"${tableStyle}>
+        <thead><tr>${headHtml}</tr></thead>
+        <tbody>${bodyHtml || `<tr><td colspan="13" style="text-align:center;padding:30px;color:var(--muted);">No stocks match your filters.</td></tr>`}</tbody>
+      </table>
+    </div>
+    ${remaining > 0 ? `<div class="show-more-row"><button class="show-more-btn" id="showMoreBtn">Load ${Math.min(PAGE_SIZE, remaining)} more (${remaining} left) →</button></div>` : ""}`;
+}
+
+function filterSummaryLabel() {
+  const rows = getFilteredSortedStocks();
+  const searchTerms = getSearchTerms();
+  const parts = [`Showing ${Math.min(visibleRowCount, rows.length)} of ${rows.length} matching stocks`];
+  if (excludedSectors.size > 0 && excludedSectors.size < SECTOR_LABELS.length) {
+    parts.push(`${excludedSectors.size} sector${excludedSectors.size === 1 ? "" : "s"} hidden`);
+  }
+  const activeDma = DMA_WINDOWS.filter(w => dmaFilters[w] !== "all");
+  if (activeDma.length) parts.push(activeDma.map(w => `${dmaFilters[w] === "above" ? "Above" : "Below"} ${w} DMA`).join(", "));
+  if (selectedMcapBuckets.size > 0) {
+    parts.push(MCAP_BUCKETS.filter(b => selectedMcapBuckets.has(b.key)).map(b => b.label).join(", "));
+  }
+  if (searchTerms.length > 0) parts.push(`filtered by: ${searchTerms.join(", ")}`);
+  return `<div class="filter-summary">${parts.join(" · ")}</div>`;
+}
+
+function renderSectorPills() {
+  const pillsHtml = SECTOR_LABELS.map(label => {
+    const excluded = excludedSectors.has(label);
+    const display = SECTOR_DISPLAY_LABELS[label] || label;
+    return `<button class="cat-pill ${excluded ? "excluded" : ""}" data-sector="${label}">${excluded ? "✕ " : ""}${display}</button>`;
+  }).join("");
+  return `
+    <div class="cat-pills" id="sectorPills">
+      <button class="cat-pill all-btn ${excludedSectors.size === 0 ? "active" : ""}" data-action="all">All</button>
+      <button class="cat-pill none-btn ${excludedSectors.size === SECTOR_LABELS.length ? "active" : ""}" data-action="none">None</button>
+      <div class="cat-pill-divider"></div>
+      ${pillsHtml}
+    </div>`;
+}
+
+function renderDmaFilterRow(window) {
+  const mode = dmaFilters[window];
+  return `
+    <div class="dma-filter-row">
+      <div class="lbl">${window} DMA</div>
+      <div class="dma-toggle" data-window="${window}">
+        <button data-mode="all" class="${mode === 'all' ? 'active' : ''}">All</button>
+        <button data-mode="above" class="${mode === 'above' ? 'active' : ''}">Above</button>
+        <button data-mode="below" class="${mode === 'below' ? 'active' : ''}">Below</button>
+      </div>
+    </div>`;
+}
+
+function renderFiltersCard() {
+  return `
+    <div class="card plain">
+      <div class="section-head-row" style="margin-bottom:4px;">
+        <div class="section-title" style="margin-bottom:0;">Filters</div>
+        <button class="show-more-btn" id="clearFiltersBtn">✕ Clear Filters</button>
+      </div>
+      <div class="section-sub">Screen by moving-average position, market cap, and sector</div>
+
+      <div class="filter-section">
+        <details class="filter-disclosure" id="dmaDisclosure" ${dmaDisclosureOpen ? "open" : ""}>
+          <summary>
+            <span>Moving Averages</span>
+            <span class="filter-disclosure-chevron"></span>
+          </summary>
+          <div class="filter-disclosure-body">
+            <div class="dma-filter-list">
+              ${DMA_WINDOWS.map(renderDmaFilterRow).join("")}
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="filter-section">
+        <details class="filter-disclosure">
+          <summary>
+            <span>Market Cap</span>
+            <span class="filter-disclosure-chevron"></span>
+          </summary>
+          <div class="filter-disclosure-body">
+            <div class="filter-pills" id="mcapBuckets">
+              ${MCAP_BUCKETS.map(b => `<button type="button" class="filter-pill ${selectedMcapBuckets.has(b.key) ? 'active' : ''}" data-bucket="${b.key}">${b.label}</button>`).join("")}
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="filter-section">
+        <details class="filter-disclosure" id="sectorDisclosure" ${sectorDisclosureOpen ? "open" : ""}>
+          <summary>
+            <span>Sector</span>
+            <span class="filter-disclosure-chevron"></span>
+          </summary>
+          <div class="filter-disclosure-body">
+            <div id="sectorPillsHolder">${renderSectorPills()}</div>
+          </div>
+        </details>
+      </div>
+      <div style="margin-top:14px;">
+        <input type="text" id="tickerSearchInput" placeholder="Filter, space separated e.g. AAPL MU C" value="${tickerSearch.replace(/"/g, '&quot;')}">
+      </div>
+
+      <div class="filter-section mobile-col-filter">
+        <details class="filter-disclosure">
+          <summary>
+            <span>Columns (this device only)</span>
+            <span class="filter-disclosure-chevron"></span>
+          </summary>
+          <div class="filter-disclosure-body">
+            <div class="section-sub" style="margin-bottom:8px;">Ticker and Price always show. Pick anything else to display:</div>
+            <div class="filter-disclosure-mini-btns">
+              <button type="button" class="filter-mini-btn" id="periodColsAllBtn">All</button>
+              <button type="button" class="filter-mini-btn" id="periodColsNoneBtn">None</button>
+            </div>
+            <div class="col-checkbox-list" id="periodColumnsHolder">
+              ${MOBILE_COLUMNS.map(c => `
+                <label class="col-checkbox-item">
+                  <input type="checkbox" data-period-col="${c.key}" ${visibleMobileCols.has(c.key) ? 'checked' : ''}>
+                  <span>${c.label}</span>
+                </label>`).join("")}
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>`;
+}
+
+function renderStockSection() {
+  return `
+    <div class="card plain">
+      <div id="filterSummaryHolder">${filterSummaryLabel()}</div>
+      <div id="tableHolder" style="margin-top:10px;">${renderStockTable()}</div>
+      ${GENERATED_AT ? `<div class="asof">As of ${asOfLabel()}</div>` : ""}
+    </div>`;
+}
+
+function jumpSearchMatches() {
+  const q = jumpSearchTerm.trim().toLowerCase();
+  if (!q) return [];
+  return ALL_ROWS
+    .filter(e => e.ticker.toLowerCase().includes(q) || e.name.toLowerCase().includes(q))
+    .sort((a, b) => {
+      const aStarts = a.ticker.toLowerCase().startsWith(q) ? 0 : 1;
+      const bStarts = b.ticker.toLowerCase().startsWith(q) ? 0 : 1;
+      if (aStarts !== bStarts) return aStarts - bStarts;
+      return a.ticker.localeCompare(b.ticker);
+    })
+    .slice(0, 8);
+}
+
+function renderJumpSearchResults() {
+  const holder = document.getElementById("jumpSearchResults");
+  if (!holder) return;
+  const matches = jumpSearchMatches();
+  if (!matches.length) { holder.innerHTML = ""; return; }
+  holder.innerHTML = `
+    <div class="search-results">
+      ${matches.map(m => `
+        <div class="search-result-row" data-ticker="${m.ticker}">
+          <span class="tk">${m.ticker}</span>
+          <span class="nm">${m.name}</span>
+        </div>`).join("")}
+    </div>`;
+  holder.querySelectorAll(".search-result-row").forEach(row => {
+    row.addEventListener("mousedown", () => {
+      window.location.href = `/finance/stock.html?ticker=${row.dataset.ticker}`;
+    });
+  });
+}
+
+function renderJumpSearch() {
+  return `
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="jumpSearchInput" placeholder="Search any stock..." value="${jumpSearchTerm.replace(/"/g, '&quot;')}" autocomplete="off">
+      <div id="jumpSearchResults"></div>
+    </div>`;
+}
+
+function wireJumpSearch() {
+  const input = document.getElementById("jumpSearchInput");
+  if (!input) return;
+  input.addEventListener("input", e => {
+    jumpSearchTerm = e.target.value;
+    renderJumpSearchResults();
+  });
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const matches = jumpSearchMatches();
+      if (matches.length) window.location.href = `/finance/stock.html?ticker=${matches[0].ticker}`;
+    } else if (e.key === "Escape") {
+      jumpSearchTerm = "";
+      input.value = "";
+      renderJumpSearchResults();
+    }
+  });
+  input.addEventListener("blur", () => {
+    setTimeout(() => { const r = document.getElementById("jumpSearchResults"); if (r) r.innerHTML = ""; }, 150);
+  });
+}
+
+function render() {
+  const scrollY = window.scrollY;
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <a class="brand-link" href="/">
+      <div class="brand"><span class="tri"></span><h1>CORTEXA FINANCE</h1></div>
+    </a>
+    <h2 class="title">Stock Screener</h2>
+    ${renderJumpSearch()}
+
+    <div style="margin-top:22px;">${renderFiltersCard()}</div>
+    ${renderStockSection()}
+
+    <div class="card plain">
+      <div class="section-title"><span class="bar"></span>⚠️ Disclaimer</div>
+      <p class="disclaimer" style="margin-top:10px;">
+        <strong>Returns shown are lump sum</strong> (a single investment made at the start of the period and held to today).
+        Moving averages, 52-week range, and market cap refresh hourly during market hours.
+        All data is for educational use only and is not investment advice. Returns may exclude dividends or fees.
+        Past performance is not indicative of future results — consult a financial advisor before investing.
+      </p>
+    </div>
+
+    <div class="footer">
+      Market data may be delayed and is provided for educational purposes only.<br>
+      <div style="margin-top:10px;">
+        <a href="/finance/terms-of-use.html">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a>
+      </div>
+      © 2026 Cortexa. All rights reserved. <a href="/" style="color:inherit;text-decoration:underline">Cortexa</a> · <a href="/finance.html" style="color:inherit;text-decoration:underline">Cortexa Finance</a>.
+    </div>
+  `;
+
+  attachHandlers();
+  window.scrollTo(0, scrollY);
+}
+
+function attachHandlers() {
+  wireJumpSearch();
+
+  const searchInput = document.getElementById("tickerSearchInput");
+  searchInput.addEventListener("input", e => {
+    tickerSearch = e.target.value;
+    visibleRowCount = PAGE_SIZE;
+    refreshTableOnly();
+  });
+
+  document.querySelectorAll(".dma-toggle").forEach(group => {
+    group.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-mode]");
+      if (!btn) return;
+      dmaFilters[group.dataset.window] = btn.dataset.mode;
+      visibleRowCount = PAGE_SIZE;
+      render();
+    });
+  });
+
+  document.getElementById("mcapBuckets").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-bucket]");
+    if (!btn) return;
+    const active = !btn.classList.contains("active");
+    btn.classList.toggle("active", active);
+    if (active) selectedMcapBuckets.add(btn.dataset.bucket);
+    else selectedMcapBuckets.delete(btn.dataset.bucket);
+    visibleRowCount = PAGE_SIZE;
+    refreshTableOnly();
+  });
+
+  document.getElementById("periodColumnsHolder").addEventListener("change", e => {
+    const cb = e.target.closest("input[data-period-col]");
+    if (!cb) return;
+    if (cb.checked) visibleMobileCols.add(cb.dataset.periodCol);
+    else visibleMobileCols.delete(cb.dataset.periodCol);
+    try { localStorage.setItem(MOBILE_COLS_STORAGE_KEY, JSON.stringify([...visibleMobileCols])); } catch (err) { /* ignore */ }
+    refreshTableOnly();
+  });
+
+  function setAllMobileCols(on) {
+    visibleMobileCols = on ? new Set(MOBILE_COLUMN_KEYS) : new Set();
+    document.querySelectorAll('#periodColumnsHolder input[data-period-col]').forEach(cb => {
+      cb.checked = on;
+    });
+    try { localStorage.setItem(MOBILE_COLS_STORAGE_KEY, JSON.stringify([...visibleMobileCols])); } catch (err) { /* ignore */ }
+    refreshTableOnly();
+  }
+  document.getElementById("periodColsAllBtn").addEventListener("click", () => setAllMobileCols(true));
+  document.getElementById("periodColsNoneBtn").addEventListener("click", () => setAllMobileCols(false));
+
+  document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+    excludedSectors = new Set();
+    dmaFilters = {20: "all", 50: "all", 100: "all", 200: "all"};
+    selectedMcapBuckets = new Set();
+    tickerSearch = "";
+    visibleRowCount = PAGE_SIZE;
+    render();
+  });
+
+  document.getElementById("dmaDisclosure").addEventListener("toggle", e => { dmaDisclosureOpen = e.target.open; });
+  document.getElementById("sectorDisclosure").addEventListener("toggle", e => { sectorDisclosureOpen = e.target.open; });
+
+  attachSectorPillHandlers();
+  attachSortHandlers();
+}
+
+function attachSectorPillHandlers() {
+  document.getElementById("sectorPills").addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    if (btn.dataset.action === "all") {
+      excludedSectors = new Set();
+    } else if (btn.dataset.action === "none") {
+      excludedSectors = new Set(SECTOR_LABELS);
+    } else if (btn.dataset.sector) {
+      const key = btn.dataset.sector;
+      if (excludedSectors.has(key)) excludedSectors.delete(key);
+      else excludedSectors.add(key);
+    }
+    visibleRowCount = PAGE_SIZE;
+    render();
+  });
+}
+
+function refreshTableOnly() {
+  document.getElementById("tableHolder").innerHTML = renderStockTable();
+  document.getElementById("filterSummaryHolder").innerHTML = filterSummaryLabel();
+  attachSortHandlers();
+}
+
+function attachSortHandlers() {
+  document.querySelectorAll("table.stock-table thead th[data-key]").forEach(th => {
+    th.addEventListener("click", () => {
+      const key = th.dataset.key;
+      if (sortCol === key) {
+        sortDir = sortDir === "desc" ? "asc" : "desc";
+      } else {
+        sortCol = key;
+        sortDir = "desc";
+      }
+      refreshTableOnly();
+    });
+  });
+  document.querySelectorAll("table.stock-table tbody tr[data-ticker]").forEach(tr => {
+    tr.addEventListener("click", () => {
+      window.location.href = `/finance/stock.html?ticker=${tr.dataset.ticker}`;
+    });
+  });
+  const showMoreBtn = document.getElementById("showMoreBtn");
+  if (showMoreBtn) {
+    showMoreBtn.addEventListener("click", () => {
+      visibleRowCount += PAGE_SIZE;
+      refreshTableOnly();
+    });
+  }
+}
+
+function setupScrollTop() {
+  const btn = document.getElementById("scrollTopBtn");
+  window.addEventListener("scroll", () => {
+    btn.classList.toggle("visible", window.scrollY > 400);
+  });
+  btn.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
+}
+
+setupScrollTop();
+loadData();
+</script>
+<script src="/finance/finance-nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Cortexa Finance site theme (2026-11-25): the homepage's dark, glassy "market intelligence" look applied
+   site-wide. Loaded after each page's own <style>, so it only re-skins: no content or layout changes.
+   Page palettes are mapped to dark tokens in each page's :root; this file handles shared chrome. */
+:root{
+  --surface:#0b1120;
+  --glass:rgba(14,21,38,.72);
+  --line:rgba(120,160,255,.14);
+  --glow-green:0 0 22px rgba(34,227,138,.22);
+}
+html{background:#05070d}
+body{background:#05070d !important;color:var(--ink);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-40%;z-index:-2;pointer-events:none;background:
+  radial-gradient(38% 32% at 18% 12%,rgba(34,227,138,.11),transparent 70%),
+  radial-gradient(34% 30% at 86% 8%,rgba(79,216,255,.10),transparent 70%),
+  radial-gradient(44% 38% at 60% 95%,rgba(167,139,250,.08),transparent 70%);
+  animation:cxdrift 30s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:
+  linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 72%);opacity:.45}
+@keyframes cxdrift{to{transform:translate3d(4%,3%,0) rotate(6deg)}}
+::selection{background:rgba(34,227,138,.35);color:#fff}
+
+/* nav */
+.top-nav{background:rgba(5,7,13,.72) !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line) !important;box-shadow:none !important}
+.top-nav-brand{color:#eef3ff !important;letter-spacing:.06em}
+.top-nav-brand .tri,.brand .tri{filter:drop-shadow(0 0 8px #22e38a)}
+.top-nav-links a{color:#a7b3cf !important;background:transparent}
+.top-nav-links a:hover{color:#eef3ff !important;background:rgba(255,255,255,.06) !important}
+.top-nav-links a.active{background:rgba(34,227,138,.14) !important;color:#22e38a !important;box-shadow:inset 0 0 0 1px rgba(34,227,138,.35)}
+.top-nav-links a.ai-link,.mobile-nav a.ai-link{background:linear-gradient(135deg,rgba(124,58,237,.85),rgba(79,70,229,.85)) !important;color:#fff !important}
+.hamburger-btn{background:rgba(14,21,38,.85) !important;border:1px solid var(--line) !important}
+.hamburger-btn span{background:#eef3ff !important}
+.mobile-nav{background:rgba(8,12,22,.96) !important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-left:1px solid var(--line)}
+.mobile-nav a{color:#eef3ff !important}
+.mobile-nav a.active{background:rgba(34,227,138,.14) !important;color:#22e38a !important}
+.mobile-nav-overlay{background:rgba(0,0,0,.55) !important}
+
+/* cards / panels: glass */
+.card,.panel,.feed-card,.fv,.insight-card,.stat-card{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* tables */
+table{color:var(--ink)}
+th{background:#0d1424 !important;color:#a7b3cf !important;border-color:var(--line) !important}
+td{border-color:rgba(120,160,255,.09) !important}
+tbody tr:hover td{background:rgba(79,216,255,.05) !important}
+
+/* forms */
+input,select,textarea{background:var(--surface) !important;color:var(--ink) !important;border-color:var(--line) !important}
+input::placeholder,textarea::placeholder{color:#6b7794 !important}
+input:focus,select:focus,textarea:focus{border-color:rgba(34,227,138,.6) !important;box-shadow:var(--glow-green) !important}
+option{background:#0b1120;color:#eef3ff}
+
+/* scrollbars */
+*{scrollbar-color:rgba(120,160,255,.28) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(120,160,255,.25);border-radius:10px}
+::-webkit-scrollbar-track{background:transparent}
+
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* one nav style everywhere (homepage look): no purple pill for Insights */
+.top-nav-links a.ai-link,.mobile-nav a.ai-link{background:transparent !important;color:#a7b3cf !important;box-shadow:none !important}
+.top-nav-links a.ai-link.active,.mobile-nav a.ai-link.active{background:rgba(34,227,138,.14) !important;color:#22e38a !important}
+.top-nav-links a{font-weight:700;border-radius:10px}
+.top-nav-brand{font-family:'Archivo Black',sans-serif}
+
+.brand h1{color:#eef3ff !important;text-shadow:none !important;letter-spacing:.06em}
+.brand .tri{filter:drop-shadow(0 0 8px #22e38a)}
+
+/* phones: readable secondary text across the site */
+@media (max-width:900px){
+  :root{--muted:#97a2bd}
+  .section-sub{font-size:13.5px !important;line-height:1.5 !important}
+  .fv-desc{font-size:15px !important;line-height:1.55 !important}
+}
+
+/* keyboard focus: always visible, site-wide */
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid #22e38a !important;outline-offset:3px;border-radius:8px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #22e38a !important;outline-offset:1px}
+/* contrast: secondary text >= 4.5:1 on the dark panels at every width */
+:root{--muted:#97a2bd}
+input::placeholder,textarea::placeholder{color:#97a2bd !important}
+
+/* desktop: secondary text >= 12px, and a touch brighter */
+:root{--muted:#a3adc6}
+.section-sub{font-size:12.5px !important}

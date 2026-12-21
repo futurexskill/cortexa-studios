@@ -181,13 +181,13 @@
   ],
   "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side).",
   "_brands_note": "Two brands on this site: Cortexa Films and Cortexa AI. The finance business is separate and is never mentioned here (user 2026-12-14).",
-  "_finance_note": "finance.html is rendered by build.py from finance.template.html (user 2026-12-21: finance consolidates into cortexa.media, Cortex Alpha retires later). No leveraged/inverse ETF content on that page. Screener links point at the Cortex Alpha pages until they move.",
+  "_finance_note": "finance.html is rendered by build.py from finance.template.html; the screeners in finance/ are ported from the retired Cortex Alpha site by ops/port_finance_pages.py (user 2026-12-21: everything on cortexa.media, nothing links to cortexalpha.ai, which goes away in 2027). No leveraged/inverse/volatility ETF content (finance/no-leverage.js filters the data).",
   "finance": {
     "data_base": "",
-    "screener_base": "https://www.cortexalpha.ai",
-    "etf_url": "https://www.cortexalpha.ai/etf-returns.html",
-    "stock_url": "https://www.cortexalpha.ai/stocks.html",
-    "popular_url": "https://www.cortexalpha.ai/popular-stocks.html",
+    "screener_base": "/finance",
+    "etf_url": "/finance/etf-returns.html",
+    "stock_url": "/finance/stocks.html",
+    "popular_url": "/finance/popular-stocks.html",
     "wsm_youtube": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw",
     "_fallback_note": "Shown until the live feed /etfs/channelVideos.json loads; leveraged-ETF titles are filtered on the page anyway.",
     "fallback_videos": [

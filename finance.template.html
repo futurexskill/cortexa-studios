@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/finance/no-leverage.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Cortexa Finance — The market, read daily</title>
 <meta name="description" content="A daily read of the U.S. market from Cortexa: market state, the S&P 500, the sharpest data insights, what history says, sector rotation, breadth and popular stocks. Observation, not a forecast.">
@@ -241,7 +242,7 @@ dialog .close{display:block;margin:0 0 8px auto;background:none;border:1px solid
 <main id="main" class="wrap">
   <!-- 1. SCREENERS -->
   <div class="tools" aria-label="Screeners">
-    <a class="tool" href="{{ETF_URL}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>ETF Screener <span>returns · 150+ ETFs</span></a>
+    <a class="tool" href="{{ETF_URL}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>ETF Returns <span>lump sum · DCA · screener</span></a>
     <a class="tool" href="{{STOCK_URL}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Stock Screener <span>trend · valuation</span></a>
     <a class="tool" href="{{POPULAR_URL}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Popular Stocks <span>moving-average map</span></a>
   </div>
@@ -345,6 +346,7 @@ dialog .close{display:block;margin:0 0 8px auto;background:none;border:1px solid
     <div>&copy; <span id="yr">2026</span> {{COPYRIGHT}} All rights reserved.</div>
     <ul aria-label="Cortexa brands and policies">
 {{FOOTER_LINKS}}
+      <li><a href="/finance/terms-of-use.html">Terms</a></li>
       <li><a href="/privacy.html">Privacy</a></li>
     </ul>
   </div>
