@@ -127,7 +127,9 @@ disabling can take several minutes to propagate.
 
 - Home = cinematic media hub: hero wall (film + finance + AI, click-to-load YouTube player), site cards for
   futurexskills.com + cortexalpha.ai, stats band (10M+ views, 100K+ followers, 4 brands), brands, about, contact.
-- No separate Films page: `films.html` is a noindex redirect to `/#showing`.
+- No separate Films page: the home page is the films page (`films.html` deleted 2026-12-21, user).
+- Google Analytics (G-E60LZQXRPR) on every page EXCEPT the booking page (register). verify/unsubscribe send the path only (their links carry email + token).
+- Pages: / (films + brands), /finance.html (Markets) + /finance/*, /ai.html, /register, /privacy.html. One menu on all: ops/nav.py.
 - Content lives in `brands.json` (brands, showcase, featured_sites, stats, contact); `python3 build.py` regenerates.
 - Posters: `branding/films/<youtube-id>.webp` (540x960, from i.ytimg.com/vi/<id>/oar2.jpg).
 - Deploy: upload changed files with `aws s3 cp` + invalidate (see above). Rollback copies:
