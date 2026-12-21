@@ -42,7 +42,8 @@
   body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--dim);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
   img{display:block;max-width:100%}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .wrap{width:min(1200px,100% - 40px);margin:0 auto}
+@media (max-width:640px){.wrap{width:calc(100% - 28px)}}
   .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:6px;z-index:20}
   .skip:focus{left:8px}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
@@ -55,11 +56,11 @@
 
   .hero{position:relative;padding:52px 0 64px;overflow:hidden}
   .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 100%,rgba(233,184,114,.09),transparent 70%);pointer-events:none}
-  .hero .wrap{position:relative;width:100%}
-  .hero .intro{max-width:1000px}
+  .hero .wrap{position:relative}
+  .hero .intro{max-width:none}
   .hero h1{font-size:clamp(40px,6vw,80px);line-height:1.02;font-weight:800;margin:16px 0 22px}
   .hero .eyebrow{font-size:clamp(16px,1.8vw,22px);letter-spacing:.2em}
-  .hero p.lead{max-width:640px;font-size:18px}
+  .hero p.lead{max-width:none;font-size:18px}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent}
   .btn.primary{background:var(--text);color:#0b0b0d}
   .btn.primary:hover{background:#fff}
