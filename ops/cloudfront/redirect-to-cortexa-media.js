@@ -8,7 +8,7 @@ var REDIRECT_HOSTS = { 'thecortexa.com': true, 'www.thecortexa.com': true, 'www.
 function handler(event) {
     var req = event.request;
     var host = (req.headers.host && req.headers.host.value || '').toLowerCase();
-    var uri = req.uri === '/finance.html' || req.uri === '/finance' || req.uri === '/finance/' ? '/markets.html'
+    var uri = req.uri === '/finance.html' || req.uri === '/finance' || req.uri === '/finance/' || req.uri === '/markets' || req.uri === '/markets/' ? '/markets.html'
         : req.uri.indexOf('/finance/') === 0 ? '/markets/' + req.uri.slice(9) : req.uri;
     if (!REDIRECT_HOSTS[host] && uri === req.uri) {
         return req;

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <script src="/markets/finance-data.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Cortexa Finance — The market, read daily</title>
+<title>Cortexa Markets — The market, read daily</title>
 <meta name="description" content="A daily read of the U.S. market from Cortexa: market state, the S&P 500, the sharpest data insights, what history says, sector rotation, breadth and popular stocks. Observation, not a forecast.">
 <link rel="canonical" href="https://cortexa.media/markets.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cortexa">
-<meta property="og:title" content="Cortexa Finance — The market, read daily">
+<meta property="og:title" content="Cortexa Markets — The market, read daily">
 <meta property="og:description" content="What's happening, does it matter, and what does history say? A daily market read from Cortexa.">
 <meta property="og:url" content="https://cortexa.media/markets.html">
 <meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
@@ -322,7 +322,7 @@ dialog .close{display:block;margin:0 0 8px auto;background:none;border:1px solid
 </section>
 
 <div class="wrap discw">
-    <p class="disc">Cortexa Finance reports what the data shows today and what followed similar conditions in the past. It does not predict prices and is not investment advice. Market data may be delayed. Past performance does not guarantee future results.</p>
+    <p class="disc">Cortexa Markets reports what the data shows today and what followed similar conditions in the past. It does not predict prices and is not investment advice. Market data may be delayed. Past performance does not guarantee future results.</p>
   </div>
 
 <dialog id="player" aria-label="Video player">
@@ -540,7 +540,7 @@ function stocks(k){
 $("#stkTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("#stkTabs button").forEach(x => x.classList.toggle("on", x === b)); stocks(b.dataset.k); });
 
-$("#share").addEventListener("click", () => { const t = $("#brief").textContent + " — cortexa.media/finance"; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $("#share").textContent = "Copied ✓"; }).catch(() => {}); });
+$("#share").addEventListener("click", () => { const t = $("#brief").textContent + " — cortexa.media/markets"; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $("#share").textContent = "Copied ✓"; }).catch(() => {}); });
 
 /* Click-to-load player: nothing from YouTube loads until a title is selected */
 const dlg = $("#player"), frame = $("#frame");

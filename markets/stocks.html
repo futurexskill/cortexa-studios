@@ -4,23 +4,23 @@
 <script src="/markets/finance-data.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-<title>Stock Screener — Price, DMA &amp; Multi-Year Returns | Cortexa Finance</title>
+<title>Stock Screener — Price, DMA &amp; Multi-Year Returns | Cortexa Markets</title>
 <meta name="description" content="Screen every US-listed common stock by 20/50/100/200-day moving average position, market cap, and multi-year lump-sum returns — a full filterable, sortable, searchable table.">
 <meta name="keywords" content="stock screener, moving average screener, above 200 day moving average, stock returns, market cap filter, stock comparison, stock dashboard">
-<meta name="author" content="Cortexa Finance">
+<meta name="author" content="Cortexa Markets">
 <meta name="theme-color" content="#05070d">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://cortexa.media/markets/stocks.html">
 
-<meta name="application-name" content="Cortexa Finance">
-<meta name="apple-mobile-web-app-title" content="Cortexa Finance">
+<meta name="application-name" content="Cortexa Markets">
+<meta name="apple-mobile-web-app-title" content="Cortexa Markets">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="msapplication-TileImage" content="/icons/icon-192.png">
 <meta name="msapplication-TileColor" content="#109648">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Cortexa Finance">
+<meta property="og:site_name" content="Cortexa Markets">
 <meta property="og:title" content="Stock Screener — Price, DMA & Multi-Year Returns">
 <meta property="og:description" content="Screen every US-listed common stock by moving average position, market cap, and multi-year returns.">
 <meta property="og:url" content="https://cortexa.media/markets/stocks.html">
@@ -42,10 +42,10 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Cortexa Finance — Stock Screener Dataset",
+  "name": "Cortexa Markets — Stock Screener Dataset",
   "description": "Price, moving averages (20/50/100/200-day), 52-week range, market cap, forward P/E, and multi-year lump-sum returns for every US-listed common stock, refreshed hourly during market hours.",
   "url": "https://cortexa.media/markets/stocks.html",
-  "creator": { "@type": "Organization", "name": "Cortexa Finance", "url": "https://cortexa.media/markets.html" },
+  "creator": { "@type": "Organization", "name": "Cortexa Markets", "url": "https://cortexa.media/markets.html" },
   "temporalCoverage": "2016/..",
   "variableMeasured": ["20 Day Moving Average", "50 Day Moving Average", "100 Day Moving Average", "200 Day Moving Average", "52 Week High", "52 Week Low", "Market Cap", "Forward P/E", "1Y Return", "5Y Return", "10Y Return"],
   "keywords": ["stock screener", "moving average", "market cap", "stock returns", "stock comparison"],
@@ -456,7 +456,7 @@ addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(u);},{passive
 b.addEventListener("click",function(){b.classList.remove("go");void b.offsetWidth;b.classList.add("go");
 scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});})();</script><!--/CXNAV-->
 <nav class="top-nav" id="topNav">
-  <a href="/" class="top-nav-brand"><span class="tri"></span>CORTEXA FINANCE</a>
+  <a href="/" class="top-nav-brand"><span class="tri"></span>CORTEXA MARKETS</a>
   <div class="top-nav-links">
     <a href="/markets.html" data-path="/markets.html">Dashboard</a>
     <a href="/markets/etf-returns.html" data-path="/markets/etf-returns.html">ETF Returns</a>
@@ -1130,7 +1130,7 @@ function render() {
   const app = document.getElementById("app");
   app.innerHTML = `
     <a class="brand-link" href="/">
-      <div class="brand"><span class="tri"></span><h1>CORTEXA FINANCE</h1></div>
+      <div class="brand"><span class="tri"></span><h1>CORTEXA MARKETS</h1></div>
     </a>
     <h2 class="title">Stock Screener</h2>
     ${renderJumpSearch()}

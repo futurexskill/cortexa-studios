@@ -4,24 +4,24 @@
 <script src="/markets/finance-data.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-<title id="pageTitle">Stock Detail — Cortexa Finance</title>
-<meta id="metaDesc" name="description" content="Stock price, moving averages, 52-week range, and multi-year returns, on Cortexa Finance.">
+<title id="pageTitle">Stock Detail — Cortexa Markets</title>
+<meta id="metaDesc" name="description" content="Stock price, moving averages, 52-week range, and multi-year returns, on Cortexa Markets.">
 <meta name="keywords" content="stock price, moving average, 52 week high low, stock returns, stock detail">
-<meta name="author" content="Cortexa Finance">
+<meta name="author" content="Cortexa Markets">
 <meta name="theme-color" content="#05070d">
 <meta name="robots" content="index, follow">
 <link id="canonicalLink" rel="canonical" href="https://cortexa.media/markets/stock.html">
 
-<meta name="application-name" content="Cortexa Finance">
-<meta name="apple-mobile-web-app-title" content="Cortexa Finance">
+<meta name="application-name" content="Cortexa Markets">
+<meta name="apple-mobile-web-app-title" content="Cortexa Markets">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="msapplication-TileImage" content="/icons/icon-192.png">
 <meta name="msapplication-TileColor" content="#109648">
 
 <meta id="ogTitle" property="og:type" content="website">
-<meta property="og:site_name" content="Cortexa Finance">
-<meta id="ogTitleMeta" property="og:title" content="Stock Detail — Cortexa Finance">
+<meta property="og:site_name" content="Cortexa Markets">
+<meta id="ogTitleMeta" property="og:title" content="Stock Detail — Cortexa Markets">
 <meta id="ogDescMeta" property="og:description" content="Stock price, moving averages, 52-week range, and multi-year returns.">
 <meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
 <meta property="og:image:width" content="200">
@@ -401,7 +401,7 @@ addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(u);},{passive
 b.addEventListener("click",function(){b.classList.remove("go");void b.offsetWidth;b.classList.add("go");
 scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});})();</script><!--/CXNAV-->
 <nav class="top-nav" id="topNav">
-  <a href="/" class="top-nav-brand"><span class="tri"></span>CORTEXA FINANCE</a>
+  <a href="/" class="top-nav-brand"><span class="tri"></span>CORTEXA MARKETS</a>
   <div class="top-nav-links">
     <a href="/markets.html" data-path="/markets.html">Dashboard</a>
     <a href="/markets/etf-returns.html" data-path="/markets/etf-returns.html">ETF Returns</a>
@@ -724,7 +724,7 @@ async function loadData() {
 }
 
 function updateSeo(stock) {
-  const t = `${stock.ticker} Stock — ${stock.name} | Cortexa Finance`;
+  const t = `${stock.ticker} Stock — ${stock.name} | Cortexa Markets`;
   const dma200 = stock.dma["200"];
   const dma200Note = (dma200 !== null && dma200 !== undefined && stock.price)
     ? `${stock.ticker} is trading ${stock.price > dma200 ? "above" : "below"} its 200-day moving average.`
@@ -1363,7 +1363,7 @@ function notFoundView(symbol) {
   const app = document.getElementById("app");
   app.innerHTML = `
     <a class="brand-link" href="/">
-      <div class="brand"><span class="tri"></span><h1>CORTEXA FINANCE</h1></div>
+      <div class="brand"><span class="tri"></span><h1>CORTEXA MARKETS</h1></div>
     </a>
     ${renderSearch()}
     <div class="state">
@@ -1386,7 +1386,7 @@ function render() {
   const app = document.getElementById("app");
   app.innerHTML = `
     <a class="brand-link" href="/">
-      <div class="brand"><span class="tri"></span><h1>CORTEXA FINANCE</h1></div>
+      <div class="brand"><span class="tri"></span><h1>CORTEXA MARKETS</h1></div>
     </a>
     ${renderSearch()}
     <a class="back-link" href="/markets/stocks.html">← Back to Stock Screener</a>

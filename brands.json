@@ -18,7 +18,7 @@
     },
     {
       "id": "finance",
-      "title": "Markets & Finance"
+      "title": "Markets"
     }
   ],
   "brands": [
@@ -81,7 +81,7 @@
       "status": "active",
       "description": "A daily, data-first read of the U.S. market: what happened, whether it matters and what history says, plus market stories on YouTube. Observation, not a forecast.",
       "primary": {
-        "label": "Open the Finance dashboard",
+        "label": "Open the Markets dashboard",
         "url": "/markets.html"
       },
       "secondary": {
@@ -188,7 +188,7 @@
   "_finance_note": "finance.html is rendered by build.py from finance.template.html; the screeners in finance/ are ported from the retired Cortex Alpha site by ops/port_finance_pages.py (user 2026-12-21: everything on cortexa.media, nothing links to cortexalpha.ai, which goes away in 2027). All ETFs listed, leveraged included; leveraged funds are never highlighted in cards/featured videos (finance.html filters its insight cards + video titles).",
   "finance": {
     "data_base": "",
-    "screener_base": "/finance",
+    "screener_base": "/markets",
     "etf_url": "/markets/etf-returns.html",
     "stock_url": "/markets/stocks.html",
     "popular_url": "/markets/popular-stocks.html",

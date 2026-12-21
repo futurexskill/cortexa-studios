@@ -4,24 +4,24 @@
 <script src="/markets/finance-data.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-<title id="pageTitle">ETF Detail — Cortexa Finance</title>
-<meta id="metaDesc" name="description" content="ETF returns by period — lumpsum vs. dollar-cost average (DCA) performance, on Cortexa Finance.">
+<title id="pageTitle">ETF Detail — Cortexa Markets</title>
+<meta id="metaDesc" name="description" content="ETF returns by period — lumpsum vs. dollar-cost average (DCA) performance, on Cortexa Markets.">
 <meta name="keywords" content="ETF returns, ETF performance, DCA returns, lump sum returns, ETF detail, ETF comparison">
-<meta name="author" content="Cortexa Finance">
+<meta name="author" content="Cortexa Markets">
 <meta name="theme-color" content="#05070d">
 <meta name="robots" content="index, follow">
 <link id="canonicalLink" rel="canonical" href="https://cortexa.media/markets/etf.html">
 
-<meta name="application-name" content="Cortexa Finance">
-<meta name="apple-mobile-web-app-title" content="Cortexa Finance">
+<meta name="application-name" content="Cortexa Markets">
+<meta name="apple-mobile-web-app-title" content="Cortexa Markets">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="msapplication-TileImage" content="/icons/icon-192.png">
 <meta name="msapplication-TileColor" content="#109648">
 
 <meta id="ogTitle" property="og:type" content="website">
-<meta property="og:site_name" content="Cortexa Finance">
-<meta id="ogTitleMeta" property="og:title" content="ETF Detail — Cortexa Finance">
+<meta property="og:site_name" content="Cortexa Markets">
+<meta id="ogTitleMeta" property="og:title" content="ETF Detail — Cortexa Markets">
 <meta id="ogDescMeta" property="og:description" content="ETF returns by period — lumpsum vs. dollar-cost average (DCA) performance.">
 <meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
 <meta property="og:image:width" content="200">
@@ -386,7 +386,7 @@ addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(u);},{passive
 b.addEventListener("click",function(){b.classList.remove("go");void b.offsetWidth;b.classList.add("go");
 scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});})();</script><!--/CXNAV-->
 <nav class="top-nav" id="topNav">
-  <a href="/" class="top-nav-brand"><span class="tri"></span>CORTEXA FINANCE</a>
+  <a href="/" class="top-nav-brand"><span class="tri"></span>CORTEXA MARKETS</a>
   <div class="top-nav-links">
     <a href="/markets.html" data-path="/markets.html">Dashboard</a>
     <a href="/markets/etf-returns.html" data-path="/markets/etf-returns.html">ETF Returns</a>
@@ -677,7 +677,7 @@ function getMetaChips(etf) {
 }
 
 function updateSeo(etf) {
-  const t = `${etf.ticker} ETF — ${etf.name} | Cortexa Finance`;
+  const t = `${etf.ticker} ETF — ${etf.name} | Cortexa Markets`;
   const d = `${etf.name} (${etf.ticker}) returns: YTD ${fmt(getReturn(etf,"YTD","absolute"))}, 1Y ${fmt(getReturn(etf,"1Y","absolute"))}, 5Y ${fmt(getReturn(etf,"5Y","absolute"))}. Lumpsum vs DCA performance.`;
   document.getElementById("pageTitle").textContent = t;
   document.getElementById("metaDesc").setAttribute("content", d);
@@ -1179,7 +1179,7 @@ function renderUnderlyingStockCard(etf, underlyingData) {
   return `
     <div class="card plain">
       <div class="section-title" style="margin-bottom:4px;">${underlying} &amp; Its Leveraged/Inverse ETFs</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">All single-stock leveraged and inverse funds tracking ${underlying} that Cortexa Finance follows.</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">All single-stock leveraged and inverse funds tracking ${underlying} that Cortexa Markets follows.</div>
       ${renderUnderlyingStockRow(stock)}
       ${renderEtfVsStockCompare(etf, stock)}
       ${siblings.length ? `<div class="lev-etf-divider">Other ${underlying}-Linked ETFs</div>` : ""}
@@ -1274,7 +1274,7 @@ function notFoundView(symbol) {
   const app = document.getElementById("app");
   app.innerHTML = `
     <a class="brand-link" href="/">
-      <div class="brand"><span class="tri"></span><h1>CORTEXA FINANCE</h1></div>
+      <div class="brand"><span class="tri"></span><h1>CORTEXA MARKETS</h1></div>
     </a>
     ${renderSearch()}
     <div class="state">
@@ -1297,7 +1297,7 @@ function render() {
   const app = document.getElementById("app");
   app.innerHTML = `
     <a class="brand-link" href="/">
-      <div class="brand"><span class="tri"></span><h1>CORTEXA FINANCE</h1></div>
+      <div class="brand"><span class="tri"></span><h1>CORTEXA MARKETS</h1></div>
     </a>
     ${renderSearch()}
     <a class="back-link" href="/markets/etf-returns.html">← Back to ETF Returns</a>
