@@ -99,8 +99,8 @@ def header(section=None, sub=None):
     pad = "<style>html{scroll-padding-top:128px}</style>" if section == "markets" else ""
     # Markets pages: a light, witty "not advice" line under the header (user 2026-12-21: "for entertainment only, not
     # financial advice, sound witty"). Scrolls away with the page; the full disclaimer stays above the footer.
-    note = ('<div class="cxn-note" role="note"><div><b>For entertainment and education only.</b> '
-            "Not financial advice: we read the market, we don’t run your money.</div></div>") if section == "markets" else ""
+    note = ('<div class="cxn-note" role="note"><div><b>Insight, not instruction.</b> '
+            "Education and entertainment only, never investment advice. We read the data; the decisions remain yours.</div></div>") if section == "markets" else ""
     return ("<!--CXNAV-->" + CSS + pad +
             '<header class="cxn" id="cxn"><div class="cxn-bar">'
             '<a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a>'
