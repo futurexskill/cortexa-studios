@@ -59,6 +59,7 @@ DEFAULT_CONFIG = {
     "notify": "",
     "default_location": "Waves Coffee House, 4250 Kingsway, Burnaby (Metrotown)",
     "max_per_slot": 0,                # 0 = no limit: many parents may request the same time (user 2026-12-16)
+    "weekly": None,                   # {"weeks": 4, "weekday": ["18:00"], "weekend": ["11:00"]}: rolling slots from today, replaces ranges
     "verify_email": False,            # True = parent must click a link first (2 h hold); False = no verification click; request is live at once (you approve anyway)
 }
 
@@ -105,6 +106,15 @@ def hm(s):
 def all_slots(c):
     """every configured slot key in order, blocked ones excluded"""
     blocked, step, keys = set(c["blocked"]), int(c["slot_minutes"]), []
+    wk = c.get("weekly")
+    if wk:
+        d = datetime.now(tzinfo(c)).date()
+        for _ in range(int(wk.get("weeks", 4)) * 7):
+            for t in (wk.get("weekend") if d.weekday() >= 5 else wk.get("weekday")) or []:
+                k = f"{d.isoformat()}T{t}"
+                if d.isoformat() not in blocked and k not in blocked: keys.append(k)
+            d += timedelta(days=1)
+        return sorted(set(keys))
     for r in c["ranges"]:
         d, end = date.fromisoformat(r["from"]), date.fromisoformat(r["to"])
         while d <= end:
