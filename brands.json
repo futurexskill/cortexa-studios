@@ -206,6 +206,17 @@
       "poster": "/branding/films/Dy84UOqnXkM.webp",
       "kind": "Film",
       "platform": "Full film"
+    },
+    {
+      "brand": "cortexa-ai",
+      "title": "Microdrama Factory: How We Make Them",
+      "youtube": "J6GBA5q1jKU",
+      "long": true,
+      "hero": false,
+      "poster": "/branding/films/J6GBA5q1jKU.webp",
+      "kind": "How it's made",
+      "platform": "Claude Code + Grok Lite",
+      "_note": "user 2026-12-26: on home 'watch' rail after the films"
     }
   ],
   "featured_sites": [
