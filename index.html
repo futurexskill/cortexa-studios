@@ -146,6 +146,10 @@
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
   .split .head{margin-bottom:0}
   .split .rail{grid-auto-columns:minmax(170px,1fr)}
+  .split .rail.longs{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}
+  .tile.wide{aspect-ratio:16/9}
+  dialog.wide{max-width:min(1100px,94vw)}
+  .player.wide{aspect-ratio:16/9}
   .cardcat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
 
   .cat{margin-top:44px}
@@ -211,6 +215,7 @@ footer ul.soc{gap:12px;margin-top:10px}footer ul.soc li:first-child{opacity:.75}
     .about,.contact,.split{grid-template-columns:1fr;gap:32px}
     .abouttext{padding-top:0}
     .split .rail{grid-auto-columns:minmax(170px,32%)}
+    .split .rail.longs{grid-template-columns:1fr}
     section{padding:76px 0}
   }
   @media (max-width:600px){
@@ -333,12 +338,11 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
       <div class="head">
         <div class="eyebrow">More to watch</div>
         <h2>Watched by millions. Made to be remembered.</h2>
-        <p>More films from Cortexa. Select a title to play it here.</p>
+        <p>Our full-length films. Select a title to play it here.</p>
       </div>
-      <div class="rail">
-        <a class="tile" href="https://www.youtube.com/shorts/80_xUhow3H4" target="_blank" rel="noopener" data-yt="80_xUhow3H4" data-title="Stay Ahead of AI" aria-label="Cortexa AI: Stay Ahead of AI (play video)"><img src="/branding/films/80_xUhow3H4.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="meta"><span class="tag">AI · Cortexa AI</span><span class="t">Stay Ahead of AI</span></span></a>
-        <a class="tile" href="https://www.youtube.com/shorts/7377G_di6mk" target="_blank" rel="noopener" data-yt="7377G_di6mk" data-title="Graduates Mocked a Homeless Man" aria-label="Cortexa Films: Graduates Mocked a Homeless Man (play video)"><img src="/branding/films/7377G_di6mk.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="meta"><span class="tag">Film · Cortexa Films</span><span class="t">Graduates Mocked a Homeless Man</span></span></a>
-        <a class="tile" href="https://www.youtube.com/shorts/5ynwPqg52HI" target="_blank" rel="noopener" data-yt="5ynwPqg52HI" data-title="She Missed Her Flight Helping a Janitor" aria-label="Cortexa Films: She Missed Her Flight Helping a Janitor (play video)"><img src="/branding/films/5ynwPqg52HI.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="meta"><span class="tag">Film · Cortexa Films</span><span class="t">She Missed Her Flight Helping a Janitor</span></span></a>
+      <div class="rail longs">
+        <a class="tile wide" href="https://www.youtube.com/watch?v=I7p1IFipN-s" target="_blank" rel="noopener" data-yt="I7p1IFipN-s" data-long="1" data-title="My Best Friend Planned My Breakup" aria-label="Cortexa Films: My Best Friend Planned My Breakup (play video)"><img src="/branding/films/I7p1IFipN-s.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="meta"><span class="tag">Film · Cortexa Films · Naina in Vancouver · Ch 1</span><span class="t">My Best Friend Planned My Breakup</span></span></a>
+        <a class="tile wide" href="https://www.youtube.com/watch?v=Dy84UOqnXkM" target="_blank" rel="noopener" data-yt="Dy84UOqnXkM" data-long="1" data-title="Mr. Vale: The Undercover Trillionaire" aria-label="Cortexa Films: Mr. Vale: The Undercover Trillionaire (play video)"><img src="/branding/films/Dy84UOqnXkM.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="meta"><span class="tag">Film · Cortexa Films · Full film</span><span class="t">Mr. Vale: The Undercover Trillionaire</span></span></a>
       </div>
     </div>
   </section>
@@ -401,7 +405,7 @@ document.querySelectorAll('[data-yt],[data-ig]').forEach(function(a){a.addEventL
   if(!dlg.showModal)return; e.preventDefault();
   var f=document.createElement('iframe');
   f.src=a.dataset.yt?'https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1':'https://www.instagram.com/p/'+a.dataset.ig+'/embed/';
-  frame.classList.toggle('ig',!!a.dataset.ig);
+  frame.classList.toggle('ig',!!a.dataset.ig); frame.classList.toggle('wide',!!a.dataset.long); dlg.classList.toggle('wide',!!a.dataset.long);
   f.title=a.dataset.title; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
   frame.replaceChildren(f); dlg.showModal();});});
 dlg.addEventListener('close',function(){frame.replaceChildren()});

@@ -20,7 +20,9 @@ def ext(u):
 
 def tile(m, eager=False):
     b = byid[m["brand"]]
-    if m.get("youtube"):
+    if m.get("youtube") and m.get("long"):
+        url, data = f'https://www.youtube.com/watch?v={m["youtube"]}', f' data-yt="{e(m["youtube"])}" data-long="1" data-title="{e(m["title"])}"'
+    elif m.get("youtube"):
         url, data = f'https://www.youtube.com/shorts/{m["youtube"]}', f' data-yt="{e(m["youtube"])}" data-title="{e(m["title"])}"'
     elif m.get("instagram"):
         url, data = f'https://www.instagram.com/p/{m["instagram"]}/', f' data-ig="{e(m["instagram"])}" data-title="{e(m["title"])}"'
@@ -28,8 +30,9 @@ def tile(m, eager=False):
         url, data = m["url"], ""
     plat = f' · {e(m["platform"])}' if m.get("platform") else ""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'        <a class="tile" href="{e(url)}"{ext(url)}{data} aria-label="{e(b["name"])}: {e(m["title"])} (play video)">'
-            f'<img src="{e(m["poster"])}" alt="" width="540" height="960" {load} decoding="async">{PLAY}'
+    wide = m.get("long")
+    return (f'        <a class="tile{" wide" if wide else ""}" href="{e(url)}"{ext(url)}{data} aria-label="{e(b["name"])}: {e(m["title"])} (play video)">'
+            f'<img src="{e(m["poster"])}" alt="" width="{960 if wide else 540}" height="{540 if wide else 960}" {load} decoding="async">{PLAY}'
             f'<span class="meta"><span class="tag">{e(m["kind"])} · {e(b["name"])}{plat}</span><span class="t">{e(m["title"])}</span></span></a>')
 
 def card(b):
@@ -48,7 +51,8 @@ order = [b for c in R["categories"] for b in live if b["category"] == c["id"]]  
 blocks = ['      <div class="grid">\n' + "\n".join(card(b) for b in order) + "\n      </div>"]
 
 show = [m for m in R["showcase"] if m["brand"] in byid]
-hero = [m for m in show if m.get("hero")][:5]
+hero = [m for m in show if m.get("hero") and not m.get("long")][:5]
+longs = [m for m in show if m.get("long")]   # user 2026-12-25: the "Watched by millions" rail shows our long films
 stats = "\n".join(f'      <li><b>{e(s["value"].replace("{brand_count}", str(len(live))))}</b><span>{e(s["label"])}</span></li>' for s in R["stats"])
 
 jsonld = {"@context": "https://schema.org", "@type": "Organization", "@id": C["hub"] + "#organization",
@@ -81,7 +85,7 @@ pre = f'<link rel="preload" as="image" href="{e(hero[0]["poster"])}">' if hero e
 t = open("hub.template.html").read()
 for k, v in {"{{BRANDS}}": "\n".join(blocks), "{{JSONLD}}": json.dumps(jsonld, indent=2, ensure_ascii=False),
              "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{HERO}}": "\n".join(tile(m, i < 2) for i, m in enumerate(hero)),
-             "{{RAIL}}": "\n".join(tile(m) for m in show if m not in hero), "{{STATS}}": stats, "{{SITES}}": sites, "{{PRELOAD}}": pre,
+             "{{RAIL}}": "\n".join(tile(m) for m in (longs or [m for m in show if m not in hero])), "{{STATS}}": stats, "{{SITES}}": sites, "{{PRELOAD}}": pre,
              "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social}.items():
     assert k in ('{{FOOTER_LINKS}}','{{FILMS_SOCIAL}}','{{COPYRIGHT}}') or k in t, k
     t = t.replace(k, v)
@@ -92,7 +96,7 @@ print("index.html:", len(t), "chars;", len(live), "brands;", len(hero), "hero;",
 
 # ---- finance.html: the daily market read (user 2026-12-21: finance consolidates into cortexa.media) ----
 F = R["finance"]
-films = [m for m in show if m["brand"] == "cortexa-films"][:6] + [m for m in show if m["brand"] == "cortexa-ai"][:2]
+films = [m for m in show if m["brand"] == "cortexa-films" and not m.get("long")][:6] + [m for m in show if m["brand"] == "cortexa-ai"][:2]
 ft = open("finance.template.html").read()
 for k, v in {"{{FILMS}}": "\n".join(tile(m) for m in films), "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."),
              "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social, "{{DATA_BASE}}": F["data_base"], "{{SCREENER_BASE}}": F["screener_base"],

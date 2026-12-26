@@ -185,3 +185,9 @@ deleted after 30 days) → Lambda `cortexa-mail-forwarder` (`register/forwarder/
 - **One footer on every page**: `footer()` in ops/nav.py (Explore · Watch on YouTube: Cortexa Films / Cortexa AI / Wall Street Mindset · Cortexa Films Instagram/TikTok/Facebook · Legal). build.py and `python3 ops/nav.py` inject it as `<!--CXFOOT-->`; templates have no footer of their own.
 - **cortexalpha.ai + wallstreetmindset.com** (distribution E136RWMV6JPH92, function redirect-wsm-to-cortexalpha): every page 301s to the matching cortexa.media page (home + unknown pages -> /markets.html, query kept). /etfs/*, /stocks/*, /market-brief/* data and static assets still serve.
 - Function changes: update-function, test-function on DEVELOPMENT, then publish-function.
+
+## 2026-12-25: long films rail, register fix, Santa feed
+- Home "Watched by millions" rail now shows the LONG films (brands.json showcase items with `"long": true`, 16:9 tiles, wide player).
+  Currently: Naina S1C1 (I7p1IFipN-s) + Mr. Vale: The Undercover Trillionaire (Dy84UOqnXkM). Shorts stay in the hero wall. Markets film tiles skip longs.
+- Register page: script died on a missing footer `#y` element (city dropdown + times never loaded); guarded. Rollbacks in ~/Desktop/AI-Street-archive/{register,thecortexa}-rollback-20261225/.
+- Markets "Watch the story" reads etfs/channelVideos.json (written by ai-street-etf-returns on market days only); refreshed by hand on the Dec 25 holiday for the Santa Rally video.

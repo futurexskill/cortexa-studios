@@ -176,6 +176,26 @@
       "poster": "/branding/films/5ynwPqg52HI.webp",
       "hero": false,
       "kind": "Film"
+    },
+    {
+      "brand": "cortexa-films",
+      "title": "My Best Friend Planned My Breakup",
+      "youtube": "I7p1IFipN-s",
+      "long": true,
+      "hero": false,
+      "poster": "/branding/films/I7p1IFipN-s.webp",
+      "kind": "Film",
+      "platform": "Naina in Vancouver · Ch 1"
+    },
+    {
+      "brand": "cortexa-films",
+      "title": "Mr. Vale: The Undercover Trillionaire",
+      "youtube": "Dy84UOqnXkM",
+      "long": true,
+      "hero": false,
+      "poster": "/branding/films/Dy84UOqnXkM.webp",
+      "kind": "Film",
+      "platform": "Full film"
     }
   ],
   "featured_sites": [
