@@ -134,7 +134,8 @@
       "title": "Everyone Talks About AI",
       "youtube": "1aSVCklOMvE",
       "poster": "/branding/films/1aSVCklOMvE.webp",
-      "hero": true
+      "hero": false,
+      "_note": "removed from home hero by user 2026-12-25"
     },
     {
       "brand": "cortexa-films",
