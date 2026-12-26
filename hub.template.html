@@ -109,7 +109,7 @@
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
   .split .head{margin-bottom:0}
   .split .rail{grid-auto-columns:minmax(170px,1fr)}
-  .split .rail.longs{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}
+  .split .rail.longs,.rail.longs{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
   .tile.wide{aspect-ratio:16/9}
   .tile.wide .meta,.tile.wide::after{display:none}  /* long thumbnails carry their own title text */
   dialog.wide{max-width:min(1100px,94vw)}
@@ -179,7 +179,7 @@ footer ul.soc{gap:12px;margin-top:10px}footer ul.soc li:first-child{opacity:.75}
     .about,.contact,.split{grid-template-columns:1fr;gap:32px}
     .abouttext{padding-top:0}
     .split .rail{grid-auto-columns:minmax(170px,32%)}
-    .split .rail.longs{grid-template-columns:1fr}
+    .split .rail.longs,.rail.longs{grid-template-columns:1fr}
     section{padding:76px 0}
   }
   @media (max-width:600px){
@@ -228,7 +228,7 @@ footer ul.soc{gap:12px;margin-top:10px}footer ul.soc li:first-child{opacity:.75}
   </section>
 
   <section id="showing">
-    <div class="wrap split">
+    <div class="wrap">
       <div class="head">
         <div class="eyebrow">More to watch</div>
         <h2>Watched by millions. Made to be remembered.</h2>
