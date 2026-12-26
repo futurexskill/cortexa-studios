@@ -148,6 +148,7 @@
   .split .rail{grid-auto-columns:minmax(170px,1fr)}
   .split .rail.longs{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}
   .tile.wide{aspect-ratio:16/9}
+  .tile.wide .meta,.tile.wide::after{display:none}  /* long thumbnails carry their own title text */
   dialog.wide{max-width:min(1100px,94vw)}
   .player.wide{aspect-ratio:16/9}
   .cardcat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
