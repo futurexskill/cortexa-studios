@@ -266,7 +266,7 @@ const API = "https://qkkemrtejmn2upnb37lr332tcy0ctpaw.lambda-url.us-east-1.on.aw
 const $ = id => document.getElementById(id);
 const t0 = Date.now();
 let data = null, day = null, slot = null, capToken = "";
-$("y").textContent = new Date().getFullYear();
+if($("y")) $("y").textContent = new Date().getFullYear();
 const source = (new URLSearchParams(location.search).get("from") || "").slice(0, 30);
 
 function setCap(c){ if(!c) return; $("capq").textContent = c.q; capToken = c.token; $("cap").value = ""; }
