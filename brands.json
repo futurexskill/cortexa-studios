@@ -271,6 +271,12 @@
   "ai": {
     "videos": [
       {
+        "id": "sgxSMUIWmcU",
+        "title": "Quality AI Drama for $2 a Minute (Claude Does Everything)",
+        "published": "2026-12-26",
+        "short": true
+      },
+      {
         "id": "dQ6UStoIrkk",
         "title": "AI Video Creation for Beginners: Muse Video 2, Best Tools & How to Get Started",
         "published": "2026-12-20",
@@ -341,12 +347,6 @@
         "title": "The 2026 AI Race in 7 Minutes: OpenAI vs Google vs Anthropic",
         "published": "2026-12-15",
         "short": false
-      },
-      {
-        "id": "Xf7-4SieaVo",
-        "title": "This AI Works on One Job for a Whole Day",
-        "published": "2026-12-15",
-        "short": true
       }
     ],
     "_note": "ai.html (user 2026-12-21): latest Cortexa AI videos, Get Started, course link to the Udemy AE course (not futurexskills.com). Refresh: ops/ai_feed.py then build.py.",
