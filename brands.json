@@ -319,20 +319,8 @@
         "short": true
       },
       {
-        "id": "SwcnTSe_4Bo",
-        "title": "Same Question, 3 Top AIs: Which Explains It Best?",
-        "published": "2026-12-16",
-        "short": true
-      },
-      {
         "id": "-9g-9PJOfHc",
         "title": "GPT-4o vs GPT-5 vs GPT-6: 2 Years of OpenAI Models Tested on 60 Tasks",
-        "published": "2026-12-16",
-        "short": false
-      },
-      {
-        "id": "O1tiQkOiOGY",
-        "title": "AI in 2027: 7 Changes Coming to Your Job",
         "published": "2026-12-16",
         "short": false
       },
@@ -366,6 +354,67 @@
     "first7": "hhpf2prKoMk",
     "course_url": "https://www.udemy.com/course/machine-learning-deep-learning-model-deployment/?referralCode=E1443BEB8990D90B8A22",
     "_course_note": "Same AE course link as the FutureX YouTube descriptions (user 2026-12-21). No separate coupon.",
-    "discovery_until": "2026-12-26"
+    "discovery_until": "2026-12-26",
+    "featured": {
+      "id": "J6GBA5q1jKU",
+      "title": "Microdrama Factory: Claude Code + Grok Lite, $2 a Minute",
+      "published": "2026-12-26",
+      "short": false
+    },
+    "playlists": [
+      {
+        "id": "PLPz4verAPBI0",
+        "title": "Start making microdramas",
+        "sub": "How to Create AI Microdramas",
+        "text": "Part 1 by hand with ChatGPT + Kling, Part 2 with zero typing, Part 3 the $2-a-minute factory.",
+        "videos": [
+          {
+            "id": "kMwJPJKbpac",
+            "title": "How to Make an AI Microdrama with ChatGPT + Kling 4 (Step-by-Step for Beginners)"
+          },
+          {
+            "id": "R-USbaO9uYo",
+            "title": "How to Automate AI Filmmaking with Claude Code, ChatGPT & Kling"
+          },
+          {
+            "id": "J6GBA5q1jKU",
+            "title": "Microdrama Factory: Claude Code + Grok Lite, $2 a Minute"
+          }
+        ]
+      },
+      {
+        "id": "PLCfG9hQeJJHA",
+        "title": "Start with AI",
+        "sub": "Start Here: AI for Everyone",
+        "text": "For complete beginners. Watch in order, pause often, and try each idea as you go.",
+        "videos": [
+          {
+            "id": "7m8JekNJUSE",
+            "title": "How to Get Started with AI in 2027 (Complete Beginner's Guide)"
+          },
+          {
+            "id": "hhpf2prKoMk",
+            "title": "Your First 7 Days with AI: Try It With Me (Beginner's Guide)"
+          },
+          {
+            "id": "-mw0NFqx8qM",
+            "title": "Make Your Own Games With AI (No Coding, Any Age)"
+          },
+          {
+            "id": "dQ6UStoIrkk",
+            "title": "AI Video Creation for Beginners: Muse Video 2, Best Tools & How to Get Started"
+          },
+          {
+            "id": "kMwJPJKbpac",
+            "title": "How to Make an AI Microdrama with ChatGPT + Kling 4 (Step-by-Step for Beginners)"
+          },
+          {
+            "id": "R-USbaO9uYo",
+            "title": "How to Automate AI Filmmaking with Claude Code, ChatGPT & Kling"
+          }
+        ]
+      }
+    ],
+    "_featured_note": "user 2026-12-26: Microdrama Factory is the main video on ai.html; playlists shown under it"
   }
 }

@@ -113,7 +113,9 @@ print("markets.html:", len(ft), "chars;", len(films), "Cortexa tiles;", len(F["f
 # ---- ai.html: what is happening in AI (user 2026-12-21). Videos: ops/ai_feed.py ----
 A = R["ai"]
 AI_YT = "https://www.youtube.com/@TheCortexaAI"
-longs = [v for v in A["videos"] if not v["short"]]
+FEAT = A.get("featured")
+longs = [v for v in A["videos"] if not v["short"] and (not FEAT or v["id"] != FEAT["id"])]
+if FEAT: longs = [FEAT] + longs
 shorts = [v for v in A["videos"] if v["short"]][:10]
 PL = '<span class="pl"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>'
 def when(d):
@@ -123,11 +125,16 @@ def avid(v, big=False):
     q = "maxresdefault" if big else "hqdefault"
     return (f'      <a class="vid{" big" if big else ""}" href="https://youtu.be/{e(v["id"])}" target="_blank" rel="noopener" data-yt="{e(v["id"])}" data-title="{e(v["title"])}">'
             f'<div class="th"><img src="https://i.ytimg.com/vi/{e(v["id"])}/{q}.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg\'" alt="" loading="{"eager" if big else "lazy"}">{PL}</div>'
-            f'<div class="t">{"<span class=tag>NEW</span><br>" if big else ""}{e(v["title"])}<span class="when">{when(v["published"])}</span></div></a>')
+            f'<div class="t">{("<span class=tag>FEATURED</span><br>" if FEAT else "<span class=tag>NEW</span><br>") if big else ""}{e(v["title"])}{('<span class="when">' + when(v["published"]) + '</span>') if v.get("published") else ""}</div></a>')
 ss = "\n".join(f'        <a class="sv" href="https://www.youtube.com/shorts/{e(v["id"])}" target="_blank" rel="noopener" data-yt="{e(v["id"])}" data-title="{e(v["title"])}">'
                 f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/oar2.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg\'" alt="" loading="lazy"><span class="m">{e(v["title"])}</span></a>' for v in shorts)
 at = open("ai.template.html").read()
-for k, v in {"{{LATEST}}": avid(longs[0], True), "{{RAIL}}": "\n".join(avid(v) for v in longs[1:8]), "{{SHORTS}}": ss,
+def plsec(p):
+    vids = "\n".join(avid(dict(v, published="")) for v in p["videos"])
+    return (f'  <section class="sec">\n    <div class="wrap">\n      <div class="sh"><h2>{e(p["title"])}</h2><a class="s" href="https://www.youtube.com/playlist?list={e(p["id"])}" target="_blank" rel="noopener">Open the playlist →</a></div>\n'
+            f'      <p class="plx"><b>{e(p["sub"])}</b> · {e(p["text"])}</p>\n      <div class="rail vids">\n{vids}\n      </div>\n    </div>\n  </section>\n')
+pls = "\n".join(plsec(p) for p in A.get("playlists", []))
+for k, v in {"{{PLAYLISTS}}": pls, "{{LATEST}}": avid(longs[0], True), "{{RAIL}}": "\n".join(avid(v) for v in longs[1:8]), "{{SHORTS}}": ss,
              "{{AI_YT}}": AI_YT, "{{FIRST7}}": e(A["first7"]), "{{PLAYLIST}}": e(A["playlist"]), "{{COURSE}}": e(A["course_url"]),
              "{{DISCOVERY_UNTIL}}": A["discovery_until"], "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social}.items():
     assert k in ('{{FOOTER_LINKS}}','{{FILMS_SOCIAL}}','{{COPYRIGHT}}') or k in at, k
