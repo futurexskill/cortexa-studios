@@ -129,13 +129,21 @@
       "kind": "Film"
     },
     {
-      "brand": "cortexa-ai",
-      "kind": "AI",
-      "title": "Everyone Talks About AI",
-      "youtube": "1aSVCklOMvE",
-      "poster": "/branding/films/1aSVCklOMvE.webp",
-      "hero": false,
-      "_note": "removed from home hero by user 2026-12-25"
+      "brand": "cortexa-films",
+      "kind": "Film",
+      "platform": "Instagram",
+      "title": "He Lost Everything in the Market Crash",
+      "instagram": "Df_NsUyMgo_",
+      "poster": "/branding/films/ig-Df_NsUyMgo_.webp",
+      "hero": true
+    },
+    {
+      "brand": "cortexa-films",
+      "title": "The Homeless Wedding Guest",
+      "youtube": "j6qcw2Ihrzs",
+      "poster": "/branding/films/j6qcw2Ihrzs.webp",
+      "hero": true,
+      "kind": "Film"
     },
     {
       "brand": "cortexa-films",
@@ -147,12 +155,13 @@
       "hero": true
     },
     {
-      "brand": "cortexa-films",
-      "title": "The Homeless Wedding Guest",
-      "youtube": "j6qcw2Ihrzs",
-      "poster": "/branding/films/j6qcw2Ihrzs.webp",
-      "hero": true,
-      "kind": "Film"
+      "brand": "cortexa-ai",
+      "kind": "AI",
+      "title": "Everyone Talks About AI",
+      "youtube": "1aSVCklOMvE",
+      "poster": "/branding/films/1aSVCklOMvE.webp",
+      "hero": false,
+      "_note": "removed from home hero by user 2026-12-25"
     },
     {
       "brand": "cortexa-ai",
