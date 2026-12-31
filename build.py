@@ -96,7 +96,7 @@ print("index.html:", len(t), "chars;", len(live), "brands;", len(hero), "hero;",
 
 # ---- finance.html: the daily market read (user 2026-12-21: finance consolidates into cortexa.media) ----
 F = R["finance"]
-films = [m for m in show if m["brand"] == "cortexa-films" and not m.get("long")][:6] + [m for m in show if m["brand"] == "cortexa-ai"][:2]
+films = [m for m in show if m["brand"] == "cortexa-films" and not m.get("long")][:6]   # no Cortexa AI Shorts (user 2026-12-30)
 ft = open("finance.template.html").read()
 for k, v in {"{{FILMS}}": "\n".join(tile(m) for m in films), "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."),
              "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social, "{{DATA_BASE}}": F["data_base"], "{{SCREENER_BASE}}": F["screener_base"],
@@ -129,6 +129,9 @@ def avid(v, big=False):
 ss = "\n".join(f'        <a class="sv" href="https://www.youtube.com/shorts/{e(v["id"])}" target="_blank" rel="noopener" data-yt="{e(v["id"])}" data-title="{e(v["title"])}">'
                 f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/oar2.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg\'" alt="" loading="lazy"><span class="m">{e(v["title"])}</span></a>' for v in shorts)
 at = open("ai.template.html").read()
+if not A.get("show_shorts"):
+    import re
+    at, n = re.subn(r"<!--SHORTS-->.*?<!--/SHORTS-->\n", "<!--{{SHORTS}}-->", at, flags=re.S); assert n == 1; shorts, ss = [], "no shorts"
 def plsec(p):
     vids = "\n".join(avid(dict(v, published="")) for v in p["videos"])
     return (f'  <section class="sec">\n    <div class="wrap">\n      <div class="sh"><h2>{e(p["title"])}</h2><a class="s" href="https://www.youtube.com/playlist?list={e(p["id"])}" target="_blank" rel="noopener">Open the playlist →</a></div>\n'

@@ -269,6 +269,8 @@
     ]
   },
   "ai": {
+    "show_shorts": false,
+    "_show_shorts_note": "user 2026-12-30: no Cortexa AI Shorts anywhere on the site (films Shorts stay). true brings back the AI in 60 seconds section.",
     "videos": [
       {
         "id": "sgxSMUIWmcU",
