@@ -28,7 +28,7 @@ def port(fn):
     s = re.sub(r'\s*<link rel="manifest"[^>]*>', "", s)
     for a, b in (("icon-16.png", "favicon-16x16.png"), ("icon-32.png", "favicon-32x32.png"), ("icon-48.png", "favicon-32x32.png"), ("icon-180.png", "apple-touch-icon.png")):
         s = s.replace("/icons/" + a, "/icons/" + b)
-    s = s.replace("https://cortexalpha.ai/icons/og-image.png", "https://cortexa.media/branding/cortexa-og-v4.jpg")
+    s = s.replace("https://cortexalpha.ai/icons/og-image.png", "https://cortexa.media/branding/cortexa-og-v5.jpg")
     # absolute + internal links
     s = re.sub(r"https://(www\.)?cortexalpha\.ai/(" + LOCAL + r")\.html", r"https://cortexa.media/markets/\2.html", s)
     s = re.sub(r"https://(www\.)?cortexalpha\.ai/?", "https://cortexa.media/markets.html", s)

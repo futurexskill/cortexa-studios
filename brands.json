@@ -5,7 +5,8 @@
     "hub": "https://cortexa.media/",
     "copyright_name": "Cortexa",
     "_legal": "Copyright/legalName = \"Cortexa\" until the Cortexa Media Inc. registration is confirmed (user 2026-12-12: registration next week). Then set copyright_name to \"Cortexa Media Inc.\" (build adds one period) and update the two sister-site footers.",
-    "_contact": "Partnership/contact section removed from the home page (user 2026-12-13: not ready yet). Old text: git history, commit 454d639."
+    "_contact": "Partnership/contact section removed from the home page (user 2026-12-13: not ready yet). Old text: git history, commit 454d639.",
+    "_relationship": "Cortexa Media = parent company; Cortexa Films = original cinematic entertainment; Cortexa AI = AI filmmaking education and production technology (user 2026-12-30)"
   },
   "categories": [
     {
@@ -14,7 +15,7 @@
     },
     {
       "id": "education",
-      "title": "Artificial Intelligence"
+      "title": "AI Filmmaking"
     },
     {
       "id": "finance",
@@ -57,7 +58,7 @@
       "name": "Cortexa AI",
       "category": "education",
       "status": "active",
-      "description": "AI filmmaking, shown step by step: how we write, shoot and finish films with AI, with the real tools, prompts and costs.",
+      "description": "The art and technology of AI filmmaking: practical tutorials, tool comparisons and behind-the-scenes lessons from our original film productions.",
       "primary": {
         "label": "Explore Cortexa AI",
         "url": "/ai.html"
@@ -72,7 +73,9 @@
       "secondary": {
         "label": "Watch on YouTube",
         "url": "https://www.youtube.com/@TheCortexaAI"
-      }
+      },
+      "tagline": "The Art and Technology of AI Filmmaking",
+      "long_description": "Cortexa AI explores the art and technology behind AI filmmaking. Learn how to turn ideas into cinematic stories using generative AI, consistent characters, advanced video generation and end-to-end production workflows. We share practical tutorials, tool comparisons, filmmaking experiments and real-world lessons from our original film productions."
     },
     {
       "id": "wall-street-mindset",

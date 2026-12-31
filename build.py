@@ -57,7 +57,7 @@ stats = "\n".join(f'      <li><b>{e(s["value"].replace("{brand_count}", str(len(
 
 jsonld = {"@context": "https://schema.org", "@type": "Organization", "@id": C["hub"] + "#organization",
           "name": C["name"], "url": C["hub"], "logo": C["hub"] + "branding/cortexa-new-profile.png",
-          "description": "Independent digital media and technology company creating original entertainment and clear AI insights.",
+          "description": "Independent digital media and technology company creating original films and AI filmmaking education.", "alternateName": "Cortexa Media",
           "foundingLocation": {"@type": "Place", "name": "Vancouver, British Columbia, Canada"},
           "subOrganization": [{"@type": "Organization", "name": b["name"],
                                "url": b["primary"]["url"] if b["primary"]["url"].startswith("http") else C["hub"]} for b in live],
@@ -73,7 +73,7 @@ soc = [x for x in byid["cortexa-films"]["socials"] if x["label"] in ("Instagram"
 films_social = ('    <ul class="soc" aria-label="Cortexa Films on social media"><li>Cortexa Films on</li>' + "".join(
     f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["label"])}</a></li>' for x in soc) + "</ul>")
 LINE = {"cortexa-films": "Original films, microdramas and series",
-        "cortexa-ai": "How to make films with AI, step by step",
+        "cortexa-ai": "The art and technology of AI filmmaking",
         "wall-street-mindset": "The market, read daily: data, history and stories"}
 sites = "\n".join(
     f'        <a class="site" href="{e(byid[i]["primary"]["url"])}"{ext(byid[i]["primary"]["url"])}><img src="{e(byid[i]["logo"])}" alt="" width="56" height="56">'
@@ -141,7 +141,7 @@ def plsec(p):
             f'      <p class="plx"><b>{e(p["sub"])}</b> · {e(p["text"])}</p>\n      <div class="rail vids">\n{vids}\n      </div>\n    </div>\n  </section>\n')
 pls = "\n".join(plsec(p) for p in A.get("playlists", []))
 for k, v in {"{{LATEST}}": avid(longs[0], True), "{{RAIL}}": "\n".join(avid(v) for v in longs[1:8]), "{{SHORTS}}": ss,
-             "{{AI_YT}}": AI_YT, "{{PLAYLIST}}": e(A["playlist"]), "{{MADE}}": "\n".join(avid({"id": m["youtube"], "title": m["title"]}) for m in show if m.get("long") and m["brand"] == "cortexa-films"),
+             "{{AI_YT}}": AI_YT, "{{AI_DESC}}": e(byid["cortexa-ai"]["long_description"]), "{{AI_LD}}": json.dumps({"@context": "https://schema.org", "@type": "Organization", "@id": C["hub"] + "ai.html#cortexa-ai", "name": "Cortexa AI", "slogan": byid["cortexa-ai"]["tagline"], "description": byid["cortexa-ai"]["long_description"], "url": C["hub"] + "ai.html", "sameAs": [AI_YT], "knowsAbout": ["AI filmmaking", "AI video generation", "AI image generation", "Character consistency", "Cinematic storytelling", "AI voice generation", "Film production workflows"], "parentOrganization": {"@type": "Organization", "@id": C["hub"] + "#organization", "name": "Cortexa Media"}}, indent=2), "{{PLAYLIST}}": e(A["playlist"]), "{{MADE}}": "\n".join(avid({"id": m["youtube"], "title": m["title"]}) for m in show if m.get("long") and m["brand"] == "cortexa-films"),
              "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social}.items():
     assert k in ('{{FOOTER_LINKS}}','{{FILMS_SOCIAL}}','{{COPYRIGHT}}') or k in at, k
     at = at.replace(k, v)

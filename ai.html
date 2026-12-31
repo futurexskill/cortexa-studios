@@ -4,15 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Cortexa AI — AI filmmaking, step by step</title>
-<meta name="description" content="Learn AI filmmaking from a working studio: how to write, shoot and finish a film with AI, with the real tools, prompts and costs.">
+<title>Cortexa AI — The Art and Technology of AI Filmmaking</title>
+<meta name="description" content="AI filmmaking tutorials, tool comparisons and behind-the-scenes lessons: consistent characters, cinematic shots, AI voice and script-to-screen workflows.">
+<meta name="keywords" content="AI filmmaking, AI filmmaking tutorial, AI film production, AI video generation, AI image generation, character consistency, cinematic AI video, AI microdrama, script to screen AI workflow, AI voice generation, AI sound design, AI video editing, filmmaking automation, Cortexa AI, Cortexa Films">
 <link rel="canonical" href="https://cortexa.media/ai.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cortexa">
-<meta property="og:title" content="Cortexa AI — AI filmmaking, step by step">
-<meta property="og:description" content="How we make films with AI: free step-by-step videos with the real tools, prompts and costs.">
+<meta property="og:title" content="Cortexa AI — The Art and Technology of AI Filmmaking">
+<meta property="og:description" content="Turn ideas into cinematic stories with AI. Practical tutorials, tool comparisons and real lessons from our original film productions.">
 <meta property="og:url" content="https://cortexa.media/ai.html">
-<meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v4.jpg">
+<meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v5.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07080b">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
@@ -95,6 +96,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .event{display:none;margin-top:14px;background:var(--card);border:1px dashed rgba(233,184,114,.45);border-radius:16px;padding:16px 18px;font-size:14.5px}
 .event b{color:var(--text)}
 .event a{color:var(--accent);font-weight:700}
+.craft{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.craft div{border-top:1px solid var(--line-2);padding:18px 4px 10px}
+.craft h3{color:var(--text);font-size:17px;font-weight:800;margin-bottom:6px}
+.craft p{font-size:14.5px}
+.about{max-width:820px;font-size:18px;margin-bottom:26px}
+@media (max-width:980px){.craft{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.craft{grid-template-columns:1fr}.about{font-size:16px}}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .more a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .2s}
 .more a:hover{border-color:var(--line-2)}
@@ -113,6 +121,34 @@ dialog .close{display:block;margin:0 0 8px auto;background:none;border:1px solid
 @media (max-width:600px){.wrap{width:calc(100% - 28px)}.more{grid-template-columns:1fr}.hero p{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://cortexa.media/ai.html#cortexa-ai",
+  "name": "Cortexa AI",
+  "slogan": "The Art and Technology of AI Filmmaking",
+  "description": "Cortexa AI explores the art and technology behind AI filmmaking. Learn how to turn ideas into cinematic stories using generative AI, consistent characters, advanced video generation and end-to-end production workflows. We share practical tutorials, tool comparisons, filmmaking experiments and real-world lessons from our original film productions.",
+  "url": "https://cortexa.media/ai.html",
+  "sameAs": [
+    "https://www.youtube.com/@TheCortexaAI"
+  ],
+  "knowsAbout": [
+    "AI filmmaking",
+    "AI video generation",
+    "AI image generation",
+    "Character consistency",
+    "Cinematic storytelling",
+    "AI voice generation",
+    "Film production workflows"
+  ],
+  "parentOrganization": {
+    "@type": "Organization",
+    "@id": "https://cortexa.media/#organization",
+    "name": "Cortexa Media"
+  }
+}
+</script>
 </head>
 <body>
 <!--CXNAV--><style id="cxn-css">
@@ -182,9 +218,9 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Cortexa AI · AI filmmaking</div>
-      <h1>Make films with AI, <span class="g">step by step.</span></h1>
-      <p>We make original films with AI and show you how: the script, the pictures, the voices, the edit, and what it really costs.</p>
+      <div class="eyebrow">Cortexa AI</div>
+      <h1>The Art and Technology of <span class="g">AI Filmmaking</span></h1>
+      <p>Turn ideas into cinematic stories with generative AI. Practical tutorials, tool comparisons and real-world lessons from our own film productions.</p>
       <div class="cta">
         <a class="btn p" href="#start">Start making films</a>
         <a class="btn" href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">Subscribe on YouTube</a>
@@ -226,10 +262,25 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
     </div>
   </section>
 
+  <section class="sec" id="craft">
+    <div class="wrap">
+      <div class="sh"><h2>The craft, covered</h2></div>
+      <p class="about">Cortexa AI explores the art and technology behind AI filmmaking. Learn how to turn ideas into cinematic stories using generative AI, consistent characters, advanced video generation and end-to-end production workflows. We share practical tutorials, tool comparisons, filmmaking experiments and real-world lessons from our original film productions.</p>
+      <div class="craft">
+        <div><h3>Cinematic storytelling</h3><p>Script, scene and shot: tutorials that start with the story, not the software.</p></div>
+        <div><h3>Image and video tools</h3><p>The generators compared on real scenes: quality, control and price.</p></div>
+        <div><h3>Characters and shots</h3><p>Keeping a face the same from scene to scene, and framing it like cinema.</p></div>
+        <div><h3>Script to screen</h3><p>Complete production workflows, from the first idea to the finished cut.</p></div>
+        <div><h3>Voice, sound and edit</h3><p>AI voices, sound design and the cutting decisions that hold a scene together.</p></div>
+        <div><h3>Automation and cost</h3><p>What to automate, what to do by hand, and what a minute of film costs.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="wrap more">
-      <a href="/markets.html"><b>Markets →</b>The market, read daily: data, history and stories.</a>
-      <a href="/#showing"><b>Films →</b>Films about kindness, courage and second chances.</a>
+      <a href="/#showing"><b>Cortexa Films →</b>Original cinematic entertainment, and the productions we learn from.</a>
+      <a href="/"><b>Cortexa Media →</b>The parent company behind Cortexa Films and Cortexa AI.</a>
     </div>
   </section>
 </main>
@@ -269,6 +320,6 @@ dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); })
 .cxf .cxf-bot{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:#6f6e77}
 @media (max-width:900px){.cxf .cxf-top{grid-template-columns:repeat(2,1fr)}.cxf .cxf-brand{grid-column:1/-1}}
 @media (max-width:640px){.cxf .cxf-in{width:calc(100% - 28px);padding:40px 0 24px}.cxf .cxf-top{gap:28px 20px}}
-</style><footer class="cxf" aria-label="Cortexa"><div class="cxf-in"><div class="cxf-top"><div class="cxf-brand"><a href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="34" height="34">CORTEXA</a><p>Stories. Knowledge. Intelligence. Original films, AI explained and the market, read daily.</p></div><div class="cxf-col"><h3>Explore</h3><ul><li><a href="/#showing">Films</a></li><li><a href="/markets.html">Markets</a></li><li><a href="/ai.html">AI</a></li></ul></div><div class="cxf-col"><h3>Watch on YouTube</h3><ul><li><a href="https://www.youtube.com/@cortexafilms" target="_blank" rel="noopener">Cortexa Films</a></li><li><a href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">Cortexa AI</a></li><li><a href="https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw" target="_blank" rel="noopener">Wall Street Mindset</a></li></ul></div><div class="cxf-col"><h3>Cortexa Films</h3><ul><li><a href="https://www.instagram.com/cortexafilms/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@cortexafilms" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/p/Cortexa-Films-61596012118510/" target="_blank" rel="noopener">Facebook</a></li></ul></div><div class="cxf-col"><h3>Legal</h3><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/markets/terms-of-use.html">Terms of Use</a></li></ul></div></div><div class="cxf-bot">&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div></div></footer><script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script><!--/CXFOOT-->
+</style><footer class="cxf" aria-label="Cortexa"><div class="cxf-in"><div class="cxf-top"><div class="cxf-brand"><a href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="34" height="34">CORTEXA</a><p>Stories. Knowledge. Intelligence. Original films, the craft of AI filmmaking and the market, read daily.</p></div><div class="cxf-col"><h3>Explore</h3><ul><li><a href="/#showing">Films</a></li><li><a href="/markets.html">Markets</a></li><li><a href="/ai.html">AI Filmmaking</a></li></ul></div><div class="cxf-col"><h3>Watch on YouTube</h3><ul><li><a href="https://www.youtube.com/@cortexafilms" target="_blank" rel="noopener">Cortexa Films</a></li><li><a href="https://www.youtube.com/@TheCortexaAI" target="_blank" rel="noopener">Cortexa AI</a></li><li><a href="https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw" target="_blank" rel="noopener">Wall Street Mindset</a></li></ul></div><div class="cxf-col"><h3>Cortexa Films</h3><ul><li><a href="https://www.instagram.com/cortexafilms/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@cortexafilms" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/p/Cortexa-Films-61596012118510/" target="_blank" rel="noopener">Facebook</a></li></ul></div><div class="cxf-col"><h3>Legal</h3><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/markets/terms-of-use.html">Terms of Use</a></li></ul></div></div><div class="cxf-bot">&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div></div></footer><script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script><!--/CXFOOT-->
 </body>
 </html>

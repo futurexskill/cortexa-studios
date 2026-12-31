@@ -124,7 +124,7 @@ def footer():
     ext = ' target="_blank" rel="noopener"'
     col = lambda h, links: (f'<div class="cxf-col"><h3>{h}</h3><ul>' +
                             "".join(f'<li><a href="{u}"{ext if u.startswith("http") else ""}>{t}</a></li>' for t, u in links) + "</ul></div>")
-    cols = (col("Explore", [("Films", "/#showing"), ("Markets", "/markets.html"), ("AI", AI_URL)]) +
+    cols = (col("Explore", [("Films", "/#showing"), ("Markets", "/markets.html"), ("AI Filmmaking", AI_URL)]) +
             col("Watch on YouTube", [("Cortexa Films", yt("cortexa-films")), ("Cortexa AI", yt("cortexa-ai")),
                                      ("Wall Street Mindset", yt("wall-street-mindset"))]) +
             col("Cortexa Films", [(k, soc[k]) for k in ("Instagram", "TikTok", "Facebook") if k in soc]) +
@@ -147,7 +147,7 @@ def footer():
 </style>"""
     return ("<!--CXFOOT-->" + css + '<footer class="cxf" aria-label="Cortexa"><div class="cxf-in"><div class="cxf-top">'
             '<div class="cxf-brand"><a href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="34" height="34">CORTEXA</a>'
-            "<p>Stories. Knowledge. Intelligence. Original films, AI explained and the market, read daily.</p></div>" + cols +
+            "<p>Stories. Knowledge. Intelligence. Original films, the craft of AI filmmaking and the market, read daily.</p></div>" + cols +
             '</div><div class="cxf-bot">&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div></div></footer>'
             '<script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script>'
             "<!--/CXFOOT-->")
