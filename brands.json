@@ -133,9 +133,9 @@
     },
     {
       "brand": "cortexa-films",
-      "title": "She Took the Picture. He Kept the Messages.",
-      "youtube": "6LV4aMte8-8",
-      "poster": "/branding/films/6LV4aMte8-8.webp",
+      "title": "She Missed Her Flight Helping a Janitor",
+      "youtube": "5ynwPqg52HI",
+      "poster": "/branding/films/5ynwPqg52HI.webp",
       "hero": true,
       "kind": "Film"
     },
@@ -179,14 +179,6 @@
       "title": "Graduates Mocked a Homeless Man",
       "youtube": "7377G_di6mk",
       "poster": "/branding/films/7377G_di6mk.webp",
-      "hero": false,
-      "kind": "Film"
-    },
-    {
-      "brand": "cortexa-films",
-      "title": "She Missed Her Flight Helping a Janitor",
-      "youtube": "5ynwPqg52HI",
-      "poster": "/branding/films/5ynwPqg52HI.webp",
       "hero": false,
       "kind": "Film"
     },
