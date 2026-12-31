@@ -191,3 +191,7 @@ deleted after 30 days) → Lambda `cortexa-mail-forwarder` (`register/forwarder/
   Currently: Naina S1C1 (I7p1IFipN-s) + Mr. Vale: The Undercover Trillionaire (Dy84UOqnXkM). Shorts stay in the hero wall. Markets film tiles skip longs.
 - Register page: script died on a missing footer `#y` element (city dropdown + times never loaded); guarded. Rollbacks in ~/Desktop/AI-Street-archive/{register,thecortexa}-rollback-20261225/.
 - Markets "Watch the story" reads etfs/channelVideos.json (written by ai-street-etf-returns on market days only); refreshed by hand on the Dec 25 holiday for the Santa Rally video.
+
+## 2026-12-30: AI page = AI filmmaking only (user)
+- ai.html shows only the ids in brands.json `ai.filmmaking_only` (order kept); add each new filmmaking long there after `ops/ai_feed.py`. AI news, learning guides, Discovery Hour and the Udemy card were removed.
+- No Cortexa AI Shorts anywhere (`ai.show_shorts: false`). Rollbacks: ~/Desktop/AI-Street-archive/thecortexa-rollback-20261230{,b}/.

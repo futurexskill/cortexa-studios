@@ -73,7 +73,7 @@ soc = [x for x in byid["cortexa-films"]["socials"] if x["label"] in ("Instagram"
 films_social = ('    <ul class="soc" aria-label="Cortexa Films on social media"><li>Cortexa Films on</li>' + "".join(
     f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["label"])}</a></li>' for x in soc) + "</ul>")
 LINE = {"cortexa-films": "Original films, microdramas and series",
-        "cortexa-ai": "AI news and ideas explained simply, for everyone",
+        "cortexa-ai": "How to make films with AI, step by step",
         "wall-street-mindset": "The market, read daily: data, history and stories"}
 sites = "\n".join(
     f'        <a class="site" href="{e(byid[i]["primary"]["url"])}"{ext(byid[i]["primary"]["url"])}><img src="{e(byid[i]["logo"])}" alt="" width="56" height="56">'
@@ -116,6 +116,9 @@ AI_YT = "https://www.youtube.com/@TheCortexaAI"
 FEAT = A.get("featured")
 longs = [v for v in A["videos"] if not v["short"] and (not FEAT or v["id"] != FEAT["id"])]
 if FEAT: longs = [FEAT] + longs
+ORDER = A["filmmaking_only"]   # user 2026-12-30: filmmaking videos only
+longs = sorted((v for v in longs if v["id"] in ORDER), key=lambda v: ORDER.index(v["id"]))
+assert len(longs) == len(ORDER), "a filmmaking video is missing from ai.videos"
 shorts = [v for v in A["videos"] if v["short"]][:10]
 PL = '<span class="pl"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>'
 def when(d):
@@ -137,9 +140,9 @@ def plsec(p):
     return (f'  <section class="sec">\n    <div class="wrap">\n      <div class="sh"><h2>{e(p["title"])}</h2><a class="s" href="https://www.youtube.com/playlist?list={e(p["id"])}" target="_blank" rel="noopener">Open the playlist →</a></div>\n'
             f'      <p class="plx"><b>{e(p["sub"])}</b> · {e(p["text"])}</p>\n      <div class="rail vids">\n{vids}\n      </div>\n    </div>\n  </section>\n')
 pls = "\n".join(plsec(p) for p in A.get("playlists", []))
-for k, v in {"{{PLAYLISTS}}": pls, "{{LATEST}}": avid(longs[0], True), "{{RAIL}}": "\n".join(avid(v) for v in longs[1:8]), "{{SHORTS}}": ss,
-             "{{AI_YT}}": AI_YT, "{{FIRST7}}": e(A["first7"]), "{{PLAYLIST}}": e(A["playlist"]), "{{COURSE}}": e(A["course_url"]),
-             "{{DISCOVERY_UNTIL}}": A["discovery_until"], "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social}.items():
+for k, v in {"{{LATEST}}": avid(longs[0], True), "{{RAIL}}": "\n".join(avid(v) for v in longs[1:8]), "{{SHORTS}}": ss,
+             "{{AI_YT}}": AI_YT, "{{PLAYLIST}}": e(A["playlist"]), "{{MADE}}": "\n".join(avid({"id": m["youtube"], "title": m["title"]}) for m in show if m.get("long") and m["brand"] == "cortexa-films"),
+             "{{COPYRIGHT}}": e(C["copyright_name"].rstrip(".") + "."), "{{FOOTER_LINKS}}": foot, "{{FILMS_SOCIAL}}": films_social}.items():
     assert k in ('{{FOOTER_LINKS}}','{{FILMS_SOCIAL}}','{{COPYRIGHT}}') or k in at, k
     at = at.replace(k, v)
 assert "{{" not in at
