@@ -1,9 +1,8 @@
-"""One top menu + one footer for every cortexa.media page: Cortexa logo (home), Films, AI (user 2027-01-01: films and AI only,
-no market content). The same links on phones (no burger). build.py calls inject() on index.html + ai.html; static pages: python3 ops/nav.py (from thecortexa/)."""
+"""One top menu + one footer for every cortexa.media page: logo (home), Films, About (user 2027-01-01: movies only, no markets, no AI pages).
+build.py calls inject() on index.html; static pages: python3 ops/nav.py (from thecortexa/)."""
 import re, sys
 
-AI_URL = "/ai.html"
-STATIC = ["privacy.html", "terms.html", "register.html", "unsubscribe.html", "verify.html"]
+STATIC = ["privacy.html", "terms.html", "unsubscribe.html"]
 
 CSS = """<style id="cxn-css">
 .cxn{position:sticky;top:0;z-index:90;background:rgba(7,8,11,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -69,9 +68,9 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
 
 
 def header(section=None):
-    """section: 'films', 'ai' or None."""
+    """section: 'films', 'about' or None."""
     on = lambda s: ' class="on" aria-current="page"' if section == s else ""
-    top = "".join(f'<li><a href="{u}"{on(s)}>{t}</a></li>' for u, t, s in [("/#showing", "Films", "films"), (AI_URL, "AI", "ai")])
+    top = "".join(f'<li><a href="{u}"{on(s)}>{t}</a></li>' for u, t, s in [("/#showing", "Films", "films"), ("/#about", "About", "about")])
     return ("<!--CXNAV-->" + CSS +
             '<header class="cxn" id="cxn"><div class="cxn-bar">'
             '<a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a>'
@@ -89,21 +88,18 @@ def _brands():
 
 def footer():
     B = _brands()
-    yt = lambda i: next(x["url"] for x in B[i]["socials"] + [B[i].get("secondary") or {}, B[i].get("primary") or {}]
-                        if "youtube.com" in x.get("url", ""))
     soc = {x["label"]: x["url"] for x in B["cortexa-films"]["socials"]}
     ext = ' target="_blank" rel="noopener"'
     col = lambda h, links: (f'<div class="cxf-col"><h3>{h}</h3><ul>' +
                             "".join(f'<li><a href="{u}"{ext if u.startswith("http") else ""}>{t}</a></li>' for t, u in links) + "</ul></div>")
-    cols = (col("Explore", [("Films", "/#showing"), ("AI Filmmaking", AI_URL)]) +
-            col("Watch on YouTube", [("Cortexa Films", yt("cortexa-films")), ("Cortexa AI", yt("cortexa-ai"))]) +
-            col("Cortexa Films", [(k, soc[k]) for k in ("Instagram", "TikTok", "Facebook") if k in soc]) +
+    cols = (col("Explore", [("Films", "/#showing"), ("About", "/#about")]) +
+            col("Cortexa Films", [(k, soc[k]) for k in ("YouTube", "Instagram", "TikTok", "Facebook") if k in soc]) +
             col("Legal", [("Privacy", "/privacy.html"), ("Terms of Use", "/terms.html")]))
     css = """<style id="cxf-css">
 .cxf{background:#07080b;border-top:1px solid rgba(255,255,255,.09);color:#8b8a93;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;margin-top:64px}
 .cxf *{box-sizing:border-box}
 .cxf .cxf-in{width:min(1200px,100% - 40px);margin:0 auto;padding:48px 0 28px}
-.cxf .cxf-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+.cxf .cxf-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
 .cxf .cxf-brand a{display:inline-flex;align-items:center;gap:10px;color:#f3f1ec!important;text-decoration:none!important;font-weight:800;letter-spacing:.18em;font-size:15px}
 .cxf .cxf-brand img{width:34px;height:34px;display:block}
 .cxf .cxf-brand p{margin:14px 0 0;max-width:260px;color:#8b8a93}
@@ -117,7 +113,7 @@ def footer():
 </style>"""
     return ("<!--CXFOOT-->" + css + '<footer class="cxf" aria-label="Cortexa"><div class="cxf-in"><div class="cxf-top">'
             '<div class="cxf-brand"><a href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="34" height="34">CORTEXA</a>'
-            "<p>Stories. Knowledge. Intelligence. Original films and the craft of AI filmmaking.</p></div>" + cols +
+            "<p>Original films, microdramas and series.</p></div>" + cols +
             '</div><div class="cxf-bot">&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div></div></footer>'
             '<script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script>'
             "<!--/CXFOOT-->")

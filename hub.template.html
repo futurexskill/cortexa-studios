@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Cortexa — Stories. Knowledge. Intelligence.</title>
-<meta name="description" content="Cortexa is an independent digital media and technology company. Home of Cortexa Films and Cortexa AI: original films and the craft of AI filmmaking.">
+<title>Cortexa | Original Films and Series</title>
+<meta name="description" content="Cortexa is an independent film company. Original films, microdramas and series about kindness, courage and second chances.">
 <link rel="canonical" href="https://cortexa.media/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cortexa">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Cortexa — Stories. Knowledge. Intelligence.">
-<meta property="og:description" content="An independent digital media and technology company: original films and the craft of AI filmmaking.">
+<meta property="og:title" content="Cortexa | Original Films and Series">
+<meta property="og:description" content="Original films, microdramas and series about kindness, courage and second chances.">
 <meta property="og:url" content="https://cortexa.media/">
-<meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v6.jpg">
+<meta property="og:image" content="https://cortexa.media/branding/cortexa-og-v7.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cortexa: Stories. Knowledge. Intelligence. Original films and AI filmmaking from Cortexa brands.">
-<meta name="twitter:image:alt" content="Cortexa: Stories. Knowledge. Intelligence. Original films and AI filmmaking from Cortexa brands.">
+<meta property="og:image:alt" content="Cortexa: original films and series.">
+<meta name="twitter:image:alt" content="Cortexa: original films and series.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cortexa — Stories. Knowledge. Intelligence.">
-<meta name="twitter:description" content="An independent digital media and technology company: original films and the craft of AI filmmaking.">
-<meta name="twitter:image" content="https://cortexa.media/branding/cortexa-og-v6.jpg">
+<meta name="twitter:title" content="Cortexa | Original Films and Series">
+<meta name="twitter:description" content="Original films, microdramas and series about kindness, courage and second chances.">
+<meta name="twitter:image" content="https://cortexa.media/branding/cortexa-og-v7.jpg">
 <meta name="theme-color" content="#07080b">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
@@ -79,14 +79,10 @@
   .tile .play{position:absolute;z-index:1;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
   .tile .play svg{width:12px;height:12px;fill:#fff;margin-left:2px}
 
-  .sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:28px}
-  .site{display:flex;align-items:center;gap:18px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:rgba(17,20,26,.8);text-decoration:none;transition:border-color .2s,transform .2s}
-  .site:hover{border-color:var(--line-2);transform:translateY(-2px)}
-  .site img{width:56px;height:56px;border-radius:12px;flex:none}
-  .site .n{display:block;color:var(--text);font-weight:600;font-size:18px}
-  .site .d{display:block;font-size:14px;color:var(--dim)}
-  .site .u{display:block;font-size:13px;color:var(--accent);margin-top:2px}
-  .site .arr{margin-left:auto;color:var(--text);font-size:22px}
+  .follow{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{padding:12px 22px;border:1px solid var(--line-2);border-radius:999px;color:var(--text);font-weight:600;font-size:15px;text-decoration:none}
+  .btn:hover{border-color:var(--accent)}
+  .btn.main{background:var(--accent);border-color:var(--accent);color:#14100a}
   .kpis{list-style:none;display:flex;gap:44px;margin-top:30px;flex-wrap:wrap}
   .kpis li{padding-left:16px;border-left:2px solid rgba(233,184,114,.5)}
   .kpis b{display:block;font-size:clamp(28px,3vw,38px);color:var(--text);font-weight:700;letter-spacing:-.02em;line-height:1.1}
@@ -109,7 +105,7 @@
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
   .split .head{margin-bottom:0}
   .split .rail{grid-auto-columns:minmax(170px,1fr)}
-  .split .rail.longs,.rail.longs{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+  .split .rail.longs,.rail.longs{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));overflow:visible}
   .tile.wide{aspect-ratio:16/9}
   .tile.wide .meta,.tile.wide::after{display:none}  /* long thumbnails carry their own title text */
   dialog.wide{max-width:min(1100px,94vw)}
@@ -195,8 +191,6 @@ footer ul.soc{gap:12px;margin-top:10px}footer ul.soc li:first-child{opacity:.75}
     .kpis b{font-size:24px}
     .kpis span{display:block;font-size:12px;line-height:1.35;margin-top:2px}
     .topics{grid-template-columns:1fr}
-    .sites{grid-template-columns:1fr}
-    .site{padding:18px}
     .rail{grid-auto-columns:62%}
     .tile .t{font-size:13px}
     .wall{grid-auto-columns:62%}
@@ -211,18 +205,18 @@ footer ul.soc{gap:12px;margin-top:10px}footer ul.soc li:first-child{opacity:.75}
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="intro">
-        <div class="eyebrow">Media, reimagined</div>
-        <h1 id="hero-title">Stories. Knowledge.<br>Intelligence.</h1>
-        <p class="lead">Cortexa is an independent digital media and technology company. We build audience-first brands in original films and AI filmmaking, made by a human-led team that uses AI to work faster and reach further.</p>
+        <div class="eyebrow">Original films</div>
+        <h1 id="hero-title">Stories you feel.<br>Films you remember.</h1>
+        <p class="lead">Cortexa is an independent film company. We make original films, microdramas and series: human stories about kindness, courage and second chances.</p>
         <ul class="kpis" aria-label="Cortexa at a glance">
 {{STATS}}
         </ul>
       </div>
-      <div class="wall" id="featured" aria-label="Featured from Cortexa brands">
+      <div class="wall" id="featured" aria-label="Featured films">
 {{HERO}}
       </div>
-      <div class="sites">
-{{SITES}}
+      <div class="follow" aria-label="Follow Cortexa Films">
+{{FOLLOW}}
       </div>
     </div>
   </section>
@@ -232,7 +226,7 @@ footer ul.soc{gap:12px;margin-top:10px}footer ul.soc li:first-child{opacity:.75}
       <div class="head">
         <div class="eyebrow">More to watch</div>
         <h2>Watched by millions. Made to be remembered.</h2>
-        <p>Our full-length films, and how we make them. Select a title to play it here.</p>
+        <p>Our full-length films. Select a title to play it here.</p>
       </div>
       <div class="rail longs">
 {{RAIL}}
@@ -240,26 +234,15 @@ footer ul.soc{gap:12px;margin-top:10px}footer ul.soc li:first-child{opacity:.75}
     </div>
   </section>
 
-  <section id="brands" class="alt">
-    <div class="wrap">
-      <div class="head">
-        <div class="eyebrow">Our Brands</div>
-        <h2>One company. Independent brands, each built for its audience.</h2>
-        <p>Every Cortexa brand keeps its own voice, community and home on the web. Shared standards sit underneath: careful research, honest presentation and a human editor behind every release.</p>
-      </div>
-{{BRANDS}}
-    </div>
-  </section>
-
   <section id="about">
     <div class="wrap about">
       <div>
         <div class="eyebrow">About</div>
-        <h2 class="h2b">Human creativity. Intelligent technology. Global impact.</h2>
+        <h2 class="h2b">Small moments. Big stories. A global audience.</h2>
       </div>
       <div class="abouttext">
-        <p>Founded in Vancouver, Canada, Cortexa is an independent, AI-native media and technology company creating original films and AI filmmaking education for a global audience.</p>
-        <p>We combine human creativity with artificial intelligence to build enduring brands, original intellectual property and innovative digital products. Each brand maintains its own identity and editorial independence, powered by shared Cortexa technology and production capabilities.</p>
+        <p>Founded in Vancouver, Canada, Cortexa is an independent film company creating original movies, microdramas and series for a global audience.</p>
+        <p>Every film starts with a person worth caring about: a stranger who helps, a friend who betrays, a love that waits. We write, direct and produce each story ourselves, under one name: Cortexa Films.</p>
       </div>
     </div>
   </section>

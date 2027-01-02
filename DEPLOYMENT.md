@@ -201,3 +201,8 @@ deleted after 30 days) → Lambda `cortexa-mail-forwarder` (`register/forwarder/
 - Old /markets*, /finance*, /etfs/*, /stocks/*, /market-brief/* links 301 to the home page (function redirect-to-cortexa-media).
 - cortexalpha.ai + wallstreetmindset.com (E136RWMV6JPH92) no longer redirect: every request gets "410 Gone".
 - Finance Lambdas (10) and EventBridge schedules (32) deleted. Settings + zips: `~/Desktop/AI-Street-archive/aws-finance-backup-20270101/` (local only, may hold env values). Site rollback: `~/Desktop/AI-Street-archive/thecortexa-rollback-20270101/`.
+
+## 2027-01-01 (later): MOVIES ONLY (user closed Cortexa AI)
+- Supersedes the "films + AI" entry above. AI page, Cortexa AI brand, AI videos and the Discovery Hour booking page removed; /ai*, /register, /verify 301 to the home page. Menu = Films · About. Share image `cortexa-og-v7.jpg`.
+- Bookings closed (CONFIG open=false). Kept: unsubscribe.html, Lambda cortexa-discovery, its table (old bookings auto-delete after 90 days) and the mail forwarder.
+- Rollback: `~/Desktop/AI-Street-archive/thecortexa-rollback-20270101/films-and-ai/`.

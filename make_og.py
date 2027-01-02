@@ -1,5 +1,5 @@
-"""Share image (Open Graph / X) for cortexa.media: headline + the hero's film and AI posters.
-Run: python3 make_og.py  -> branding/cortexa-og-v6.jpg (1200x630)."""
+"""Share image (Open Graph / X) for cortexa.media: headline + the hero's film posters.
+Run: python3 make_og.py  -> branding/cortexa-og-v7.jpg (1200x630)."""
 import json
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -14,7 +14,7 @@ glow = Image.new("L", (W, H), 0)
 ImageDraw.Draw(glow).ellipse((620, 80, 1260, 640), fill=60)
 im.paste(Image.new("RGB", (W, H), (233, 184, 114)), mask=glow.filter(ImageFilter.GaussianBlur(120)).point(lambda v: v // 3))
 
-# posters: film / AI / film
+# posters
 R = json.load(open("brands.json"))
 hero = [m for m in R["showcase"] if m.get("hero")]
 pick = [hero[0], hero[1], hero[3]]   # three films
@@ -31,11 +31,10 @@ for i, m in enumerate(pick):
 
 d = ImageDraw.Draw(im)
 d.text((72, 92), "C O R T E X A", font=f(24, 1), fill=TEXT)
-d.text((72, 168), "Stories.", font=f(72, 1), fill=TEXT)
-d.text((72, 246), "Knowledge.", font=f(72, 1), fill=TEXT)
-d.text((72, 324), "Intelligence.", font=f(72, 1), fill=TEXT)
-d.text((74, 432), "Independent digital media & technology", font=f(24, 0), fill=DIM)
-d.text((74, 466), "Original films  ·  AI filmmaking", font=f(24, 0), fill=DIM)
+d.text((72, 168), "Stories", font=f(72, 1), fill=TEXT)
+d.text((72, 246), "you feel.", font=f(72, 1), fill=TEXT)
+d.text((74, 432), "Original films, microdramas", font=f(24, 0), fill=DIM)
+d.text((74, 466), "and series", font=f(24, 0), fill=DIM)
 d.text((74, 540), "cortexa.media", font=f(20, 1), fill=ACC)
-im.save("branding/cortexa-og-v6.jpg", quality=88)
-print("branding/cortexa-og-v6.jpg", im.size)
+im.save("branding/cortexa-og-v7.jpg", quality=88)
+print("branding/cortexa-og-v7.jpg", im.size)

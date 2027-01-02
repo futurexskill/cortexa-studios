@@ -1,14 +1,14 @@
 // CloudFront Function (viewer-request) on distribution E3DH9XXDF3ABWC (Cortexa site).
 // cortexa.media is the main domain since 2026-12-16. Requests for thecortexa.com, www.thecortexa.com
 // or www.cortexa.media get a permanent redirect to the same path + query on cortexa.media.
-// 2027-01-01: market content removed (user: films and AI only); old /markets*, /finance* and market-data paths go to the home page.
+// 2027-01-01: market content removed and AI content removed (user: movies only); old /markets*, /finance*, /ai*, /register, /verify and market-data paths go to the home page.
 var CANONICAL = 'cortexa.media';
 var REDIRECT_HOSTS = { 'thecortexa.com': true, 'www.thecortexa.com': true, 'www.cortexa.media': true };
 
 function handler(event) {
     var req = event.request;
     var host = (req.headers.host && req.headers.host.value || '').toLowerCase();
-    var uri = /^\/(markets|finance)(\.html|\/|$)|^\/(etfs|stocks|market-brief)\//.test(req.uri) ? '/' : req.uri;
+    var uri = /^\/(markets|finance|ai|register|verify)(\.html|\/|$)|^\/(etfs|stocks|market-brief)\//.test(req.uri) ? '/' : req.uri;
     if (!REDIRECT_HOSTS[host] && uri === req.uri) {
         return req;
     }

@@ -6,16 +6,12 @@
     "copyright_name": "Cortexa",
     "_legal": "Copyright/legalName = \"Cortexa\" until the Cortexa Media Inc. registration is confirmed (user 2026-12-12: registration next week). Then set copyright_name to \"Cortexa Media Inc.\" (build adds one period) and update the two sister-site footers.",
     "_contact": "Partnership/contact section removed from the home page (user 2026-12-13: not ready yet). Old text: git history, commit 454d639.",
-    "_relationship": "Cortexa Media = parent company; Cortexa Films = original cinematic entertainment; Cortexa AI = AI filmmaking education and production technology (user 2026-12-30)"
+    "_relationship": "Cortexa Media = the company; Cortexa Films = its films (user 2027-01-01: movies only)"
   },
   "categories": [
     {
       "id": "entertainment",
       "title": "Entertainment"
-    },
-    {
-      "id": "education",
-      "title": "AI Filmmaking"
     }
   ],
   "brands": [
@@ -24,7 +20,7 @@
       "name": "Cortexa Films",
       "category": "entertainment",
       "status": "active",
-      "description": "Original films, microdramas and series: human stories about kindness, courage and second chances, produced with AI-assisted filmmaking.",
+      "description": "Original films, microdramas and series: human stories about kindness, courage and second chances.",
       "primary": {
         "label": "Watch on YouTube",
         "url": "https://www.youtube.com/@cortexafilms"
@@ -48,44 +44,6 @@
           "url": "https://www.facebook.com/p/Cortexa-Films-61596012118510/"
         }
       ]
-    },
-    {
-      "id": "cortexa-ai",
-      "name": "Cortexa AI",
-      "category": "education",
-      "status": "active",
-      "description": "The art and technology of AI filmmaking: practical tutorials, tool comparisons and behind-the-scenes lessons from our original film productions.",
-      "primary": {
-        "label": "Explore Cortexa AI",
-        "url": "/ai.html"
-      },
-      "logo": "/branding/brands/cortexa-ai.webp",
-      "socials": [
-        {
-          "label": "YouTube",
-          "url": "https://www.youtube.com/@TheCortexaAI"
-        }
-      ],
-      "secondary": {
-        "label": "Watch on YouTube",
-        "url": "https://www.youtube.com/@TheCortexaAI"
-      },
-      "tagline": "The Art and Technology of AI Filmmaking",
-      "long_description": "Cortexa AI explores the art and technology behind AI filmmaking. Learn how to turn ideas into cinematic stories using generative AI, consistent characters, advanced video generation and end-to-end production workflows. We share practical tutorials, tool comparisons, filmmaking experiments and real-world lessons from our original film productions."
-    },
-    {
-      "id": "ai-runtime",
-      "name": "AI Runtime",
-      "category": "education",
-      "status": "inactive",
-      "_why": "Renamed to FutureX Skills on 2026-12-09, which is not highlighted on this site (user 2026-12-13). Not shown."
-    },
-    {
-      "id": "ai-for-juniors",
-      "name": "AI for Juniors",
-      "category": "education",
-      "status": "planned",
-      "_why": "Future initiative, not a live brand (brief 02). Not shown."
     }
   ],
   "stats": [
@@ -96,7 +54,7 @@
     },
     {
       "value": "200K+",
-      "label": "followers across our brands",
+      "label": "followers across our channels",
       "_source": "user-confirmed 2026-12-12: all brand channels incl. Julia Instagram (not linked) and Udemy learners"
     }
   ],
@@ -137,23 +95,6 @@
       "hero": true
     },
     {
-      "brand": "cortexa-ai",
-      "kind": "AI",
-      "title": "Everyone Talks About AI",
-      "youtube": "1aSVCklOMvE",
-      "poster": "/branding/films/1aSVCklOMvE.webp",
-      "hero": false,
-      "_note": "removed from home hero by user 2026-12-25"
-    },
-    {
-      "brand": "cortexa-ai",
-      "kind": "AI",
-      "title": "Stay Ahead of AI",
-      "youtube": "80_xUhow3H4",
-      "poster": "/branding/films/80_xUhow3H4.webp",
-      "hero": false
-    },
-    {
       "brand": "cortexa-films",
       "title": "Graduates Mocked a Homeless Man",
       "youtube": "7377G_di6mk",
@@ -180,121 +121,7 @@
       "poster": "/branding/films/Dy84UOqnXkM.webp",
       "kind": "Film",
       "platform": "Full film"
-    },
-    {
-      "brand": "cortexa-ai",
-      "title": "Microdrama Factory: How We Make Them",
-      "youtube": "J6GBA5q1jKU",
-      "long": true,
-      "hero": false,
-      "poster": "/branding/films/J6GBA5q1jKU.webp",
-      "kind": "How it's made",
-      "platform": "Claude Code + Grok Lite",
-      "_note": "user 2026-12-26: on home 'watch' rail after the films"
     }
   ],
-  "featured_sites": [
-    "cortexa-films",
-    "cortexa-ai"
-  ],
-  "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side).",
-  "_brands_note": "Cortexa = films and AI filmmaking only (user 2027-01-01). Wall Street Mindset was closed and all market content removed; do not add it back.",
-  "ai": {
-    "show_shorts": false,
-    "_show_shorts_note": "user 2026-12-30: no Cortexa AI Shorts anywhere on the site (films Shorts stay). true brings back the AI in 60 seconds section.",
-    "videos": [
-      {
-        "id": "sgxSMUIWmcU",
-        "title": "Quality AI Drama for $2 a Minute (Claude Does Everything)",
-        "published": "2026-12-26",
-        "short": true
-      },
-      {
-        "id": "dQ6UStoIrkk",
-        "title": "AI Video Creation for Beginners: Muse Video 2, Best Tools & How to Get Started",
-        "published": "2026-12-20",
-        "short": false
-      },
-      {
-        "id": "-mw0NFqx8qM",
-        "title": "Make Your Own Games With AI (No Coding, Any Age)",
-        "published": "2026-12-18",
-        "short": false
-      },
-      {
-        "id": "w9CeVxfdq1I",
-        "title": "Open vs Closed AI Models: DeepSeek, Qwen & Llama vs GPT (14 Open-Weight LLMs Tested)",
-        "published": "2026-12-17",
-        "short": false
-      },
-      {
-        "id": "1tgAVuftzR0",
-        "title": "Talking to AI: From Siri to Today in 60 Seconds",
-        "published": "2026-12-17",
-        "short": true
-      },
-      {
-        "id": "R-USbaO9uYo",
-        "title": "How to Automate AI Filmmaking with Claude Code, ChatGPT & Kling",
-        "published": "2026-12-17",
-        "short": false
-      },
-      {
-        "id": "LEbGaAX_rCs",
-        "title": "Your Next Coworker Might Have Its Own Work Email",
-        "published": "2026-12-17",
-        "short": true
-      },
-      {
-        "id": "kMwJPJKbpac",
-        "title": "How to Make an AI Microdrama with ChatGPT + Kling 4 (Step-by-Step for Beginners)",
-        "published": "2026-12-16",
-        "short": false
-      },
-      {
-        "id": "1aSVCklOMvE",
-        "title": "Everyone Talks About AI. Almost Nobody Explains It.",
-        "published": "2026-12-16",
-        "short": true
-      },
-      {
-        "id": "-9g-9PJOfHc",
-        "title": "GPT-4o vs GPT-5 vs GPT-6: 2 Years of OpenAI Models Tested on 60 Tasks",
-        "published": "2026-12-16",
-        "short": false
-      },
-      {
-        "id": "hhpf2prKoMk",
-        "title": "Your First 7 Days with AI: Try It With Me (Beginner's Guide)",
-        "published": "2026-12-16",
-        "short": false
-      },
-      {
-        "id": "PkXZX6nenOM",
-        "title": "AI Pictures: From Blurry Blobs to Layers in 4 Years",
-        "published": "2026-12-15",
-        "short": true
-      },
-      {
-        "id": "ztNKml68SEQ",
-        "title": "The 2026 AI Race in 7 Minutes: OpenAI vs Google vs Anthropic",
-        "published": "2026-12-15",
-        "short": false
-      }
-    ],
-    "playlist": "https://www.youtube.com/playlist?list=PLPz4verAPBI0",
-    "featured": {
-      "id": "J6GBA5q1jKU",
-      "title": "Microdrama Factory: Claude Code + Grok Lite, $2 a Minute",
-      "published": "2026-12-26",
-      "short": false
-    },
-    "filmmaking_only": [
-      "J6GBA5q1jKU",
-      "dQ6UStoIrkk",
-      "R-USbaO9uYo",
-      "kMwJPJKbpac"
-    ],
-    "_filmmaking_note": "user 2026-12-30: ai.html is about AI FILMMAKING only (no AI news, learning guides, Discovery Hour or Udemy course). Only these ids show, in this order; add each new filmmaking long here."
-  }
+  "_brands_note": "Movies only (user 2027-01-01). Markets (Wall Street Mindset) and Cortexa AI were closed and removed; do not add them back."
 }
