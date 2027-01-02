@@ -200,7 +200,7 @@ deleted after 30 days) → Lambda `cortexa-mail-forwarder` (`register/forwarder/
 - All market content removed: Markets page, screeners, menu item, footer links, WSM brand, market-data routes and origin on E3DH9XXDF3ABWC. Menu = Films · AI. Terms of Use is now `/terms.html`. Share image `cortexa-og-v6.jpg`.
 - Old /markets*, /finance*, /etfs/*, /stocks/*, /market-brief/* links 301 to the home page (function redirect-to-cortexa-media).
 - cortexalpha.ai + wallstreetmindset.com (E136RWMV6JPH92) no longer redirect: every request gets a plain 404.
-- Finance Lambdas (10) and EventBridge schedules (32) deleted. Settings + zips: `~/Desktop/AI-Street-archive/aws-finance-backup-20270101/` (local only, may hold env values). Site rollback: `~/Desktop/AI-Street-archive/thecortexa-rollback-20270101/`.
+- Finance on AWS deleted for good (user: no cost, no backup): 10 Lambdas, 32 schedules, 9 ECR image sets, firewall `vibecoding-waf-protection`, old stock dashboard distribution E3LQACQDBFBYY1, finance logs, and everything in buckets cortexalpha-market-data and ai-street-site-295470186437 (empty buckets kept so nobody else can take the names). Secret perplexity-api-key is removed 2027-01-08. Site rollback: `~/Desktop/AI-Street-archive/thecortexa-rollback-20270101/`.
 
 ## 2027-01-01 (later): MOVIES ONLY (user closed Cortexa AI)
 - Supersedes the "films + AI" entry above. AI page, Cortexa AI brand, AI videos and the Discovery Hour booking page removed; /ai*, /register, /verify 301 to the home page. Top bar = logo only, no menu links (user). Share image `cortexa-og-v7.jpg`.
