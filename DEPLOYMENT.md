@@ -199,7 +199,7 @@ deleted after 30 days) → Lambda `cortexa-mail-forwarder` (`register/forwarder/
 ## 2027-01-01: films + AI only (user closed Wall Street Mindset)
 - All market content removed: Markets page, screeners, menu item, footer links, WSM brand, market-data routes and origin on E3DH9XXDF3ABWC. Menu = Films · AI. Terms of Use is now `/terms.html`. Share image `cortexa-og-v6.jpg`.
 - Old /markets*, /finance*, /etfs/*, /stocks/*, /market-brief/* links 301 to the home page (function redirect-to-cortexa-media).
-- cortexalpha.ai + wallstreetmindset.com (E136RWMV6JPH92) no longer redirect: every request gets "410 Gone".
+- cortexalpha.ai + wallstreetmindset.com (E136RWMV6JPH92) no longer redirect: every request gets a plain 404.
 - Finance Lambdas (10) and EventBridge schedules (32) deleted. Settings + zips: `~/Desktop/AI-Street-archive/aws-finance-backup-20270101/` (local only, may hold env values). Site rollback: `~/Desktop/AI-Street-archive/thecortexa-rollback-20270101/`.
 
 ## 2027-01-01 (later): MOVIES ONLY (user closed Cortexa AI)
