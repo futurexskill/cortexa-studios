@@ -16,10 +16,6 @@
     {
       "id": "education",
       "title": "AI Filmmaking"
-    },
-    {
-      "id": "finance",
-      "title": "Markets"
     }
   ],
   "brands": [
@@ -76,23 +72,6 @@
       },
       "tagline": "The Art and Technology of AI Filmmaking",
       "long_description": "Cortexa AI explores the art and technology behind AI filmmaking. Learn how to turn ideas into cinematic stories using generative AI, consistent characters, advanced video generation and end-to-end production workflows. We share practical tutorials, tool comparisons, filmmaking experiments and real-world lessons from our original film productions."
-    },
-    {
-      "id": "wall-street-mindset",
-      "name": "Wall Street Mindset",
-      "category": "finance",
-      "status": "active",
-      "description": "A daily, data-first read of the U.S. market: what happened, whether it matters and what history says, plus market stories on YouTube. Observation, not a forecast.",
-      "primary": {
-        "label": "Open the Markets dashboard",
-        "url": "/markets.html"
-      },
-      "secondary": {
-        "label": "Watch on YouTube",
-        "url": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw"
-      },
-      "logo": "/branding/brands/wall-street-mindset.webp",
-      "socials": []
     },
     {
       "id": "ai-runtime",
@@ -216,53 +195,10 @@
   ],
   "featured_sites": [
     "cortexa-films",
-    "cortexa-ai",
-    "wall-street-mindset"
+    "cortexa-ai"
   ],
   "_featured_note": "Brand websites shown as large cards directly under the hero wall (2 fit side by side).",
-  "_brands_note": "Two brands on this site: Cortexa Films and Cortexa AI. The finance business is separate and is never mentioned here (user 2026-12-14).",
-  "_finance_note": "finance.html is rendered by build.py from finance.template.html; the screeners in finance/ are ported from the retired Cortex Alpha site by ops/port_finance_pages.py (user 2026-12-21: everything on cortexa.media, nothing links to cortexalpha.ai, which goes away in 2027). All ETFs listed, leveraged included; leveraged funds are never highlighted in cards/featured videos (finance.html filters its insight cards + video titles).",
-  "finance": {
-    "data_base": "",
-    "screener_base": "/markets",
-    "etf_url": "/markets/etf-returns.html",
-    "stock_url": "/markets/stocks.html",
-    "popular_url": "/markets/popular-stocks.html",
-    "wsm_youtube": "https://www.youtube.com/channel/UCGNsJZ2xe06e-eI5oCXd_Vw",
-    "_fallback_note": "Shown until the live feed /etfs/channelVideos.json loads; leveraged-ETF titles are filtered on the page anyway.",
-    "fallback_videos": [
-      {
-        "id": "eXdsQTCO6tM",
-        "title": "SCHD Is Up 28% While the S&P 500 Is Up 4%. Do Dividend ETFs Win in Downturns?",
-        "published": "2026-12-12"
-      },
-      {
-        "id": "ouxCg-GA8Ik",
-        "title": "The Fed Hiked. Will the S&P 500 Hold 7,000? | Triple Bottom or Breakdown?",
-        "published": "2026-12-12"
-      },
-      {
-        "id": "Vt1Zd-NNEUs",
-        "title": "Volatility ETFs Just Surged 21%. Here's What Usually Happens Next",
-        "published": "2026-12-11"
-      },
-      {
-        "id": "6i614rFMnOQ",
-        "title": "Wall Street Mindset Edge – The S&P Just Lost Its 200-Day",
-        "published": "2026-12-07"
-      },
-      {
-        "id": "Ju1sbKeoQCU",
-        "title": "USOI Pays 68% a Year. Did It Beat USO? (Covered-Call Oil ETN Tested)",
-        "published": "2026-12-05"
-      },
-      {
-        "id": "2KJExnJdgco",
-        "title": "Cybersecurity ETFs Surge as Nasdaq Falls: BUG vs HACK vs IHAK vs CIBR",
-        "published": "2026-12-05"
-      }
-    ]
-  },
+  "_brands_note": "Cortexa = films and AI filmmaking only (user 2027-01-01). Wall Street Mindset was closed and all market content removed; do not add it back.",
   "ai": {
     "show_shorts": false,
     "_show_shorts_note": "user 2026-12-30: no Cortexa AI Shorts anywhere on the site (films Shorts stay). true brings back the AI in 60 seconds section.",

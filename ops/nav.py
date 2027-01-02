@@ -1,15 +1,9 @@
-"""One top menu for every cortexa.media page (user 2026-12-21): Cortexa logo (home), Markets, AI, the same links on phones
-(no burger, user 2026-12-21). Markets pages also get a slim sub-bar for the finance tools.
-build.py calls inject() on index.html + finance.html; static pages: python3 ops/nav.py (from thecortexa/)."""
+"""One top menu + one footer for every cortexa.media page: Cortexa logo (home), Films, AI (user 2027-01-01: films and AI only,
+no market content). The same links on phones (no burger). build.py calls inject() on index.html + ai.html; static pages: python3 ops/nav.py (from thecortexa/)."""
 import re, sys
 
 AI_URL = "/ai.html"
-SUB = [("/markets.html", "Market Read"), ("/markets/etf-returns.html", "ETF Returns"),
-       ("/markets/stocks.html", "Stock Screener"), ("/markets/popular-stocks.html", "Popular Stocks")]
-STATIC = {"privacy.html": None, "register.html": None, "unsubscribe.html": None, "verify.html": None,
-          "markets/etf-returns.html": "/markets/etf-returns.html", "markets/etf.html": "/markets/etf-returns.html",
-          "markets/stocks.html": "/markets/stocks.html", "markets/stock.html": "/markets/stocks.html",
-          "markets/popular-stocks.html": "/markets/popular-stocks.html", "markets/terms-of-use.html": "markets"}
+STATIC = ["privacy.html", "terms.html", "register.html", "unsubscribe.html", "verify.html"]
 
 CSS = """<style id="cxn-css">
 .cxn{position:sticky;top:0;z-index:90;background:rgba(7,8,11,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -32,16 +26,6 @@ CSS = """<style id="cxn-css">
 .cxn .cxn-menu a{display:block;padding:13px 6px;font-size:16px;font-weight:600;color:#f3f1ec!important;text-decoration:none!important;border-bottom:1px solid rgba(255,255,255,.06)}
 .cxn .cxn-menu a:last-child{border-bottom:0}
 .cxn .cxn-menu a.on{color:#e9b872!important}
-.cxn .cxn-sub{border-top:1px solid rgba(255,255,255,.06)}
-.cxn-note{background:linear-gradient(90deg,rgba(233,184,114,.10),rgba(233,184,114,.03));border-bottom:1px solid rgba(233,184,114,.16);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;line-height:1.45;color:#b4b3ba}
-.cxn-note div{width:min(1200px,100% - 40px);margin:0 auto;padding:9px 0}
-.cxn-note b{color:#e9b872;font-weight:700}
-@media (max-width:640px){.cxn-note div{width:calc(100% - 28px);font-size:12.5px}}
-.cxn .cxn-sub div{width:min(1200px,100% - 40px);margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:44px;align-items:center}
-.cxn .cxn-sub div::-webkit-scrollbar{display:none}
-.cxn .cxn-sub a{white-space:nowrap;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:#8b8a93!important;text-decoration:none!important}
-.cxn .cxn-sub a:hover{color:#f3f1ec!important}
-.cxn .cxn-sub a.on{color:#e9b872!important;background:rgba(233,184,114,.1)}
 .cxn a:focus-visible,.cxn button:focus-visible{outline:2px solid #e9b872;outline-offset:2px}
 @media (max-width:640px){.cxn .cxn-bar{width:calc(100% - 28px);height:58px;gap:10px}.cxn .cxn-logo{gap:8px;letter-spacing:.14em;font-size:14px}.cxn .cxn-logo img{width:32px;height:32px}.cxn .cxn-links{gap:2px}.cxn .cxn-links a{padding:8px 12px;font-size:14.5px}.cxn .cxn-sub div{width:calc(100% - 28px)}}
 @media (max-width:640px){.cxn .cxn-sub a.cxn-desk{display:none}.cxn .cxn-links{gap:8px}.cxn .cxn-links li:last-child a{margin-right:0}.cxn .cxn-links a{padding:11px 15px;min-height:44px;box-sizing:border-box}}
@@ -84,32 +68,19 @@ b.addEventListener("click",function(){b.classList.remove("go");void b.offsetWidt
 scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});})();</script>"""
 
 
-def header(section=None, sub=None):
-    """section: 'markets', 'ai' or None; sub: the path of the finance tool to mark (Markets pages only)."""
-    m = ' class="on" aria-current="page"' if section == "markets" else ""
-    a = ' class="on" aria-current="page"' if section == "ai" else ""
-    items = [("/", "Cortexa", ""), ("/markets.html", "Markets", m), (AI_URL, "AI", a)]
-    ext = lambda u: ' target="_blank" rel="noopener"' if u.startswith("http") else ""
-    top = "".join(f'<li><a href="{u}"{c}{ext(u)}>{t}</a></li>' for u, t, c in items[1:])
-    menu = "".join(f'<a href="{u}"{c}{ext(u)}>{t}</a>' for u, t, c in items)
-    subbar = ""
-    if section == "markets":
-        subbar = '<nav class="cxn-sub" aria-label="Markets"><div>' + "".join(
-            f'<a href="{u}"{" aria-current=\"page\"" if u == sub else ""} class="{"on " if u == sub else ""}{"cxn-desk" if u == "/markets.html" else ""}">{t}</a>' for u, t in SUB) + "</div></nav>"
-    pad = "<style>html{scroll-padding-top:128px}</style>" if section == "markets" else ""
-    # Markets pages: a light, witty "not advice" line under the header (user 2026-12-21: "for entertainment only, not
-    # financial advice, sound witty"). Scrolls away with the page; the full disclaimer stays above the footer.
-    note = ('<div class="cxn-note" role="note"><div><b>Insight, not instruction.</b> '
-            "Education and entertainment only, never investment advice. We read the data; the decisions remain yours.</div></div>") if section == "markets" else ""
-    return ("<!--CXNAV-->" + CSS + pad +
+def header(section=None):
+    """section: 'films', 'ai' or None."""
+    on = lambda s: ' class="on" aria-current="page"' if section == s else ""
+    top = "".join(f'<li><a href="{u}"{on(s)}>{t}</a></li>' for u, t, s in [("/#showing", "Films", "films"), (AI_URL, "AI", "ai")])
+    return ("<!--CXNAV-->" + CSS +
             '<header class="cxn" id="cxn"><div class="cxn-bar">'
             '<a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a>'
             f'<nav aria-label="Main"><ul class="cxn-links">{top}</ul></nav>'
-            f'</div>{subbar}</header>' + note + TOP + "<!--/CXNAV-->")
+            '</div></header>' + TOP + "<!--/CXNAV-->")
 
 
 # ---- one footer for every page (user 2026-12-21: "all pages should have same footer as the homepage", organised,
-# with the three YouTube channels + Cortexa Films socials). Injected before </body> as <!--CXFOOT-->...<!--/CXFOOT-->.
+# with the YouTube channels + Cortexa Films socials). Injected before </body> as <!--CXFOOT-->...<!--/CXFOOT-->.
 def _brands():
     import json, os
     here = os.path.dirname(os.path.abspath(__file__))
@@ -124,11 +95,10 @@ def footer():
     ext = ' target="_blank" rel="noopener"'
     col = lambda h, links: (f'<div class="cxf-col"><h3>{h}</h3><ul>' +
                             "".join(f'<li><a href="{u}"{ext if u.startswith("http") else ""}>{t}</a></li>' for t, u in links) + "</ul></div>")
-    cols = (col("Explore", [("Films", "/#showing"), ("Markets", "/markets.html"), ("AI Filmmaking", AI_URL)]) +
-            col("Watch on YouTube", [("Cortexa Films", yt("cortexa-films")), ("Cortexa AI", yt("cortexa-ai")),
-                                     ("Wall Street Mindset", yt("wall-street-mindset"))]) +
+    cols = (col("Explore", [("Films", "/#showing"), ("AI Filmmaking", AI_URL)]) +
+            col("Watch on YouTube", [("Cortexa Films", yt("cortexa-films")), ("Cortexa AI", yt("cortexa-ai"))]) +
             col("Cortexa Films", [(k, soc[k]) for k in ("Instagram", "TikTok", "Facebook") if k in soc]) +
-            col("Legal", [("Privacy", "/privacy.html"), ("Terms of Use", "/markets/terms-of-use.html")]))
+            col("Legal", [("Privacy", "/privacy.html"), ("Terms of Use", "/terms.html")]))
     css = """<style id="cxf-css">
 .cxf{background:#07080b;border-top:1px solid rgba(255,255,255,.09);color:#8b8a93;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;margin-top:64px}
 .cxf *{box-sizing:border-box}
@@ -147,14 +117,14 @@ def footer():
 </style>"""
     return ("<!--CXFOOT-->" + css + '<footer class="cxf" aria-label="Cortexa"><div class="cxf-in"><div class="cxf-top">'
             '<div class="cxf-brand"><a href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="34" height="34">CORTEXA</a>'
-            "<p>Stories. Knowledge. Intelligence. Original films, the craft of AI filmmaking and the market, read daily.</p></div>" + cols +
+            "<p>Stories. Knowledge. Intelligence. Original films and the craft of AI filmmaking.</p></div>" + cols +
             '</div><div class="cxf-bot">&copy; <span id="yr">2026</span> Cortexa. All rights reserved.</div></div></footer>'
             '<script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script>'
             "<!--/CXFOOT-->")
 
 
-def inject(html, section=None, sub=None):
-    block = header(section, sub)
+def inject(html, section=None):
+    block = header(section)
     if "<!--CXNAV-->" in html:
         return re.sub(r"<!--CXNAV-->[\s\S]*?<!--/CXNAV-->", lambda _: block, html, count=1)
     new, n = re.subn(r"(<body[^>]*>)", lambda mm: mm.group(1) + "\n" + block, html, count=1)
@@ -174,8 +144,7 @@ def inject_footer(html):
 
 
 if __name__ == "__main__":
-    for fn, sub in STATIC.items():
+    for fn in STATIC:
         s = open(fn).read()
-        sec = "markets" if fn.startswith("markets/") else None
-        open(fn, "w").write(inject_footer(inject(s, sec, sub if sub and sub.startswith("/") else None)))
+        open(fn, "w").write(inject_footer(inject(s)))
         print("menu:", fn)

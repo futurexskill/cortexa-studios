@@ -1,5 +1,5 @@
 """Share image (Open Graph / X) for cortexa.media: headline + the hero's film and AI posters.
-Run: python3 make_og.py  -> branding/cortexa-og-v5.jpg (1200x630)."""
+Run: python3 make_og.py  -> branding/cortexa-og-v6.jpg (1200x630)."""
 import json
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -35,7 +35,7 @@ d.text((72, 168), "Stories.", font=f(72, 1), fill=TEXT)
 d.text((72, 246), "Knowledge.", font=f(72, 1), fill=TEXT)
 d.text((72, 324), "Intelligence.", font=f(72, 1), fill=TEXT)
 d.text((74, 432), "Independent digital media & technology", font=f(24, 0), fill=DIM)
-d.text((74, 466), "Films  ·  AI filmmaking  ·  Markets", font=f(24, 0), fill=DIM)
+d.text((74, 466), "Original films  ·  AI filmmaking", font=f(24, 0), fill=DIM)
 d.text((74, 540), "cortexa.media", font=f(20, 1), fill=ACC)
-im.save("branding/cortexa-og-v5.jpg", quality=88)
-print("branding/cortexa-og-v5.jpg", im.size)
+im.save("branding/cortexa-og-v6.jpg", quality=88)
+print("branding/cortexa-og-v6.jpg", im.size)
