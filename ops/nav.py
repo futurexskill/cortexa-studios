@@ -1,4 +1,4 @@
-"""One top menu + one footer for every cortexa.media page: logo (home), Films, About (user 2027-01-01: movies only, no markets, no AI pages).
+"""One top menu + one footer for every cortexa.media page: logo only, no links (user 2027-01-01: movies only, no Films/About links at the top).
 build.py calls inject() on index.html; static pages: python3 ops/nav.py (from thecortexa/)."""
 import re, sys
 
@@ -68,13 +68,9 @@ scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?
 
 
 def header(section=None):
-    """section: 'films', 'about' or None."""
-    on = lambda s: ' class="on" aria-current="page"' if section == s else ""
-    top = "".join(f'<li><a href="{u}"{on(s)}>{t}</a></li>' for u, t, s in [("/#showing", "Films", "films"), ("/#about", "About", "about")])
     return ("<!--CXNAV-->" + CSS +
             '<header class="cxn" id="cxn"><div class="cxn-bar">'
             '<a class="cxn-logo" href="/" aria-label="Cortexa home"><img src="/branding/cortexa-mark.webp" alt="" width="38" height="38"><span>CORTEXA</span></a>'
-            f'<nav aria-label="Main"><ul class="cxn-links">{top}</ul></nav>'
             '</div></header>' + TOP + "<!--/CXNAV-->")
 
 

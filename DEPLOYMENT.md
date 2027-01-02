@@ -203,6 +203,6 @@ deleted after 30 days) → Lambda `cortexa-mail-forwarder` (`register/forwarder/
 - Finance Lambdas (10) and EventBridge schedules (32) deleted. Settings + zips: `~/Desktop/AI-Street-archive/aws-finance-backup-20270101/` (local only, may hold env values). Site rollback: `~/Desktop/AI-Street-archive/thecortexa-rollback-20270101/`.
 
 ## 2027-01-01 (later): MOVIES ONLY (user closed Cortexa AI)
-- Supersedes the "films + AI" entry above. AI page, Cortexa AI brand, AI videos and the Discovery Hour booking page removed; /ai*, /register, /verify 301 to the home page. Menu = Films · About. Share image `cortexa-og-v7.jpg`.
+- Supersedes the "films + AI" entry above. AI page, Cortexa AI brand, AI videos and the Discovery Hour booking page removed; /ai*, /register, /verify 301 to the home page. Top bar = logo only, no menu links (user). Share image `cortexa-og-v7.jpg`.
 - Bookings closed (CONFIG open=false). Kept: unsubscribe.html, Lambda cortexa-discovery, its table (old bookings auto-delete after 90 days) and the mail forwarder.
 - Rollback: `~/Desktop/AI-Street-archive/thecortexa-rollback-20270101/films-and-ai/`.
